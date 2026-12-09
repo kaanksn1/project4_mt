@@ -95,11 +95,12 @@ Bunlar kullanıcının verdiği çerçeveden ve önceki projelerin kurallarında
 |---|---|
 | Claude | Onaylanan görevlerin kodu ve testleri |
 | Codex | İnceleme ve düzeltme promptları |
-| Serdar ve Codex | Eğitim ve deneylerin çalıştırılması |
+| Kişi 1 ve Codex | Eğitim ve deneylerin çalıştırılması |
 | Kişi 1 | GitHub, çalışma ortamı, entegrasyon ve merkezî koşular |
-| Samed | Veri hazırlama ve bölmeler (split) |
-| Kemal ve Adnan | Kendilerine atanan model grupları |
-| Ozan | Değerlendirme, karşılaştırma, sunum |
+| Kişi 2 | Veri hazırlama ve bölmeler (split) |
+| Kişi 3 | Yönergeye göre atanacak klasik yöntemler |
+| Kişi 4 | Yönergeye göre atanacak nöral yöntemler |
+| Kişi 5 | Değerlendirme, karşılaştırma, sunum |
 
 - Her üyenin branch'i, PR'ı ve katkı raporu kendisine aittir.
 - Commit, push ve PR işlemlerini görev sahibi yapar.
@@ -110,7 +111,7 @@ Bunlar kullanıcının verdiği çerçeveden ve önceki projelerin kurallarında
 - Resmi bölmeler korunur. Ham test verisi erken aşamada sabitlenir (hash ile).
 - Bölmeler arasında belge veya kaynak sızıntısı engellenir.
 - Tam ve normalize edilmiş tekrarlar ölçülür. Sayılar ve yöntem raporlanır.
-- Sözlük ve tokenizer yalnızca train verisiyle eğitilir.
+- Proje için yeni bir sözlük veya tokenizer eğitilecekse yalnızca train verisi kullanılır.
 
 ### Seçim ve test
 
@@ -165,6 +166,11 @@ gerekiyorsa belge veya grup bilgisi bulunan örnekleri aynı bölümde tut. Veri
 formatını ve alan adlarını ilk model kodundan önce ekipçe netleştir.
 
 ## 7. Kişi 1 entegrasyon ve koşu sırası
+
+9 Aralık 2026 ortam ön kontrolünde WSL2 Ubuntu 24.04 üzerinde AMD Radeon RX
+7800 XT ve PyTorch 2.9.1 / ROCm 7.2.1 ile küçük bir tensör işlemi geçti.
+Projenin paket ortamı ve gerçek eğitim komutunun pilotu, model gereksinimleri
+belirlendiğinde doğrulanacak.
 
 1. **Yönerge ve GitHub.** Hoca duyurusundan konu, veri, yöntem, metrik ve teslim
    koşullarını doğrula. GitHub uzak deposu ve erişim ayarları belirlenince
