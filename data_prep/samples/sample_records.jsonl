@@ -1,0 +1,15 @@
+{"example_id": "train-000001", "source_text": "Servis bugün kampüse uğramıyor.", "target_text": "The shuttle does not stop at campus today.", "split": "train", "group_id": "duyuru-01"}
+{"example_id": "train-000002", "source_text": "Servis bugün kampüse uğramıyor.", "target_text": "The shuttle skips the campus stop today.", "split": "train", "group_id": "duyuru-01"}
+{"example_id": "train-000003", "source_text": "Kapı açık.", "target_text": "", "split": "train", "group_id": "duyuru-02"}
+{"example_id": "train-000004", "source_text": "Servis 08:30'da kalkıyor.", "target_text": "The shuttle leaves at 9:15.", "split": "train", "group_id": "duyuru-03"}
+{"example_id": "train-000005", "source_text": "Son servis kalktı.", "target_text": "The next bus is arriving.", "split": "train", "group_id": "duyuru-03"}
+{"example_id": "train-000006", "source_text": "Wi-Fi şifresi değişti.", "target_text": "Wi-Fi şifresi değişti.", "split": "train", "group_id": "duyuru-04"}
+{"example_id": "train-000007", "source_text": "Evet.", "target_text": "Yes, the shuttle will stop at the campus gate at the usual time.", "split": "train", "group_id": "duyuru-04"}
+{"example_id": "train-000008", "source_text": "Servis gecikti.", "target_text": "The shuttle was delayed.", "split": "train", "group_id": "duyuru-05"}
+{"example_id": "train-000009", "source_text": "İzmir servisi iptal edildi.", "target_text": "The Izmir shuttle was cancelled.", "split": "train", "group_id": "duyuru-06"}
+{"example_id": "validation-000001", "source_text": "Servis gecikti.", "target_text": "The shuttle was delayed.", "split": "validation", "group_id": "duyuru-05"}
+{"example_id": "validation-000002", "source_text": "Yarın ders yok.", "target_text": "There is no class tomorrow.", "split": "validation", "group_id": "duyuru-07"}
+{"example_id": "test-000001", "source_text": "İZMİR SERVİSİ İPTAL EDİLDİ", "target_text": "THE IZMIR SHUTTLE WAS CANCELLED", "split": "test"}
+{"example_id": "test-000002", "source_text": "Kütüphane yarın açık.", "target_text": "The library is open tomorrow.", "split": "test"}
+{"example_id": "train-000010", "source_text": "Servis gecikti.", "target_text": "The shuttle was delayed.", "split": "train", "group_id": "duyuru-05"}
+{"example_id": "validation-000003", "source_text": "Servis gecikti!", "target_text": "The shuttle was delayed!", "split": "validation", "group_id": "eposta-12"}

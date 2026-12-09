@@ -1,0 +1,5 @@
+{"example_id": "train-000001", "source_text": "Kapı açık.", "target_text": "The door is open.", "split": "train"}
+{"example_id": "train-000001", "source_text": "Servis gecikti.", "target_text": "The shuttle was delayed.", "split": "train"}
+{"example_id": "train-000002", "source_text": "Yarın ders yok.", "split": "train"}
+{"example_id": "dev-000001", "source_text": "Kütüphane yarın açık.", "target_text": "The library is open tomorrow.", "split": "dev"}
+{"example_id": "train-000003", "source_text": "Son servis kalktı."
