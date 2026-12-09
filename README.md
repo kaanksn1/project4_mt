@@ -1,8 +1,8 @@
 # Proje 4: Makine Çevirisi (MT) — Planlama Notu
 
-> **Durum:** `project4_mt/` için ayrı yerel Git deposu açıldı. Kişi 1 ortak
-> çalışma akışını hazırlıyor, Kişi 2 veri hazırlığına geçebilir. Makine çevirisi
-> konusu ve teknik gereksinimler hocanın yönergesiyle kesinleşecek.
+> **Durum:** `project4_mt/` özel GitHub deposu hazır. Kişi 2 veri hazırlığına
+> geçebilir. Makine çevirisi konusu ve teknik gereksinimler hocanın
+> yönergesiyle kesinleşecek.
 
 ## 1. Şu ana kadar yapılanlar
 
@@ -12,7 +12,8 @@
 | 2 | Ders slaytları `pdftotext` ile metne çevrilip okundu. | Konu kapsamı çıkarıldı (bkz. Bölüm 3). |
 | 3 | `lec17b.pdf` metne çevrilmeye çalışıldı. | **Otomatik metin çıkarma başarısız.** Codex slaytları görsel olarak inceledi (bkz. Bölüm 3). |
 | 4 | Ders eşlemesi Codex incelemesine göre düzeltildi. | Kaynak özeti Bölüm 3'te. |
-| 5 | Yerel Git deposu `main` dalıyla açıldı, `.gitignore` eklendi ve ortak akış yazıldı. | Kişi 1 yerel hazırlığı tamamlandı. GitHub uzak deposu ve ekip erişimi bekliyor. |
+| 5 | Yerel Git deposu `main` dalıyla açıldı, `.gitignore` eklendi ve ortak akış yazıldı. | Kişi 1 yerel hazırlığı tamamlandı. |
+| 6 | `main` özel GitHub deposuna yüklendi ve Kişi 2–5'e yazma davetleri gönderildi. | Ekip üyeleri daveti kabul ettikten sonra kendi dallarını yükleyebilir. |
 
 Hoca yönergesi **henüz alınmadı**. Stanford CS224N Assignment 4
 (Cherokee→English) Stanford'un kendi ödevidir. Bizim görevimiz olduğu
@@ -173,8 +174,8 @@ Projenin paket ortamı ve gerçek eğitim komutunun pilotu, model gereksinimleri
 belirlendiğinde doğrulanacak.
 
 1. **Yönerge ve GitHub.** Hoca duyurusundan konu, veri, yöntem, metrik ve teslim
-   koşullarını doğrula. GitHub uzak deposu ve erişim ayarları belirlenince
-   ekip üyeleri kendi dallarında çalışır ve PR açar.
+   koşullarını doğrula. Ekip üyeleri [özel GitHub deposunun](https://github.com/kaanksn1/project4_mt)
+   davetini kabul ettikten sonra kendi dallarında çalışır ve `main` dalına PR açar.
 2. **Ortak giriş ve çıkışlar.** Kişi 2'nin veri hazırlığı ve Kişi 5'in
    değerlendirme biçimi üzerinden ortak veri ve tahmin arayüzünü doğrula.
    Kişi 3 ve 4'ten model ayarlarını, eğitim ve tahmin komutlarını, beklenen
