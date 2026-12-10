@@ -66,6 +66,23 @@ class BlockTests(unittest.TestCase):
         self.assertEqual(ad.to_blocks(text),
                          ["Sie brauchen folgende Unterlagen:", "die Geburtsurkunde des Kindes", "Ihre Steuer-ID"])
 
+    def test_markers_removed(self):
+        self.assertEqual(ad.to_blocks("Das ist eine ►Steuervergütung für ►Eltern."),
+                         ["Das ist eine Steuervergütung für Eltern."])
+        self.assertEqual(ad.to_blocks("Î alle steuerpflichtigen Einkünfte hier"),
+                         ["alle steuerpflichtigen Einkünfte hier"])
+
+    def test_section_heading_is_own_block(self):
+        text = ("Bir önceki paragrafın son cümlesi burada bitiyor.\n"
+                "4.2 Meslek eğitimine devam eden çocuklar\n"
+                "Bir çocuk meslek eğitimine devam ettiği sürece çocuk parası ödenir.")
+        self.assertEqual(ad.to_blocks(text)[1:], ["4.2 Meslek eğitimine devam eden çocuklar",
+                                                  "Bir çocuk meslek eğitimine devam ettiği sürece çocuk parası ödenir."])
+
+    def test_toc_lines_dropped(self):
+        self.assertEqual(ad.to_blocks("2. Çocuk parası miktarı.............. 5\nMetin burada devam eder."),
+                         ["Metin burada devam eder."])
+
     def test_blank_line_separates_and_soft_hyphen_removed(self):
         self.assertEqual(ad.to_blocks("Erster Absatz hier\n\nZwei­ter Absatz"),
                          ["Erster Absatz hier", "Zweiter Absatz"])
@@ -232,6 +249,21 @@ class EndToEndTests(unittest.TestCase):
                 header = next(csv.reader(fh))
             self.assertIn("Aynı anlam? (Evet/Kısmen/Hayır)", header)
             self.assertTrue((out / "summary.md").exists())
+
+    def test_max_per_doc_caps_each_document(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "kg.de.txt").write_text(self.DE, encoding="utf-8")
+            (base / "kg.tr.txt").write_text(self.TR, encoding="utf-8")
+            rows = [{"doc_id": "kg", "path_de": "kg.de.txt", "path_tr": "kg.tr.txt"}]
+            results = ad.process(rows, base, fake_embedder(LEX), ad.Filters(min_score=0.6))
+            full, _, _ = ad.build_outputs(results, seed=1, sample_size=5)
+            capped, report, _ = ad.build_outputs(results, seed=1, sample_size=5, max_per_doc=2)
+            capped2, _, _ = ad.build_outputs(results, seed=1, sample_size=5, max_per_doc=2)
+        self.assertGreater(len(full), 2)
+        self.assertEqual(len(capped), 2)
+        self.assertEqual(capped, capped2)
+        self.assertTrue(any(r["reason"] == "belge_kotasi" for r in report))
 
     def test_manifest_duplicate_doc_id_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

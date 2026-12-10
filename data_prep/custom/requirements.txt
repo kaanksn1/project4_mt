@@ -1,5 +1,6 @@
 # Kendi setimizin hizalama betiği için (align_docs.py).
 # check_data.py yalnızca standart kütüphaneyi kullanır.
 pypdf>=5
+cryptography>=3.1  # resmî PDF'lerin çoğu AES ile şifreli (parolasız)
 sentence-transformers>=3
 numpy

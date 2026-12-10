@@ -75,6 +75,9 @@ class _HTMLText(HTMLParser):
             self.parts.append(data)
 
 
+PAGE_NO_RE = re.compile(r"\d{1,3}|-\s*\d{1,3}\s*-|Seite \d{1,3}( von \d{1,3})?|Sayfa \d{1,3}")
+
+
 def extract_text(path: Path) -> str:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
@@ -82,8 +85,15 @@ def extract_text(path: Path) -> str:
             from pypdf import PdfReader
         except ImportError as exc:  # pragma: no cover - ortam hatası
             raise SystemExit("PDF için pypdf gerekli: pip install pypdf") from exc
-        reader = PdfReader(str(path))
-        return "\n\n".join((page.extract_text() or "") for page in reader.pages)
+        reader = PdfReader(str(path))  # şifreli resmî PDF'ler için cryptography gerekir
+        pages = []
+        for page in reader.pages:
+            lines = (page.extract_text() or "").split("\n")
+            # Sayfa numarası satırlarını at; sayfalar arası cümle bölünmesin diye
+            # sayfaları boş satır olmadan birleştir.
+            lines = [ln for ln in lines if not PAGE_NO_RE.fullmatch(ln.strip())]
+            pages.append("\n".join(lines))
+        return "\n".join(pages)
     if suffix in (".html", ".htm"):
         parser = _HTMLText()
         parser.feed(path.read_text(encoding="utf-8", errors="replace"))
@@ -97,7 +107,11 @@ def extract_text(path: Path) -> str:
 # 2. Satır birleştirme
 # ---------------------------------------------------------------------------
 
-BULLET_RE = re.compile(r"^\s*([•▪◦●■\-–—*]|\d{1,2}[.)]|[a-z][.)])\s+")
+BULLET_RE = re.compile(r"^\s*([•▪◦●■\-–—*Î]|\d{1,2}[.)]|[a-z][.)])\s+")
+# Sözlük/bağlantı işaretleri ve Wingdings'ten gelen ok glifleri metinden silinir.
+MARKER_RE = re.compile(r"[►▶▸➔➜➤🡺🡲→]\s*")
+SECTION_HEADING_RE = re.compile(r"^\d{1,2}(\.\d{1,2})*\.?\s+\S")
+TOC_RE = re.compile(r"\.{4,}|…{2,}")
 END_PUNCT = tuple(".!?:;…")
 LOWER_START_RE = re.compile(r"^[a-zäöüßçğıöşü]")
 
@@ -111,11 +125,14 @@ def to_blocks(text: str) -> list[str]:
     (Kinder-|geld → Kindergeld); büyük harfle devam ediyorsa korunur
     (Kindergeld-|Antrag → Kindergeld-Antrag)."""
     text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n")
-    text = text.replace("­", "")  # yumuşak tire
+    text = text.replace("\u00ad", "")  # yumuşak tire
+    text = MARKER_RE.sub("", text)
     blocks: list[str] = []
     current = ""
     for raw_line in text.split("\n"):
         line = " ".join(raw_line.split())
+        if TOC_RE.search(line):  # içindekiler satırı
+            line = ""
         if not line:
             if current:
                 blocks.append(current)
@@ -127,7 +144,12 @@ def to_blocks(text: str) -> list[str]:
         # Kısa ve büyük harfle devam edilen satır büyük olasılıkla başlıktır.
         heading = (len(current) < 40 and not current.endswith(("-", ","))
                    and not LOWER_START_RE.match(line))
-        starts_new = BULLET_RE.match(line) or current.endswith(END_PUNCT) or heading
+        # "4.2 Meslek eğitimi" gibi numaralı bölüm başlıkları kendi bloğudur.
+        section = SECTION_HEADING_RE.match(line) and not current.endswith(("-", ","))
+        prev_section = (SECTION_HEADING_RE.match(current) and not current.endswith(END_PUNCT)
+                        and not LOWER_START_RE.match(line))
+        starts_new = (BULLET_RE.match(line) or current.endswith(END_PUNCT) or heading
+                      or section or prev_section)
         if starts_new:
             blocks.append(current)
             current = line
@@ -441,14 +463,23 @@ def process(manifest_rows, base_dir: Path, embed, filters: Filters, min_words: i
     return results
 
 
-def build_outputs(results, seed: int, sample_size: int):
-    """Kabul edilen çiftlere kimlik verir, tekrarları atar."""
+def build_outputs(results, seed: int, sample_size: int, max_per_doc: int | None = None):
+    """Kabul edilen çiftlere kimlik verir, tekrarları atar. max_per_doc
+    verilirse her belgeden en çok o kadar çift (seed'li seçimle, belge
+    sırası korunarak) alınır; böylece tek belge seti domine etmez."""
     records, report = [], []
     seen = {}
     counter = 0
     for res in results:
-        for s, t, score, reason, st in res.rows:
+        keep_idx = None
+        if max_per_doc is not None:
+            ok = [k for k, row in enumerate(res.rows) if row[3] is None]
+            if len(ok) > max_per_doc:
+                keep_idx = set(random.Random(f"{seed}:{res.doc_id}").sample(ok, max_per_doc))
+        for k, (s, t, score, reason, st) in enumerate(res.rows):
             key = norm_key(s)
+            if reason is None and keep_idx is not None and k not in keep_idx:
+                reason = "belge_kotasi"
             if reason is None and key in seen:
                 reason = f"tekrar:{seen[key]}"
             eid = ""
@@ -542,6 +573,8 @@ def main(argv=None) -> int:
     ap.add_argument("--min-words", type=int, default=4)
     ap.add_argument("--allow-number-mismatch", action="store_true",
                     help="Sayıları farklı çiftleri atma (varsayılan: at)")
+    ap.add_argument("--max-per-doc", type=int, default=None,
+                    help="Her belgeden en çok bu kadar çift al (çeşitlilik için)")
     ap.add_argument("--seed", type=int, default=20261210)
     ap.add_argument("--sample-size", type=int, default=20)
     ap.add_argument("--dump-sentences", action="store_true",
@@ -567,7 +600,7 @@ def main(argv=None) -> int:
     filters = Filters(min_score=args.min_score, require_same_numbers=not args.allow_number_mismatch)
     embed = labse_embedder(args.model)
     results = process(rows, base, embed, filters, args.min_words)
-    records, report, sample = build_outputs(results, args.seed, args.sample_size)
+    records, report, sample = build_outputs(results, args.seed, args.sample_size, args.max_per_doc)
     meta = {
         "manifest": f"{args.manifest} (sha256 {sha256_file(args.manifest)[:16]}…)",
         "model": args.model,
@@ -575,6 +608,7 @@ def main(argv=None) -> int:
         "min_words": args.min_words,
         "sayi_esitligi": "zorunlu" if filters.require_same_numbers else "kapalı",
         "seed": args.seed,
+        "max_per_doc": args.max_per_doc or "yok",
     }
     for r in rows:
         meta[f"{r['doc_id']} sha256"] = (f"de {sha256_file(base / r['path_de'])[:16]}… / "
