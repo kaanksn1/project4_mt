@@ -29,6 +29,7 @@ Dondurma zamanı (yerel): 2026-12-10 21:34. Bu dosyalar model çıktısı görü
 | `data/frozen/custom/tur_Latn-deu_Latn.ref.jsonl` | 264 | `87fadeddda4b28fd2b5cbaf6bb106a033bd009cca9a8bbee2acaa2ffe93fa26c` |
 | `data/frozen/custom/summary.md` |  | `f484c53b3261fc9c9dc928945946b8001e92ac6fa37c664347714b853c57bdf6` |
 | `data/frozen/custom/manifest.csv` |  | `1669c1397db0bd0b782f2e44cd087e8988c723c382522c014a5244669c71636c` |
+| `data/frozen/custom/cleaning_report.md` |  | `c787d05e149e22a33efcbe15900eea3d0c19b4ddf7c3e6bd49b2d2690d3c1c86` |
 
 `*.input.jsonl`: `example_id`, `source_text` (modele verilen tek girdi). `*.ref.jsonl`: `example_id`, `target_text` (yalnızca puanlamada).
 
