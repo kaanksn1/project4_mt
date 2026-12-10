@@ -1,0 +1,222 @@
+"""eval/llm_judge.py testleri (gerçek hakem yok; sahte komut kullanılır)."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from eval import human_form as hf
+from eval import llm_judge as lj
+
+D1, D2 = "deu_Latn-tur_Latn", "tur_Latn-deu_Latn"
+IDS = [f"flores-{i:04d}" for i in range(300)]
+
+# Sahte hakem: stdin'deki isteme bakar; metni "DIRECT" olan adayı seçer.
+# JUDGE_MODE=a -> her zaman A (konum yanlılığı); =bad -> VERDICT satırı yok.
+FAKE = r'''
+import os, re, sys
+p = sys.stdin.read() if len(sys.argv) < 2 else open(sys.argv[1], encoding="utf-8").read()
+mode = os.environ.get("JUDGE_MODE", "smart")
+if mode == "bad":
+    print("I think A is better."); sys.exit(0)
+if mode == "a":
+    print("VERDICT: A"); sys.exit(0)
+a = re.search(r"Candidate A \(.*?\):\n(.*)\n", p).group(1)
+b = re.search(r"Candidate B \(.*?\):\n(.*)\n", p).group(1)
+v = "TIE" if a == b else ("A" if a.startswith("DIRECT") else "B")
+print("Reasoning.\nVERDICT: " + v)
+'''
+
+
+def runs(identical=()):
+    out = {}
+    for d in (D1, D2):
+        src = {i: {"example_id": i, "source_text": f"S {i}", "target_text": f"R {i}"} for i in IDS}
+        direct = {i: {"example_id": i, "prediction_text": f"DIRECT {i}"} for i in IDS}
+        pivot = {i: {"example_id": i, "prediction_text": f"DIRECT {i}" if i in identical else f"PIVOT {i}"}
+                 for i in IDS}
+        out[d] = (src, direct, pivot)
+    return out
+
+
+class PromptTests(unittest.TestCase):
+    def test_prompt_contents(self):
+        p = lj.build_prompt(D1, "Hallo Welt.", "Merhaba dünya.", "Selam dünya.")
+        self.assertIn("German source sentence", p)
+        self.assertIn("Turkish translations", p)
+        self.assertNotIn("Reference", p)
+        self.assertNotIn("direct", p.lower().replace("directly", ""))
+        p3 = lj.build_prompt(D1, "x", "a", "b", reference="ref metni")
+        self.assertIn("Reference translation (Turkish):\nref metni", p3)
+
+    def test_parse_verdict(self):
+        self.assertEqual(lj.parse_verdict("blah\nVERDICT: b"), "B")
+        self.assertEqual(lj.parse_verdict("VERDICT: A\n...\n**VERDICT:** TIE"), "TIE")
+        self.assertEqual(lj.parse_verdict("Verdict = review"), "REVIEW")
+        self.assertIsNone(lj.parse_verdict("A is better"))
+        self.assertIsNone(lj.parse_verdict("VERDICT: C"))
+
+
+class JobTests(unittest.TestCase):
+    def setUp(self):
+        self.plan = hf.build_plan(IDS, [D1, D2])
+
+    def test_three_rounds_swap_and_balance(self):
+        jobs = lj.build_jobs(self.plan, runs())
+        self.assertEqual(len(jobs), 2 * 200 * 3)
+        by = {}
+        for j in jobs:
+            by.setdefault((j["direction"], j["example_id"]), {})[j["round"]] = j
+        for rs in by.values():
+            self.assertEqual((rs[1]["A"], rs[1]["B"]), (rs[2]["B"], rs[2]["A"]))
+            self.assertEqual((rs[1]["A"], rs[1]["B"]), (rs[3]["A"], rs[3]["B"]))
+            self.assertNotIn("Reference", rs[1]["prompt"])
+            self.assertIn("Reference", rs[3]["prompt"])
+        for d in (D1, D2):
+            r1 = [j for j in jobs if j["direction"] == d and j["round"] == 1]
+            self.assertEqual(sum(j["A"] == "direct" for j in r1), 100)
+
+    def test_judge_ids_match_plan(self):
+        jobs = lj.build_jobs(self.plan, runs())
+        self.assertEqual({j["example_id"] for j in jobs if j["direction"] == D1},
+                         set(self.plan["directions"][D1]["judge_ids"]))
+
+    def test_missing_reference_stops(self):
+        r = runs()
+        eid = self.plan["directions"][D1]["judge_ids"][0]
+        r[D1][0][eid]["target_text"] = " "
+        with self.assertRaises(hf.FormError):
+            lj.build_jobs(self.plan, r)
+
+
+class AggregateLogicTests(unittest.TestCase):
+    def job(self, rnd, a="direct", b="pivot"):
+        return {"job_id": f"{D1}|x|r{rnd}", "direction": D1, "example_id": "x", "round": rnd, "A": a, "B": b,
+                "identical": False}
+
+    def decide(self, v1, v2, v3):
+        jobs = [self.job(1), self.job(2, "pivot", "direct"), self.job(3)]
+        res = [{"job_id": j["job_id"], "verdict": v} for j, v in zip(jobs, (v1, v2, v3)) if v]
+        return lj.per_judge_decisions(jobs, res)[(D1, "x")]
+
+    def test_consistent_and_confirmed(self):
+        it = self.decide("A", "B", "A")  # R1 A=direct, R2 B=direct, R3 A=direct
+        self.assertEqual((it["blind"], it["final"]), ("direct", "direct"))
+
+    def test_position_bias_becomes_review(self):
+        it = self.decide("A", "A", "A")
+        self.assertEqual((it["r1"], it["r2"], it["blind"], it["final"]), ("direct", "pivot", "review", "review"))
+        self.assertIn("R1≠R2 (konum)", it["reasons"])
+
+    def test_reference_conflict_flagged(self):
+        it = self.decide("A", "B", "B")
+        self.assertEqual((it["blind"], it["r3"], it["final"]), ("direct", "pivot", "review"))
+        self.assertIn("R3 referansla farklı", it["reasons"])
+
+    def test_missing_round_is_review(self):
+        it = self.decide("TIE", "TIE", None)
+        self.assertEqual(it["final"], "review")
+        self.assertTrue(any(r.startswith("eksik_tur") for r in it["reasons"]))
+
+    def test_council(self):
+        self.assertEqual(lj.council(["direct", "direct", "direct"]), "direct")
+        self.assertEqual(lj.council(["direct", "direct", "pivot"]), "review")
+        self.assertEqual(lj.council(["direct", "direct", "pivot"], "majority"), "direct")
+        self.assertEqual(lj.council(["review", "review", "direct"], "majority"), "review")
+
+    def test_kappa_and_agreement(self):
+        self.assertEqual(lj.cohen_kappa([("direct", "direct"), ("pivot", "pivot")]), 1.0)
+        self.assertAlmostEqual(lj.cohen_kappa([("direct", "direct"), ("direct", "pivot"),
+                                               ("pivot", "direct"), ("pivot", "pivot")]), 0.0)
+        pred = {1: "direct", 2: "review", 3: "pivot", 4: "tie"}
+        human = {1: "direct", 2: "pivot", 3: "direct", 4: "review"}
+        s = lj.agreement_stats(pred, human)
+        self.assertEqual((s["n"], s["decided"]), (3, 2))
+        self.assertAlmostEqual(s["coverage"], 2 / 3)
+        self.assertAlmostEqual(s["accuracy_on_decided"], 0.5)
+        self.assertAlmostEqual(s["correct_over_all"], 1 / 3)
+
+
+class EndToEndTests(unittest.TestCase):
+    def test_prepare_run_resume_aggregate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            fake = t / "fake_judge.py"
+            fake.write_text(FAKE, encoding="utf-8")
+            ids = IDS[:120]
+            src_rows = [{"example_id": i, "source_text": f"S {i}", "target_text": f"R {i}"} for i in ids]
+            hf_path = t / "in.jsonl"
+            hf_path.write_text("".join(json.dumps(r) + "\n" for r in src_rows), encoding="utf-8")
+            self.assertEqual(hf.main(["sample", "--test-input", str(hf_path), "--direction", D1, "--direction", D2,
+                                      "--judge-n", "12", "--calib-n", "4", "--required", "3",
+                                      "--out", str(t / "plan.json")]), 0)
+            plan0 = json.loads((t / "plan.json").read_text())
+            entries = []
+            for d in (D1, D2):
+                for route, txt in (("direct", "DIRECT"), ("pivot", "PIVOT")):
+                    rows = [{"example_id": i, "prediction_text": f"{txt} {i}"} for i in ids]
+                    same_id = plan0["directions"][d]["judge_ids"][0]
+                    if route == "pivot":  # hakem alt kümesinde bir aynı çıktı
+                        rows[ids.index(same_id)]["prediction_text"] = f"DIRECT {same_id}"
+                    (t / f"{route}_{d}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows),
+                                                          encoding="utf-8")
+                entries.append({"name": d, "input": "in.jsonl", "direct": f"direct_{d}.jsonl",
+                                "pivot": f"pivot_{d}.jsonl"})
+            (t / "manifest.json").write_text(json.dumps({"directions": entries}), encoding="utf-8")
+            self.assertEqual(lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest",
+                                      str(t / "manifest.json"), "--out", str(t / "jobs.jsonl")]), 0)
+            cmd = f"{sys.executable} {fake}"
+            res = t / "smart.jsonl"
+            # önce 2 madde, sonra tamamı: devam ettirme
+            self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "smart", "--cmd", cmd,
+                                      "--out", str(res), "--limit", "2", "--workers", "2"]), 0)
+            self.assertEqual(len(hf.read_jsonl(res)), 2 * 3)
+            self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "smart", "--cmd", cmd,
+                                      "--out", str(res), "--workers", "3"]), 0)
+            self.assertEqual(len(hf.read_jsonl(res)), 2 * 12 * 3)
+            # konum yanlısı ikinci hakem, {prompt_file} ile
+            import os
+            os.environ["JUDGE_MODE"] = "a"
+            try:
+                self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "biased",
+                                          "--cmd", f"{sys.executable} {fake} {{prompt_file}}",
+                                          "--out", str(t / "biased.jsonl")]), 0)
+                os.environ["JUDGE_MODE"] = "bad"
+                self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "bad", "--cmd", cmd,
+                                          "--out", str(t / "bad.jsonl"), "--limit", "1", "--retries", "0"]), 1)
+            finally:
+                del os.environ["JUDGE_MODE"]
+
+            plan = json.loads((t / "plan.json").read_text())
+            human = t / "human.jsonl"
+            hrows = []
+            for d in (D1, D2):
+                for k, eid in enumerate(plan["directions"][d]["calibration_candidates"][:4]):
+                    hrows.append({"direction": d, "example_id": eid, "label": "direct" if k < 3 else "review"})
+            human.write_text("".join(json.dumps(r) + "\n" for r in hrows), encoding="utf-8")
+
+            out = t / "rep"
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(res),
+                                      "--human", str(human), "--out", str(out)]), 0)
+            dec = hf.read_jsonl(out / "judge_decisions.jsonl")
+            self.assertEqual(len(dec), 24)
+            same = [r for r in dec if r["identical"]]
+            for r in dec:
+                expected = "tie" if r["identical"] else "direct"
+                self.assertEqual(r["council"], expected)
+            report = (out / "report.md").read_text(encoding="utf-8")
+            self.assertIn("Cohen κ", report)
+
+            out2 = t / "rep2"
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(res),
+                                      str(t / "biased.jsonl"), "--out", str(out2)]), 0)
+            dec2 = hf.read_jsonl(out2 / "judge_decisions.jsonl")
+            self.assertTrue(all(r["judges"]["biased"]["final"] == "review" for r in dec2))
+            self.assertTrue(all(r["council"] == ("tie" if r["identical"] else "review") for r in dec2))
+            queue = (out2 / "review_queue.csv").read_text(encoding="utf-8-sig").splitlines()
+            self.assertEqual(len(queue) - 1, sum(not r["identical"] for r in dec2))
+            self.assertTrue(same)
+
+
+if __name__ == "__main__":
+    unittest.main()

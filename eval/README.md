@@ -53,6 +53,51 @@ FLORES çok yönlü olduğu için iki yönün `example_id`'leri aynıdır; plan 
 - Yön başına CSV yedek olarak üretilir (openpyxl yoksa yalnızca CSV).
 - `collect` zorunlu satırda boş ya da geçersiz karar görürse durur ve satır kodlarını listeler.
 
+## LLM hakemi (`llm_judge.py`)
+
+Aynı plan dosyasını kullanır: hakem, plandaki yön başına 200 maddeye karar verir; insanın gördüğü 40 madde bunların içindedir.
+
+| Adım | Komut | Çıktı |
+|---|---|---|
+| `prepare` | `python eval/llm_judge.py prepare --plan eval/plan/flores_plan.json --manifest eval/form_manifest.json --out eval/judge/flores_jobs.jsonl` | Her madde için 3 iş (R1 kör, R2 A/B yer değiştirmiş, R3 referanslı) |
+| `run` | aşağıda, hakem başına bir kez | `eval/judge/results/flores_<hakem>.jsonl` |
+| `aggregate` | `python eval/llm_judge.py aggregate --jobs eval/judge/flores_jobs.jsonl --results eval/judge/results/flores_*.jsonl --human eval/human/flores_human_decisions.jsonl --out eval/judge/report_flores` | `report.md`, `judge_decisions.jsonl`, `review_queue.csv` |
+
+Manifest `human_form` ile aynıdır; girdi dosyasında R3 için `target_text` (referans) olmalı.
+
+```bash
+# Claude (abonelik, Sonnet 5.5): hazır komut
+python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge claude \
+    --out eval/judge/results/flores_claude.jsonl --workers 3
+# Gemini (abonelik, agy)
+python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge gemini \
+    --cmd "agy -p {prompt} --disable-slash-commands" --out eval/judge/results/flores_gemini.jsonl --workers 6
+# Codex (arkadaşın bilgisayarında; repo klonlanır, yalnızca sonuç dosyası geri gelir)
+python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
+    --cmd "codex exec {prompt}" --out eval/judge/results/flores_codex.jsonl --workers 3
+```
+
+- Her iş **ayrı bir süreç** ve boş bir geçici klasörde çalışır: R2, R1'i görmez (yeni oturum); hakem proje dosyalarını görmez.
+- Yarıda kalırsa aynı komut kaldığı yerden devam eder. Deneme için `--limit 5`.
+- Komutta `{prompt}` istemi argüman olarak, `{prompt_file}` dosya yolu olarak verir; ikisi yoksa istem stdin'den gider.
+- Hakem cevabının son satırı `VERDICT: A|B|TIE|REVIEW` olmalı; okunamayan cevap bir kez yeniden denenir, yine okunamazsa `review` sayılır.
+
+### Birleştirme kuralları (önceden kayıtlı)
+
+| Aşama | Kural |
+|---|---|
+| Kör karar | R1 ve R2 aynı rotayı (ya da ikisi de beraberliği) seçtiyse o; değilse `review` (konum yanlılığı) |
+| Son karar (hakem başına) | Kör karar R3 (referanslı) ile aynıysa o; değilse `review` ve iki dilli incelemeye |
+| Konsey | Varsayılan oy birliği: hakemlerin son kararları aynıysa o, biri bile farklıysa `review`. `--council majority` ile çoğunluk |
+| Aynı çıktı | İki aday birebir aynıysa `tie` (hakem kararı raporlanır ama konseyi etkilemez) |
+| Kalibrasyon | Kappa rota etiketleri (`direct`/`pivot`/`tie`) üzerinden, yön başına. `review` çekimser: insan çekimserse madde sayılmaz; hakem çekimserse kapsamayı düşürür. Rapor: kapsama, karar verilenlerde doğruluk, doğru/tümü, Cohen κ |
+
+### Deneme ölçümleri (10 Ara, 2 madde × 3 tur)
+
+- Claude Sonnet 5.5 (`claude -p`): iş başına ~4–5 sn; 3 işçiyle 1.200 iş ≈ 30 dk.
+- Gemini (`agy -p`): iş başına ~45 sn; 6 işçiyle 1.200 iş ≈ 2,5 saat. Hangi Gemini modelinin kullanıldığı rapora yazılmalı (`--model` ile sabitlenebilir).
+- İki hakem de bariz tarih ve olumsuzluk hatalarını üç turda tutarlı yakaladı.
+
 ## Testler
 
 ```bash
