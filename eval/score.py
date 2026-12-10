@@ -87,9 +87,6 @@ def load_set(entry, base: Path, systems):
     inp_path = base / entry["input"]
     inputs = index_by_id(read_jsonl(inp_path), inp_path, [])
     refs, ref_path = manifest_references(entry, base, inputs, inp_path)
-    if set(refs) != set(inputs):
-        raise FormError(f"{entry['dataset']} {entry['direction']}: referans ve girdi kimlikleri aynı değil "
-                        f"(fark {len(set(refs) ^ set(inputs))})")
     ids = list(inputs)
     outs, files, warnings = {}, {"input": {"path": str(inp_path), "sha256": sha256_file(inp_path)},
                                  "reference": {"path": str(ref_path), "sha256": sha256_file(ref_path)}}, []

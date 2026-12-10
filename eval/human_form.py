@@ -95,7 +95,13 @@ def manifest_references(entry, base: Path, inputs: dict, input_path) -> tuple[di
     """Manifestte 'reference' varsa ayrı dosyadan, yoksa girdideki target_text'ten referanslar."""
     if entry.get("reference"):
         path = base / entry["reference"]
-        return load_references(path), path
+        refs = load_references(path)
+        missing = [i for i in inputs if i not in refs]
+        extra = [i for i in refs if i not in inputs]
+        if missing or extra:
+            raise FormError(f"{path}: referans ve girdi kimlikleri birebir eşleşmiyor (eksik {len(missing)}, "
+                            f"fazla {len(extra)}; ilk: {(missing or extra)[0]})")
+        return refs, path
     missing = [i for i, r in inputs.items() if not isinstance(r.get("target_text"), str)]
     if missing:
         raise FormError(f"{input_path}: target_text yok (ilk: {missing[0]}); manifestte 'reference' dosyası verin")

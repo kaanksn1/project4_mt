@@ -375,3 +375,33 @@ class Kisi1ReviewTests(unittest.TestCase):
                 self.assertTrue(dec["bilingual_review"])
                 queue = (o / "review_queue.csv").read_text(encoding="utf-8-sig").splitlines()
                 self.assertEqual(len(queue), 2)
+
+
+class Kisi1SecondRoundTests(unittest.TestCase):
+    def test_partial_line_cut_inside_utf8_char(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "r.jsonl"
+            whole = json.dumps({"job_id": "a", "verdict": "A", "output": "ğüşıöç"}, ensure_ascii=False) + "\n"
+            partial = json.dumps({"job_id": "b", "verdict": "B", "output": "çeviri ğ"}, ensure_ascii=False).encode()
+            cut = partial[:partial.index("ğ".encode()) + 1]  # ğ'nin iki baytından yalnızca biri
+            p.write_bytes(whole.encode() + cut)
+            self.assertEqual([r["job_id"] for r in lj.read_results(p)], ["a"])
+            self.assertEqual(set(lj.load_done(p)), {"a"})
+            lj.repair_tail(p)
+            self.assertEqual(p.read_bytes(), whole.encode())
+
+    def test_corrupt_middle_line_still_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "r.jsonl"
+            p.write_bytes(b'{"job_id": "a"\n{"job_id": "b", "verdict": "A"}\n')
+            with self.assertRaises(hf.FormError):
+                lj.read_results(p)
+
+    def test_prepare_rejects_extra_reference_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            Kisi1ReviewTests._setup(None, t)
+            with open(t / "ref.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"example_id": "fazla", "target_text": "x"}) + "\n")
+            self.assertEqual(lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest", str(t / "m.json"),
+                                      "--out", str(t / "jobs.jsonl")]), 2)

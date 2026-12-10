@@ -217,19 +217,20 @@ def call_judge(template: str, prompt: str, timeout: float) -> tuple[int, str, st
 
 
 def read_results(path) -> list[dict]:
-    """Sonuç dosyası. Süreç yazarken öldürüldüyse yalnızca SON satır yarım olabilir; o atlanır."""
-    lines = Path(path).read_text(encoding="utf-8").split("\n")
+    """Sonuç dosyası. Süreç yazarken öldürüldüyse yalnızca SON satır yarım olabilir (bir UTF-8
+    karakterinin ortasında bile); o, çözümlemeden önce bayt düzeyinde ayrılıp atlanır."""
+    data = Path(path).read_bytes()
+    if data and not data.endswith(b"\n"):
+        data = data[:data.rfind(b"\n") + 1]
+        print(f"[uyarı] {path}: yarım kalmış son satır atlandı", file=sys.stderr)
     rows = []
-    for no, line in enumerate(lines, start=1):
-        if not line.strip():
+    for no, raw in enumerate(data.split(b"\n"), start=1):
+        if not raw.strip():
             continue
         try:
-            rows.append(json.loads(line))
-        except json.JSONDecodeError:
-            if no == len(lines):  # dosya sonunda satır sonu yok: yarım kalmış kayıt
-                print(f"[uyarı] {path}: yarım kalmış son satır atlandı", file=sys.stderr)
-                continue
-            raise FormError(f"{path}: satır {no}: JSON okunamadı")
+            rows.append(json.loads(raw.decode("utf-8")))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise FormError(f"{path}: satır {no}: okunamadı ({type(exc).__name__})") from exc
     return rows
 
 
