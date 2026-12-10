@@ -1,0 +1,4 @@
+# GEÇİCİ — ortak dosya, grupça onaylanmalı (Kişi 4 önerisi).
+# Örnek JSONL dosyaları satır sonu dönüşümü olmadan saklanır ve checkout edilir;
+# böylece koşu kayıtlarındaki sha256 değerleri Windows checkout'unda da eşleşir.
+examples/**/*.jsonl -text
