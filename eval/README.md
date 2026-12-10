@@ -100,6 +100,29 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 - Gemini (`agy -p`): iş başına ~40–45 sn. Süre modelden bağımsız (varsayılan, Hydrogen Medium ve Hydrogen Low aynı); yük agy'nin kendi açılışında. Bu yüzden model kaliteye göre seçildi: **Gemini 4 Hydrogen (Medium)**; 8 işçiyle 1.200 iş ≈ 1,7 saat.
 - İki hakem de bariz tarih ve olumsuzluk hatalarını üç turda tutarlı yakaladı.
 
+## Otomatik skorlar (`score.py`)
+
+Tüm test setinde (FLORES devtest 1.012 × iki yön, kendi DE→TR seti) corpus BLEU (taban) ve chrF++. Direct ile pivot farkı için eşli bootstrap (1.000 örnek, seed 20261212): fark, farkın %95 güven aralığı ve tek yönlü p. sacreBLEU imzaları rapora yazılır.
+
+```bash
+python eval/score.py --manifest eval/score_manifest.json --out eval/scores
+```
+
+```json
+{"systems": ["direct", "pivot"],
+ "sets": [
+   {"dataset": "flores_devtest", "direction": "deu_Latn-tur_Latn",
+    "input": "../data/frozen/flores/devtest_deu_Latn-tur_Latn.jsonl",
+    "direct": "../runs/direct/flores_deu_tur.jsonl", "pivot": "../runs/pivot/flores_deu_tur.jsonl"},
+   {"dataset": "custom_public_service", "direction": "deu_Latn-tur_Latn", "input": "...", "direct": "...", "pivot": "..."}
+ ]}
+```
+
+- Çıktıdaki kimlikler referansla birebir aynı olmalı, yoksa durur. Sıra farklı olabilir.
+- Boş çıktı silinmez; boş metin olarak puanlanır ve uyarı verilir.
+- Varsayılan sacreBLEU ayarları (BLEU `tok:13a`, chrF++ `nw:2`); imza `scores.md` sonunda.
+- 1.012 cümle × 1.000 bootstrap ≈ 0,5 sn.
+
 ## Testler
 
 ```bash
