@@ -1,0 +1,3 @@
+doc_id,publisher,title,edition,url_de,url_tr,path_de,path_tr
+kg-merkblatt,Bundesagentur für Arbeit / Familienkasse,Merkblatt Kindergeld,2026 (iki sürümün baskısı aynı olmalı),https://www.arbeitsagentur.de/datei/merkblatt-kindergeld-kg2-fuer-2026_ba057307.pdf,https://www.arbeitsagentur.de/datei/kg2-t-merkblattkindergeld_ba014323.pdf,../../data/raw/custom/kg-merkblatt.de.pdf,../../data/raw/custom/kg-merkblatt.tr.pdf
+drk-fair,Deutsches Rotes Kreuz,fair für alle,(sayfadaki tarih),https://www.drk-eu.de/fair-fuer-alle-1-de-tr,https://www.drk-eu.de/fair-fuer-alle-1-de-tr,../../data/raw/custom/drk-fair.de.txt,../../data/raw/custom/drk-fair.tr.txt
