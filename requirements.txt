@@ -3,6 +3,15 @@
 #   NVIDIA (CUDA 12.8): pip install torch --index-url https://download.pytorch.org/whl/cu128
 #   README §7'deki WSL2 / ROCm ortamı: torch 2.9.1 + ROCm 7.2.1
 # transformers, .bin ağırlıkları güvenli yüklemek için torch>=2.6 ister.
+#
+# ROCm (Kişi 1) — torch'u ezmemek için sıra önemli:
+#   1) python -c "import torch; print(torch.__version__, torch.version.hip, torch.cuda.is_available())"
+#      çıktı ör. "2.9.1+rocm7.2.1 7.2... True" olmalı (hip dolu, True).
+#   2) pip install -r requirements.txt --no-deps  (torch'a dokunmaz; diğer paketleri kurar)
+#      gerekirse ardından: pip install "transformers==5.27.0" --no-deps ve eksik bağımlılıklar
+#   3) 1. adımı tekrar çalıştır; sürüm ve True değişmemiş olmalı.
+# Asla önce "pip install -r requirements.txt" (bağımlılıklarla) çalıştırma: PyPI'dan CUDA torch'u
+# çekip ROCm kurulumunun yerine geçebilir.
 torch>=2.6
 transformers==5.27.0     # mt/nllb.py bu sürümle denendi
 huggingface_hub>=1.0     # snapshot_download; transformers ile birlikte gelir

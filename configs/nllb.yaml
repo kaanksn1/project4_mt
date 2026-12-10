@@ -8,7 +8,7 @@ use_safetensors: false   # bu revision'daki pytorch_model.bin yüklenir (torch>=
 num_beams: 4             # hocanın varsayılanı: 4 beam, iki rotada aynı
 do_sample: false         # örnekleme yok; beam search belirlenimci
 # Üretilecek yeni token üst sınırı. Hocanın baseline tablosunda bu ayar yok.
-# Ekip notunda 96 önerildi; ancak dondurulmuş girdilerin KAYNAK tarafı NLLB
+# Kişi 5 96 önerdi (PR #2 yorumu); ancak dondurulmuş girdilerin KAYNAK tarafı NLLB
 # tokenizer'ıyla ölçüldüğünde (referanslara ve model çıktısına bakılmadan) en uzun
 # cümleler 103–111 token. 96'da bu cümlelerin çevirisi yarıda kesilirdi.
 # Sınıra takılan çıktılar yine de koşu kaydında 'truncated' altında listelenir.
