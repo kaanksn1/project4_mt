@@ -26,7 +26,7 @@
 Kullanım:
   python eval/human_form.py sample --test-input data/frozen/flores/<girdi>.jsonl \\
       --direction deu_Latn-tur_Latn --direction tur_Latn-deu_Latn --out eval/plan/flores_plan.json
-  python eval/human_form.py make --plan eval/plan/flores_plan.json --manifest eval/form_manifest.json \\
+  python eval/human_form.py make --plan eval/plan/flores_plan.json --manifest eval/manifests/flores.json \\
       --out eval/forms/flores
   python eval/human_form.py collect --form eval/forms/flores/form.xlsx \\
       --mapping eval/forms/flores/mapping.json --out eval/human/flores_human_decisions.jsonl

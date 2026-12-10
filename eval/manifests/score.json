@@ -1,0 +1,40 @@
+{
+  "systems": [
+    "direct",
+    "pivot"
+  ],
+  "sets": [
+    {
+      "dataset": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "input": "../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+      "reference": "../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",
+      "direct": "../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+      "pivot": "../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl"
+    },
+    {
+      "dataset": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "input": "../../data/frozen/flores/tur_Latn-deu_Latn.input.jsonl",
+      "reference": "../../data/frozen/flores/tur_Latn-deu_Latn.ref.jsonl",
+      "direct": "../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+      "pivot": "../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl"
+    },
+    {
+      "dataset": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "input": "../../data/frozen/custom/deu_Latn-tur_Latn.input.jsonl",
+      "reference": "../../data/frozen/custom/deu_Latn-tur_Latn.ref.jsonl",
+      "direct": "../../runs/direct/custom_deu_Latn-tur_Latn.jsonl",
+      "pivot": "../../runs/pivot/custom_deu_Latn-tur_Latn.jsonl"
+    },
+    {
+      "dataset": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "input": "../../data/frozen/custom/tur_Latn-deu_Latn.input.jsonl",
+      "reference": "../../data/frozen/custom/tur_Latn-deu_Latn.ref.jsonl",
+      "direct": "../../runs/direct/custom_tur_Latn-deu_Latn.jsonl",
+      "pivot": "../../runs/pivot/custom_tur_Latn-deu_Latn.jsonl"
+    }
+  ]
+}

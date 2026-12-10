@@ -10,13 +10,14 @@ Manifest (yollar manifest dosyasına göre):
   {"systems": ["direct", "pivot"],            # isteğe bağlı; ilk iki sistem karşılaştırılır
    "sets": [
      {"dataset": "flores_devtest", "direction": "deu_Latn-tur_Latn",
-      "input": "../data/frozen/flores/devtest_deu_Latn-tur_Latn.jsonl",   # example_id, target_text
-      "direct": "../runs/direct/flores_deu_tur.jsonl",                     # example_id, prediction_text
-      "pivot": "../runs/pivot/flores_deu_tur.jsonl"},
+      "input": "../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",     # example_id, source_text
+      "reference": "../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",   # example_id, target_text
+      "direct": "../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",         # example_id, prediction_text
+      "pivot": "../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl"},
      ...]}
 
 Kullanım:
-  python eval/score.py --manifest eval/score_manifest.json --out eval/scores
+  python eval/score.py --manifest eval/manifests/score.json --out eval/scores   # hazır manifest: 2 set × 2 yön
 """
 from __future__ import annotations
 

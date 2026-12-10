@@ -1,0 +1,18 @@
+{
+  "directions": [
+    {
+      "name": "deu_Latn-tur_Latn",
+      "input": "../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+      "reference": "../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",
+      "direct": "../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+      "pivot": "../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl"
+    },
+    {
+      "name": "tur_Latn-deu_Latn",
+      "input": "../../data/frozen/flores/tur_Latn-deu_Latn.input.jsonl",
+      "reference": "../../data/frozen/flores/tur_Latn-deu_Latn.ref.jsonl",
+      "direct": "../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+      "pivot": "../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl"
+    }
+  ]
+}
