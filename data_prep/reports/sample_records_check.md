@@ -2,7 +2,8 @@
 
 - Girdi: `data_prep/samples/sample_records.jsonl`
 - SHA-256: `55db507212c5e9d3f4e9e7a5d10a2af2846778f2d9616e84b444c6dcbe20a0d8`
-- Dil yönü (taslak): `tr` → `en`
+- Dil yönü: `tur_Latn` → `eng_Latn` (NLLB kodları)
+- Mod: hazırlık
 - Bölmeler: resmî bölmeler (sızıntı = UYARI, silinmez)
 - Dolu satır: 15; JSON olarak okunan: 15; şema kontrolünü geçen: 15
 - Sonuç: **DEVAM** (0 DURDUR, 11 UYARI bulgusu)
@@ -45,7 +46,7 @@
 
 ## Bölüm başına kayıt sayısı (şemayı geçenler)
 
-| Bölüm | Kayıt | Boş çift (C01) |
+| Bölüm | Kayıt | Boş çift (C01/F03) |
 |---|---|---|
 | train | 10 | 1 |
 | validation | 3 | 0 |
@@ -59,7 +60,7 @@
 | train ∩ test | 0 | 1 | 0 | 1 |
 | validation ∩ test | 0 | 0 | 0 | 0 |
 
-Normalize kuralı: NFC → dile duyarlı küçük harf (tr: I→ı, İ→i) → noktalama yerine boşluk → boşlukları tekleştirme.
+Normalize kuralı: NFC → dile duyarlı küçük harf (azj_Latn, crh_Latn, tur_Latn: I→ı, İ→i; diğerleri str.lower) → noktalama yerine boşluk → boşlukları tekleştirme.
 
 ## Kontrol kataloğu
 
@@ -69,6 +70,9 @@ Normalize kuralı: NFC → dile duyarlı küçük harf (tr: I→ı, İ→i) → 
 | S02 | Zorunlu alanlar var ve metin (string) | DURDUR | Dosya düzeltilir |
 | S03 | split değeri train / validation / test | DURDUR | Eşleme kuralı düzeltilir |
 | S04 | example_id boş değil ve benzersiz | DURDUR | Kimlik üretimi düzeltilir |
+| F01 | Dosyada en az bir geçerli kayıt var | DURDUR | Boş veya tamamen bozuk dosya; kaynak dosya kontrol edilir |
+| F02 | Nihai değerlendirmede en az bir test kaydı var (--final-eval) | DURDUR | Yanlış dosya veya split eşlemesi; düzeltilir |
+| F03 | Nihai değerlendirmede test kaynağı ve referansı dolu (--final-eval) | DURDUR | Satır silinmez; kaynak veri düzeltilir veya ekipçe karar verilir |
 | C01 | Kaynak veya hedef boş | UYARI | Train: karantina; val/test: rapor |
 | C02 | Kontrol / görünmez karakter | UYARI | Temizlenir, sayısı raporlanır |
 | C03 | Kaynak ile hedef aynı (çevrilmemiş) | UYARI | Train: karantina; val/test: rapor |

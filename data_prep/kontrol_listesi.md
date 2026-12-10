@@ -75,10 +75,10 @@ Tahmin girdisi: `example_id`, `source_text`. Tahmin çıktısı: `example_id`, `
 ## 5. Uzunluk sınırları
 
 - [ ] Token uzunluk dağılımı (min / ortalama / p95 / max) her bölüm için çıkarıldı.
-- [ ] **IBM / klasik yöntem için:** EM maliyeti cümle uzunlukları çarpımıyla
-      büyür; IBM deneyleri 30 kelime ve altı cümlelerle yapılmış (Lec15 s.12).
-      Klasik model train alt kümesi için uzunluk sınırı Kişi 3 ile belirlenir.
-- [ ] **NMT için:** maksimum alt-kelime uzunluğu Kişi 4 ile belirlenir.
+- [ ] **Direct ve pivot çıkarımı için:** test cümlelerinin NLLB token uzunluğu
+      `max_new_tokens` sınırıyla karşılaştırıldı; kesilme riski olan kimlikler
+      Kişi 3 ve 4'e bildirildi. Pivotta İngilizce ara metin de bu sınıra tabidir.
+- [ ] (Yalnız fine-tune bonusu seçilirse) train alt kümesi için uzunluk sınırı belirlendi.
 - [ ] Uzunluk filtresi **yalnızca train**'e uygulanır. Validation/test
       filtrelenmez; gerekirse sadece raporlanır.
 
@@ -113,6 +113,12 @@ duyarlı küçük harf + noktalama ve fazla boşluk silme). Kullanılan kural ra
       içeriğine göre karar verilmez.
 - [ ] Tahmin girdisinde yalnızca `example_id` + `source_text` bulunur; referans
       sadece Kişi 5'in puanlamasında kullanılır.
+- [ ] **Direct ve pivot aynı sabit test kimlik listesini kullanır.** Liste ve
+      referans dosyası model çıktısı görülmeden commit edilir (hash ile).
+- [ ] Sabit test dosyası `--final-eval` ile kontrol edildi: test kaydı var, her
+      test kimliğinin kaynağı ve referansı dolu, kimlikler benzersiz.
+- [ ] Veri setinin metinleri hangi dilden çevrildi (orijinal dil İngilizce mi)
+      raporlandı; bu pivot rotayı kayırabilir (Kişi 5'e bildirilir).
 
 ## 8. Veri raporu çıktıları
 
@@ -126,7 +132,6 @@ duyarlı küçük harf + noktalama ve fazla boşluk silme). Kullanılan kural ra
 
 ## 9. Yönergeyle netleşecekler
 
-- Dil çifti ve yön, veri seti ve resmî bölmeler
-- Klasik model (IBM / phrase-based) ve NMT için ayrı train alt kümesi gerekip gerekmediği
-- Tokenizasyon: kelime mi, alt-kelime (BPE/SentencePiece) mi; büyük/küçük harf politikası
+- Dil çifti ve yön (iki yön bonusu seçildi: X → Y ve Y → X), veri seti ve resmî bölmeler
+- Her iki yönün NLLB kodları (`--src-lang` / `--tgt-lang`)
 - Metrik (BLEU ise sacreBLEU imzası) — normalizasyon kararlarının puanlamayla uyumu Kişi 5 ile kontrol edilir

@@ -14,9 +14,16 @@ Sonuç düzeyleri:
 
 Eşikler TASLAKTIR. Gerçek veri geldiğinde train dağılımına göre sabitlenir.
 
+Dil kodları NLLB dil-yazı kodlarıdır (ör. tur_Latn, eng_Latn, kmr_Latn) ve
+açıkça verilmelidir; varsayılan yön yoktur. Normalizasyon kuralı koddan seçilir.
+
 Kullanım:
   python data_prep/check_data.py data_prep/samples/sample_records.jsonl \
-      --src-lang tr --tgt-lang en --report data_prep/reports/sample_records_check.md
+      --src-lang tur_Latn --tgt-lang eng_Latn \
+      --report data_prep/reports/sample_records_check.md
+
+  # Nihai değerlendirme dosyası (held-out test) için:
+  python data_prep/check_data.py <dosya.jsonl> --src-lang <kod> --tgt-lang <kod> --final-eval
 """
 from __future__ import annotations
 
@@ -40,6 +47,11 @@ CONTROL_RE = re.compile(
     "[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏  ﻿]"
 )
 NUMBER_RE = re.compile(r"\d+")
+NLLB_CODE_RE = re.compile(r"^[a-z]{3}_[A-Z][a-z]{3}$")
+
+# Noktalı/noktasız i ayrımı olan Latin yazılı diller (NLLB kodları):
+# I -> ı, İ -> i. str.lower() bu dillerde yanlış anahtar üretir.
+DOTTED_I_LANGS = {"tur_Latn", "azj_Latn", "crh_Latn"}
 
 # Kontrol kataloğu: kod -> (ne kontrol edilir, düzey, ne yapılır)
 CHECKS = {
@@ -47,6 +59,9 @@ CHECKS = {
     "S02": ("Zorunlu alanlar var ve metin (string)", STOP, "Dosya düzeltilir"),
     "S03": ("split değeri train / validation / test", STOP, "Eşleme kuralı düzeltilir"),
     "S04": ("example_id boş değil ve benzersiz", STOP, "Kimlik üretimi düzeltilir"),
+    "F01": ("Dosyada en az bir geçerli kayıt var", STOP, "Boş veya tamamen bozuk dosya; kaynak dosya kontrol edilir"),
+    "F02": ("Nihai değerlendirmede en az bir test kaydı var (--final-eval)", STOP, "Yanlış dosya veya split eşlemesi; düzeltilir"),
+    "F03": ("Nihai değerlendirmede test kaynağı ve referansı dolu (--final-eval)", STOP, "Satır silinmez; kaynak veri düzeltilir veya ekipçe karar verilir"),
     "C01": ("Kaynak veya hedef boş", WARN, "Train: karantina; val/test: rapor"),
     "C02": ("Kontrol / görünmez karakter", WARN, "Temizlenir, sayısı raporlanır"),
     "C03": ("Kaynak ile hedef aynı (çevrilmemiş)", WARN, "Train: karantina; val/test: rapor"),
@@ -59,10 +74,20 @@ CHECKS = {
 }
 
 
+def validate_lang(code: str) -> str:
+    """NLLB dil-yazı kodunu doğrular (ör. tur_Latn). Kısa kodları (tr, en)
+    reddeder; böylece normalizasyon kuralı sessizce yanlış seçilmez."""
+    if not isinstance(code, str) or not NLLB_CODE_RE.match(code):
+        raise ValueError(
+            f"geçersiz dil kodu {code!r}: NLLB dil-yazı kodu bekleniyor (ör. tur_Latn, eng_Latn)"
+        )
+    return code
+
+
 def lower_for_lang(text: str, lang: str) -> str:
     """Dile duyarlı küçük harf. Türkçede str.lower() yanlış sonuç verir:
     'İ'.lower() -> 'i̇' (i + U+0307), 'I'.lower() -> 'i' (doğrusu 'ı')."""
-    if lang == "tr":
+    if lang in DOTTED_I_LANGS:
         text = text.replace("I", "ı").replace("İ", "i")
     return text.lower()
 
@@ -80,6 +105,16 @@ def numbers_in(text: str) -> list[int]:
     return sorted(int(n) for n in NUMBER_RE.findall(text))
 
 
+def physical_lines(text: str) -> list[str]:
+    """Metni yalnızca LF (ve CRLF) ile satırlara böler. str.splitlines()
+    U+2028, U+2029, U+0085, form feed gibi karakterlerde de böler; bunlar
+    geçerli bir JSON metin alanının içinde ham olarak bulunabilir."""
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return [ln[:-1] if ln.endswith("\r") else ln for ln in lines]
+
+
 def load_jsonl(raw: bytes):
     """(kayıtlar, dosya düzeyi bulgular) döndürür. Kayıt: (satır_no, dict)."""
     findings = []
@@ -89,7 +124,7 @@ def load_jsonl(raw: bytes):
         findings.append(("dosya", "S01", STOP, f"UTF-8 değil: {exc}"))
         return [], findings
     records = []
-    for line_no, line in enumerate(text.splitlines(), start=1):
+    for line_no, line in enumerate(physical_lines(text), start=1):
         if not line.strip():
             continue
         try:
@@ -104,9 +139,17 @@ def load_jsonl(raw: bytes):
     return records, findings
 
 
-def check_records(records, src_lang="tr", tgt_lang="en", own_splits=False):
-    """Kayıtları kontrol eder. Bulgu: (kimlik, kod, düzey, mesaj)."""
+def check_records(records, src_lang, tgt_lang, own_splits=False, final_eval=False):
+    """Kayıtları kontrol eder. Bulgu: (kimlik, kod, düzey, mesaj).
+
+    src_lang / tgt_lang: NLLB kodları, zorunlu. final_eval=True ise dosya
+    held-out değerlendirme dosyasıdır: test kaydı yoksa veya bir test
+    kaydının kaynağı/referansı boşsa DURDUR verilir; satır çıkarılmaz."""
+    validate_lang(src_lang)
+    validate_lang(tgt_lang)
     findings = []
+    if not records:
+        findings.append(("dosya", "F01", STOP, "dosyada okunabilen hiç kayıt yok"))
     valid = []  # şema kontrollerini geçen kayıtlar
     id_lines = defaultdict(list)
 
@@ -143,6 +186,9 @@ def check_records(records, src_lang="tr", tgt_lang="en", own_splits=False):
     duplicate_ids = {eid for eid, lines in id_lines.items() if len(lines) > 1}
     valid = [r for r in valid if r["example_id"] not in duplicate_ids]
 
+    if final_eval and records and not any(r["split"] == "test" for r in valid):
+        findings.append(("dosya", "F02", STOP, "nihai değerlendirme dosyasında geçerli test kaydı yok"))
+
     # Kayıt düzeyi kalite kontrolleri
     for rec in valid:
         eid, src, tgt = rec["example_id"], rec["source_text"], rec["target_text"]
@@ -150,7 +196,12 @@ def check_records(records, src_lang="tr", tgt_lang="en", own_splits=False):
             side = "kaynak" if not src.strip() else "hedef"
             if not src.strip() and not tgt.strip():
                 side = "kaynak ve hedef"
-            findings.append((eid, "C01", WARN, f"{side} boş"))
+            if final_eval and rec["split"] == "test":
+                side = side.replace("hedef", "referans")
+                findings.append((eid, "F03", STOP,
+                                 f"resmî test kaydında {side} boş; kayıt silinmedi, puanlanamaz"))
+            else:
+                findings.append((eid, "C01", WARN, f"{side} boş"))
             continue
         if CONTROL_RE.search(src) or CONTROL_RE.search(tgt):
             findings.append((eid, "C02", WARN, "kontrol/görünmez karakter var"))
@@ -249,9 +300,10 @@ def render_report(path, raw, records, findings, valid, overlap_counts, args) -> 
     lines.append("# Veri kontrol raporu (taslak)\n")
     lines.append(f"- Girdi: `{path}`")
     lines.append(f"- SHA-256: `{hashlib.sha256(raw).hexdigest()}`")
-    lines.append(f"- Dil yönü (taslak): `{args.src_lang}` → `{args.tgt_lang}`")
+    lines.append(f"- Dil yönü: `{args.src_lang}` → `{args.tgt_lang}` (NLLB kodları)")
+    lines.append(f"- Mod: {'nihai değerlendirme (--final-eval)' if getattr(args, 'final_eval', False) else 'hazırlık'}")
     lines.append(f"- Bölmeler: {'kendi bölmemiz (sızıntı = DURDUR)' if args.own_splits else 'resmî bölmeler (sızıntı = UYARI, silinmez)'}")
-    n_lines = sum(1 for ln in raw.decode("utf-8", errors="replace").splitlines() if ln.strip())
+    n_lines = sum(1 for ln in physical_lines(raw.decode("utf-8", errors="replace")) if ln.strip())
     lines.append(f"- Dolu satır: {n_lines}; JSON olarak okunan: {len(records)}; şema kontrolünü geçen: {len(valid)}")
     stops = sum(1 for f in findings if f[2] == STOP)
     warns = sum(1 for f in findings if f[2] == WARN)
@@ -291,9 +343,9 @@ def render_report(path, raw, records, findings, valid, overlap_counts, args) -> 
         lines.append("Bulgu yok.")
 
     lines.append("\n## Bölüm başına kayıt sayısı (şemayı geçenler)\n")
-    lines.append("| Bölüm | Kayıt | Boş çift (C01) |")
+    lines.append("| Bölüm | Kayıt | Boş çift (C01/F03) |")
     lines.append("|---|---|---|")
-    empty_ids = {f[0] for f in findings if f[1] == "C01"}
+    empty_ids = {f[0] for f in findings if f[1] in ("C01", "F03")}
     for split in SPLIT_ORDER:
         recs = [r for r in valid if r["split"] == split]
         lines.append(f"| {split} | {len(recs)} | {sum(1 for r in recs if r['example_id'] in empty_ids)} |")
@@ -303,7 +355,8 @@ def render_report(path, raw, records, findings, valid, overlap_counts, args) -> 
     lines.append("|---|---|---|---|---|")
     for (a, b), c in overlap_counts.items():
         lines.append(f"| {a} ∩ {b} | {c['src_exact']} | {c['src_norm']} | {c['pair_exact']} | {c['pair_norm']} |")
-    lines.append("\nNormalize kuralı: NFC → dile duyarlı küçük harf (tr: I→ı, İ→i) → noktalama yerine boşluk → boşlukları tekleştirme.")
+    lines.append("\nNormalize kuralı: NFC → dile duyarlı küçük harf (" + ", ".join(sorted(DOTTED_I_LANGS))
+                 + ": I→ı, İ→i; diğerleri str.lower) → noktalama yerine boşluk → boşlukları tekleştirme.")
 
     lines.append("\n## Kontrol kataloğu\n")
     lines.append("| Kod | Kontrol | Düzey | Ne yapılır |")
@@ -316,17 +369,27 @@ def render_report(path, raw, records, findings, valid, overlap_counts, args) -> 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Paralel veri kayıt kontrolleri (taslak)")
     ap.add_argument("input", help="JSONL dosyası")
-    ap.add_argument("--src-lang", default="tr")
-    ap.add_argument("--tgt-lang", default="en")
+    ap.add_argument("--src-lang", required=True, help="Kaynak dilin NLLB kodu (ör. tur_Latn)")
+    ap.add_argument("--tgt-lang", required=True, help="Hedef dilin NLLB kodu (ör. kmr_Latn)")
+    ap.add_argument("--final-eval", action="store_true",
+                    help="Held-out değerlendirme dosyası: test kaydı yoksa veya test kaynağı/referansı boşsa DURDUR")
     ap.add_argument("--own-splits", action="store_true",
                     help="Bölmeleri biz ürettiysek bölümler arası sızıntı DURDUR olur")
     ap.add_argument("--report", help="Markdown rapor yolu (verilmezse stdout)")
     args = ap.parse_args(argv)
+    for opt, code in (("--src-lang", args.src_lang), ("--tgt-lang", args.tgt_lang)):
+        try:
+            validate_lang(code)
+        except ValueError as exc:
+            ap.error(f"{opt}: {exc}")
+    if args.src_lang == args.tgt_lang:
+        ap.error("--src-lang ve --tgt-lang aynı olamaz")
 
     with open(args.input, "rb") as fh:
         raw = fh.read()
     records, file_findings = load_jsonl(raw)
-    findings, valid, overlap = check_records(records, args.src_lang, args.tgt_lang, args.own_splits)
+    findings, valid, overlap = check_records(records, args.src_lang, args.tgt_lang,
+                                             args.own_splits, args.final_eval)
     findings = file_findings + findings
     report = render_report(args.input, raw, records, findings, valid, overlap, args)
     if args.report:

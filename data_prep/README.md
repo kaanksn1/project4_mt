@@ -1,8 +1,14 @@
-# Kişi 2 — Veri Hazırlığı: 9 Aralık Hazırlık Notu (Taslak)
+# Kişi 2 — Veri Hazırlığı
 
-> Dil çifti, veri seti ve resmî bölmeler hocanın yönergesiyle kesinleşecek.
+> **Proje düzeni (10 Aralık yönergesi):** İngilizce olmayan iki dil arasında
+> seçilen bir yönde, aynı held-out kaynak cümleler aynı NLLB modeliyle iki
+> rotadan çevrilir: **direct** (kaynak → hedef) ve **pivot** (kaynak →
+> `eng_Latn` → hedef). Model eğitimi zorunlu değil; veri tarafının işi sabit
+> test kimlikleri ve referansları hazırlamak. Dil çifti ve veri seti henüz seçilmedi.
+>
 > Buradaki örnekler **uydurmadır** (Week 11 slaytlarındaki servis duyurusu
-> örneklerinden türetildi). `tr → en` yönü yalnızca örnek için seçildi.
+> örneklerinden türetildi). `tur_Latn → eng_Latn` yönü yalnızca sentetik test
+> için kullanılıyor; gerçek projede İngilizce uç dil olamaz.
 > Eşikler taslaktır; gerçek veri gelince train dağılımına göre sabitlenir.
 
 ## İçerik
@@ -13,22 +19,37 @@
 | `samples/sample_records.jsonl` | 15 uydurma kayıt: temiz, boş, hizasız, tekrar, aynı duyurunun kopyası, bölümler arası örtüşme |
 | `samples/sample_broken.jsonl` | İşlemi durduran hatalar: tekrar kimlik, eksik alan, geçersiz split, bozuk JSON |
 | `reports/*.md` | İki örnek dosya için script'in ürettiği gerçek raporlar |
-| `tests/test_check_data.py` | 16 birim testi |
+| `tests/test_check_data.py` | 36 birim testi |
 | `kontrol_listesi.md` | Veri geldiğinde uygulanacak tam kontrol listesi |
 
 ## Çalıştırma ve doğrulama
 
+Dil kodları **zorunludur** ve NLLB dil-yazı kodu olmalıdır (`tur_Latn`,
+`kmr_Latn`, `eng_Latn` …). `tr`, `en` gibi kısa kodlar reddedilir. Varsayılan
+yön yoktur.
+
 ```bash
 python data_prep/check_data.py data_prep/samples/sample_records.jsonl \
-    --src-lang tr --tgt-lang en --report data_prep/reports/sample_records_check.md
+    --src-lang tur_Latn --tgt-lang eng_Latn --report data_prep/reports/sample_records_check.md
 # [check_data] 15 JSON kayıt | 0 DURDUR | 11 UYARI  (çıkış kodu 0)
 
 python data_prep/check_data.py data_prep/samples/sample_broken.jsonl \
-    --report data_prep/reports/sample_broken_check.md
+    --src-lang tur_Latn --tgt-lang eng_Latn --report data_prep/reports/sample_broken_check.md
 # [check_data] 4 JSON kayıt | 4 DURDUR | 0 UYARI    (çıkış kodu 1)
 
-python -m unittest discover -s data_prep/tests      # Ran 16 tests ... OK
+# Nihai değerlendirme (held-out test) dosyası:
+python data_prep/check_data.py <test.jsonl> --src-lang <kod> --tgt-lang <kod> --final-eval
+
+python -m unittest discover -s data_prep/tests      # Ran 36 tests ... OK
 ```
+
+### Gerçek veri öncesi yapılan üç düzeltme (10 Aralık)
+
+| # | Sorun | Düzeltme | Testler |
+|---|---|---|---|
+| 1 | Boş dosya, test kaydı olmayan dosya ve kaynağı/referansı boş test kaydı kontrolden geçebiliyordu. | Kayıt yoksa her modda `F01` DURDUR. `--final-eval` modunda test kaydı yoksa `F02`, test kaynağı veya referansı boşsa `F03` DURDUR. Test satırı **silinmez**, nedeni raporda yazılır. | `EmptyAndFinalEvalTests` (7) |
+| 2 | Dil varsayılan olarak `tr → en` alınıyordu. Türkçe büyük/küçük harf kuralı yalnız `tr` koduna bağlıydı; `tur_Latn` ile verildiğinde normalize örtüşme kaçıyordu. | `--src-lang` / `--tgt-lang` zorunlu, NLLB kodu doğrulanıyor, iki taraf aynı olamaz. Noktalı/noktasız i kuralı NLLB koduna bağlandı (`tur_Latn`, `azj_Latn`, `crh_Latn`), kaynak ve hedefte ayrı uygulanıyor. | `LanguageCodeTests` (9) |
+| 3 | `str.splitlines()` metin içindeki U+2028 (ve U+2029, U+0085, form feed) karakterinde kaydı bölüyordu; geçerli kayıt iki bozuk JSON satırı gibi raporlanıyordu. | Okuyucu yalnız fiziksel LF/CRLF satırlarıyla bölüyor; rapordaki satır sayısı da aynı kuralı kullanıyor. | `LineSplittingTests` (4) |
 
 Raporu iki kez üretip karşılaştırdım; aynı çıktı oluşuyor (rapor zaman damgası
 içermiyor, girdi dosyasının SHA-256'sını içeriyor). Python 3.13 ile çalıştırıldı.
@@ -190,7 +211,10 @@ işi. Veri tarafında bunu desteklemek için:
 - Dil tespiti (yanlış dil/yön şüphesi) ve küçük kelime farkları olan
   neredeyse-aynı kopyaların (near-duplicate) tespiti henüz yok; veri ve dil çifti belli olunca eklenecek.
 - Eşikler (oran 3, vb.) taslak; gerçek train dağılımıyla sabitlenecek.
-- Uzunluk sınırları Kişi 3 (IBM) ve Kişi 4 (NMT) ile birlikte belirlenecek.
+- Model eğitimi zorunlu olmadığı için uzunluk filtresi gerekmiyor. Hocanın
+  örnek kodundaki `max_new_tokens=96` sınırı uzun test cümlelerini kesebilir;
+  bu Kişi 3 ve 4 ile kontrol edilecek. (Fine-tune bonusu seçilirse train
+  uzunluk sınırları o zaman belirlenir.)
 - Yönerge gelince: ham veri indirme + hash, iki dosyayı birleştirme, filtre
   adımları, gerekirse gruplu bölme ve adım adım sayı raporu bu script'in
   üzerine eklenecek.
