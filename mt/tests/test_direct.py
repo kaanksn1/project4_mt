@@ -375,6 +375,28 @@ class MainTests(unittest.TestCase):
         for key in ("platform", "machine", "device"):
             self.assertIn(key, run["hardware"])
 
+    def test_hardware_gpu_only_when_used(self):
+        import sys
+        import types
+
+        class Cuda:
+            is_available = staticmethod(lambda: True)
+            device_count = staticmethod(lambda: 1)
+            current_device = staticmethod(lambda: 0)
+            get_device_name = staticmethod(lambda i: "AMD Radeon RX 7900 XTX")
+
+        class Dev:
+            def __init__(self, d):
+                self.index = int(d.split(":")[1]) if ":" in d else None
+
+        fake = types.SimpleNamespace(cuda=Cuda, device=Dev,
+                                     version=types.SimpleNamespace(cuda=None, hip="7.2.1"))
+        with mock.patch.dict(sys.modules, {"torch": fake}):
+            gpu = records.hardware("cuda:0")
+            cpu = records.hardware("cpu")
+        self.assertEqual((gpu["gpu"], gpu["torch_hip"], gpu["gpu_count"]), ("AMD Radeon RX 7900 XTX", "7.2.1", 1))
+        self.assertEqual((cpu["gpu"], cpu["gpu_count"]), (None, 1))
+
     def test_output_same_as_input_stops_and_keeps_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             inp = os.path.join(tmp, "in.jsonl")

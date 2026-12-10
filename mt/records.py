@@ -143,11 +143,11 @@ def hardware(device: str | None = None) -> dict:
     info["torch_cuda"] = getattr(torch.version, "cuda", None)
     info["torch_hip"] = getattr(torch.version, "hip", None)  # ROCm sürümü (ROCm wheel'inde dolu)
     try:
-        if torch.cuda.is_available():
-            idx = torch.device(device).index if device and str(device).startswith("cuda") else None
-            idx = torch.cuda.current_device() if idx is None else idx
-            info["gpu"] = torch.cuda.get_device_name(idx)
-            info["gpu_count"] = torch.cuda.device_count()
+        info["gpu_count"] = torch.cuda.device_count() if torch.cuda.is_available() else 0
+        # gpu: koşunun KULLANDIĞI GPU; cihaz cpu ise GPU olsa bile None.
+        if info["gpu_count"] and device and str(device).startswith("cuda"):
+            idx = torch.device(device).index
+            info["gpu"] = torch.cuda.get_device_name(torch.cuda.current_device() if idx is None else idx)
         else:
             info["gpu"] = None
     except Exception:  # noqa: BLE001 - kayıt için en iyi çaba
