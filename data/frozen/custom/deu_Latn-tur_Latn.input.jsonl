@@ -1,7 +1,7 @@
 {"example_id": "custom-0001", "source_text": "Das Geld hilft den Eltern bei Unterhalt, Betreuung und Ausbildung der Kinder."}
 {"example_id": "custom-0002", "source_text": "Zuständig ist die Familienkasse der Bundesagentur für Arbeit."}
 {"example_id": "custom-0003", "source_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)."}
-{"example_id": "custom-0004", "source_text": "themen/familie/familienleistungen/kindergeld Ausführliche Informationen finde ich im Merkblatt der Familienkasse."}
+{"example_id": "custom-0004", "source_text": "Ausführliche Informationen finde ich im Merkblatt der Familienkasse."}
 {"example_id": "custom-0005", "source_text": "Kann ich Kindergeld beantragen?"}
 {"example_id": "custom-0006", "source_text": "» Mein Kind ist jünger als 18 Jahre und wohnt in Deutschland."}
 {"example_id": "custom-0007", "source_text": "bei der Arbeitsagentur oder dem Jobcenter gemeldet."}
@@ -53,7 +53,6 @@
 {"example_id": "custom-0053", "source_text": "Man sagt auch „Bildungs- und Teilhabepaket“."}
 {"example_id": "custom-0054", "source_text": "Das Geld hilft dabei, an Angeboten in der Schule und in der Freizeit teilzunehmen."}
 {"example_id": "custom-0055", "source_text": "Zuständig ist das Jobcenter bzw. die Stadt- oder Kreisverwaltung."}
-{"example_id": "custom-0056", "source_text": "Bildung und Teilhabe beantragen?"}
 {"example_id": "custom-0057", "source_text": "Bildung und Teilhabe beantragen, wenn ich nicht aus Deutschland komme?"}
 {"example_id": "custom-0058", "source_text": "Ja, wenn ich oder mein Kind die oben genannten Voraussetzungen erfüllen."}
 {"example_id": "custom-0059", "source_text": "» Beispiele: Schulranzen, Sportzeug, Stifte, Füller, Hefte, Bastelmaterial, Taschenrechner und Lernsoftware » Hinweis: Dieser Betrag wird jährlich erhöht."}
@@ -91,7 +90,6 @@
 {"example_id": "custom-0091", "source_text": "» Ich beziehe keine Sozialhilfe (Leistungen nach dem SGB XII) vom Sozialamt."}
 {"example_id": "custom-0092", "source_text": "» Wenn ich aus einem EU-Land komme, ist es kein Problem."}
 {"example_id": "custom-0093", "source_text": "» Wenn ich nicht aus einem EU-Land komme, muss ich einen gültigen Aufenthaltstitel vorlegen."}
-{"example_id": "custom-0094", "source_text": "» Vorsicht: Manche Ausländerbehörden entziehen den Aufenthaltstitel, wenn eine Person, die nicht aus einem EU-Land kommt, Wohngeld erhält."}
 {"example_id": "custom-0095", "source_text": "Daher ist es besser, vorher mit der Ausländerbehörde darüber zu sprechen."}
 {"example_id": "custom-0096", "source_text": "Den exakten Betrag teilt mir die Wohngeldbehörde mit."}
 {"example_id": "custom-0097", "source_text": "Der Zuschuss wird in der Regel für 12 Monate bewilligt."}
@@ -253,7 +251,7 @@
 {"example_id": "custom-0253", "source_text": "Die beste Ernährung für Ihr Baby ist die Muttermilch."}
 {"example_id": "custom-0254", "source_text": "Die Beratung ist kostenlos und kann auf Wunsch anonym erfolgen."}
 {"example_id": "custom-0255", "source_text": "Bei Bedarf können Sie sich von einer Sprach- und Kulturmittlerin dolmetschen und unterstützen lassen."}
-{"example_id": "custom-0256", "source_text": "kinder-und-jugendgesundheit/ beratungsstelle-fruehe-hilfen.html Damit Ihr Kind gesund aufwächst, sollte es regelmäßig untersucht werden – auch wenn es nicht krank ist."}
+{"example_id": "custom-0256", "source_text": "Damit Ihr Kind gesund aufwächst, sollte es regelmäßig untersucht werden – auch wenn es nicht krank ist."}
 {"example_id": "custom-0257", "source_text": "Die Untersuchungen und Impfungen sind kostenlos und werden im ersten Lebensjahr häufiger angeboten (U1-U5) und dann immer zum Geburtstag (U6-U9)."}
 {"example_id": "custom-0258", "source_text": "So wird bis zum Schulalter kontrolliert, ob sich die Knochen, die Muskeln, die Organe und die Fähigkeiten altersentsprechend entwickeln."}
 {"example_id": "custom-0259", "source_text": "Um bestimmte Krankheiten zu vermeiden, werden die Kinder auch kostenlos geimpft."}
@@ -263,5 +261,4 @@
 {"example_id": "custom-0263", "source_text": "Es gibt Momente, da haben Eltern Zweifel, ob sich ihr Kind normal entwickelt – weil es zum Beispiel zu spät oder zu wenig spricht, sich anders als Gleichaltrige bewegt, nicht zuhört, unruhig ist, wenig spielt, kaum auf Ansprache oder Anlächeln reagiert oder auch dem Lerntempo im Kindergarten oder in der Schule nicht gewachsen ist."}
 {"example_id": "custom-0264", "source_text": "Man kann nach Fachrichtungen, Schwerpunkten, Erreichbarkeit und Barrierefreiheit suchen oder auch nach den Sprachen, die in der Praxis gesprochen werden."}
 {"example_id": "custom-0265", "source_text": "Es gibt im Internet einen umfangreichen Gesundheitswegweiser des Bundesministeriums für Gesundheit in Zusammenarbeit mit dem Ethno-Medizinischen Zentrum e. V. in 14 Sprachen: Arabisch, Deutsch, Englisch, Farsi/Persisch, Französisch, Italienisch, Kurdisch, Paschtu, Polnisch, Russisch, Bosnisch/ Serbisch/Kroatisch, Spanisch, Türkisch."}
-{"example_id": "custom-0266", "source_text": "Das Kommunale Integrationszentrum verwaltet zudem einen Pool an ehrenamtlichen Sprachmittlerinnen und Sprachmittlern, die bei niedrigschwelligen Beratungsgesprächen im Gesundheitsbereich mehrsprachige Unterstützung leisten."}
 {"example_id": "custom-0267", "source_text": "Die Beratungsstelle muss die Sprachmittlung anfordern."}
