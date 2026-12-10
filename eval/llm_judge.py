@@ -23,7 +23,7 @@
 
 Kullanım:
   python eval/llm_judge.py prepare --plan eval/plan/flores_plan.json \\
-      --manifest eval/judge_manifest.json --out eval/judge/flores_jobs.jsonl
+      --manifest eval/manifests/flores.json --out eval/judge/flores_jobs.jsonl
   python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge claude \\
       --out eval/judge/results/flores_claude.jsonl --workers 3
   python eval/llm_judge.py run --jobs ... --judge gemini --cmd 'agy -p {prompt} --model MODEL' --out ...

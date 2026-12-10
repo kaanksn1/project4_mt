@@ -13,25 +13,38 @@
 ```bash
 pip install -r eval/requirements.txt
 
-python eval/human_form.py sample --test-input data/frozen/flores/devtest_deu_Latn-tur_Latn.jsonl \
+python eval/human_form.py sample --test-input data/frozen/flores/deu_Latn-tur_Latn.input.jsonl \
     --direction deu_Latn-tur_Latn --direction tur_Latn-deu_Latn --out eval/plan/flores_plan.json
 
-python eval/human_form.py make --plan eval/plan/flores_plan.json --manifest eval/form_manifest.json \
-    --alignment-sample data/processed/custom/alignment_check_sample.csv --out eval/forms/flores
+python eval/human_form.py make --plan eval/plan/flores_plan.json --manifest eval/manifests/flores.json \
+    --alignment-sample <Samet'in alignment_check_sample.csv yolu> --out eval/forms/flores
 
 python eval/human_form.py collect --form eval/forms/flores/form_doldurulmus.xlsx \
     --mapping eval/forms/flores/mapping.json --out eval/human/flores_human_decisions.jsonl
 ```
 
-`form_manifest.json` yolları manifest dosyasına göredir:
+### Hazır manifestler (`eval/manifests/`)
+
+Yollar manifest dosyasına göredir. Çıktı adları Kişi 3'ün koşu komutuyla aynı kuralı izler: `runs/<rota>/<set>_<kaynak>-<hedef>.jsonl`.
+
+| Dosya | Kullanan | İçerik |
+|---|---|---|
+| `flores.json` | `human_form make`, `llm_judge prepare` | FLORES iki yön |
+| `custom.json` | `llm_judge prepare` | Kendi set iki yön |
+| `score.json` | `score.py` | 2 set × 2 yön |
 
 ```json
 {"directions": [
-  {"name": "deu_Latn-tur_Latn", "input": "../data/frozen/flores/devtest_deu_Latn-tur_Latn.jsonl",
-   "direct": "../runs/direct/flores_deu_tur.jsonl", "pivot": "../runs/pivot/flores_deu_tur.jsonl"},
-  {"name": "tur_Latn-deu_Latn", "input": "...", "direct": "...", "pivot": "..."}
+  {"name": "deu_Latn-tur_Latn",
+   "input": "../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+   "reference": "../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",
+   "direct": "../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+   "pivot": "../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl"},
+  ...
 ]}
 ```
+
+Beklenen 8 resmî çıktı: `runs/{direct,pivot}/{flores,custom}_{deu_Latn-tur_Latn,tur_Latn-deu_Latn}.jsonl` (+ her birinin `.run.json` kaydı). Modele yalnızca `*.input.jsonl` verilir; `custom_*.jsonl` tam kayıt dosyaları koşuda kullanılmaz.
 
 FLORES çok yönlü olduğu için iki yönün `example_id`'leri aynıdır; plan tek kimlik listesiyle yapılır.
 
@@ -59,7 +72,7 @@ Aynı plan dosyasını kullanır: hakem, plandaki yön başına 200 maddeye kara
 
 | Adım | Komut | Çıktı |
 |---|---|---|
-| `prepare` | `python eval/llm_judge.py prepare --plan eval/plan/flores_plan.json --manifest eval/form_manifest.json --out eval/judge/flores_jobs.jsonl` | Her madde için 3 iş (R1 kör, R2 A/B yer değiştirmiş, R3 referanslı) |
+| `prepare` | `python eval/llm_judge.py prepare --plan eval/plan/flores_plan.json --manifest eval/manifests/flores.json --out eval/judge/flores_jobs.jsonl` (kendi set: `custom_plan.json` + `manifests/custom.json`) | Her madde için 3 iş (R1 kör, R2 A/B yer değiştirmiş, R3 referanslı) |
 | `run` | aşağıda, hakem başına bir kez | `eval/judge/results/flores_<hakem>.jsonl` |
 | `aggregate` | `python eval/llm_judge.py aggregate --jobs eval/judge/flores_jobs.jsonl --results eval/judge/results/flores_*.jsonl --human eval/human/flores_human_decisions.jsonl --out eval/judge/report_flores` | `report.md`, `judge_decisions.jsonl`, `review_queue.csv` |
 
@@ -107,18 +120,10 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 Tüm test setinde (FLORES devtest 1.012 × iki yön, kendi DE→TR seti) corpus BLEU (taban) ve chrF++. Direct ile pivot farkı için eşli bootstrap (1.000 örnek, seed 20261212): fark, farkın %95 güven aralığı ve tek yönlü p. sacreBLEU imzaları rapora yazılır.
 
 ```bash
-python eval/score.py --manifest eval/score_manifest.json --out eval/scores
+python eval/score.py --manifest eval/manifests/score.json --out eval/scores
 ```
 
-```json
-{"systems": ["direct", "pivot"],
- "sets": [
-   {"dataset": "flores_devtest", "direction": "deu_Latn-tur_Latn",
-    "input": "../data/frozen/flores/devtest_deu_Latn-tur_Latn.jsonl",
-    "direct": "../runs/direct/flores_deu_tur.jsonl", "pivot": "../runs/pivot/flores_deu_tur.jsonl"},
-   {"dataset": "custom_public_service", "direction": "deu_Latn-tur_Latn", "input": "...", "direct": "...", "pivot": "..."}
- ]}
-```
+Manifest: `eval/manifests/score.json` (her set için `input`, `reference`, `direct`, `pivot`; isteğe bağlı `result_type`).
 
 - Çıktıdaki kimlikler referansla birebir aynı olmalı, yoksa durur. Sıra farklı olabilir.
 - Boş çıktı silinmez; boş metin olarak puanlanır ve uyarı verilir.
