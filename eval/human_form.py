@@ -74,6 +74,34 @@ def read_jsonl(path) -> list[dict]:
     return rows
 
 
+REF_FIELDS = ("target_text", "reference_text")
+
+
+def load_references(path) -> dict:
+    """Ayrı referans dosyası: example_id + target_text (ya da reference_text). {kimlik: referans}"""
+    out = {}
+    for r in read_jsonl(path):
+        eid = r.get("example_id")
+        field = next((f for f in REF_FIELDS if isinstance(r.get(f), str)), None)
+        if not isinstance(eid, str) or not eid.strip() or field is None:
+            raise FormError(f"{path}: example_id veya referans alanı ({'/'.join(REF_FIELDS)}) eksik: {r!r:.80}")
+        if eid in out:
+            raise FormError(f"{path}: example_id yineleniyor: {eid}")
+        out[eid] = r[field]
+    return out
+
+
+def manifest_references(entry, base: Path, inputs: dict, input_path) -> tuple[dict, Path]:
+    """Manifestte 'reference' varsa ayrı dosyadan, yoksa girdideki target_text'ten referanslar."""
+    if entry.get("reference"):
+        path = base / entry["reference"]
+        return load_references(path), path
+    missing = [i for i, r in inputs.items() if not isinstance(r.get("target_text"), str)]
+    if missing:
+        raise FormError(f"{input_path}: target_text yok (ilk: {missing[0]}); manifestte 'reference' dosyası verin")
+    return {i: r["target_text"] for i, r in inputs.items()}, Path(input_path)
+
+
 def index_by_id(rows, path, fields) -> dict:
     out = {}
     for r in rows:

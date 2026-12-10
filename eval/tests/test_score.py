@@ -81,3 +81,28 @@ class ScoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAVE, "sacrebleu/numpy yok")
+class SeparateReferenceTests(unittest.TestCase):
+    def test_reference_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            ids = [f"x-{i}" for i in range(len(REFS))]
+
+            def w(name, rows):
+                (t / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8")
+
+            w("in.jsonl", [{"example_id": i, "source_text": "s"} for i in ids])
+            w("ref.jsonl", [{"example_id": i, "target_text": r} for i, r in zip(ids, REFS)])
+            w("direct.jsonl", [{"example_id": i, "prediction_text": h} for i, h in zip(ids, BAD)])
+            w("pivot.jsonl", [{"example_id": i, "prediction_text": h} for i, h in zip(ids, GOOD)])
+            man = {"sets": [{"dataset": "toy", "direction": "deu_Latn-tur_Latn", "input": "in.jsonl",
+                             "reference": "ref.jsonl", "direct": "direct.jsonl", "pivot": "pivot.jsonl"}]}
+            (t / "m.json").write_text(json.dumps(man), "utf-8")
+            self.assertEqual(score.main(["--manifest", str(t / "m.json"), "--out", str(t / "o"), "--n-boot", "20"]), 0)
+            doc = json.loads((t / "o" / "scores.json").read_text("utf-8"))
+            self.assertAlmostEqual(doc["results"][0]["scores"]["BLEU"]["paired_bootstrap"]["b"], 100.0)
+            self.assertIn("reference", doc["results"][0]["files"])
+            w("ref.jsonl", [{"example_id": i, "target_text": r} for i, r in zip(ids[:-1], REFS)])
+            self.assertEqual(score.main(["--manifest", str(t / "m.json"), "--out", str(t / "o2")]), 2)

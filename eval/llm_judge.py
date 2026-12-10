@@ -49,8 +49,8 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from eval.human_form import (FormError, index_by_id, now_iso, parse_direction, read_jsonl,  # noqa: E402
-                             run_info, sha256_file)
+from eval.human_form import (FormError, index_by_id, manifest_references, now_iso, parse_direction,  # noqa: E402
+                             read_jsonl, run_info, sha256_file)
 
 LANG_NAMES_EN = {"deu_Latn": "German", "tur_Latn": "Turkish", "eng_Latn": "English"}
 VERDICTS = ("A", "B", "TIE", "REVIEW")
@@ -131,18 +131,19 @@ def verdict_to_label(verdict, a_route, b_route) -> str:
 # ---------------------------------------------------------------- prepare
 
 def build_jobs(plan, runs, seed=None) -> list[dict]:
-    """runs: {yön: (src, direct, pivot)}; src kayıtlarında target_text (referans) olmalı."""
+    """runs: {yön: (src, direct, pivot[, refs])}. refs yoksa src kayıtlarındaki target_text kullanılır."""
     seed = plan["seed"] if seed is None else seed
     jobs = []
     for d, p in plan["directions"].items():
         if d not in runs:
             raise FormError(f"manifestte yön yok: {d}")
-        src, direct, pivot = runs[d]
+        src, direct, pivot = runs[d][:3]
+        refs = runs[d][3] if len(runs[d]) > 3 else {i: r.get("target_text") for i, r in src.items()}
         ids = p["judge_ids"]
         missing = [i for i in ids if i not in src or i not in direct or i not in pivot]
         if missing:
             raise FormError(f"{d}: {len(missing)} kimlik eksik (ilk: {', '.join(missing[:5])})")
-        no_ref = [i for i in ids if not isinstance(src[i].get("target_text"), str) or not src[i]["target_text"].strip()]
+        no_ref = [i for i in ids if not isinstance(refs.get(i), str) or not refs[i].strip()]
         if no_ref:
             raise FormError(f"{d}: R3 için referans (target_text) eksik: {', '.join(no_ref[:5])}")
         firsts = ["direct"] * ((len(ids) + 1) // 2) + ["pivot"] * (len(ids) // 2)
@@ -150,7 +151,7 @@ def build_jobs(plan, runs, seed=None) -> list[dict]:
         for eid, first in zip(ids, firsts):
             second = "pivot" if first == "direct" else "direct"
             cand = {"direct": direct[eid]["prediction_text"], "pivot": pivot[eid]["prediction_text"]}
-            source, ref = src[eid]["source_text"], src[eid]["target_text"]
+            source, ref = src[eid]["source_text"], refs[eid]
             identical = cand["direct"].strip() == cand["pivot"].strip()
             for rnd, (a, b), reference in ((1, (first, second), None), (2, (second, first), None),
                                            (3, (first, second), ref)):
@@ -167,9 +168,12 @@ def cmd_prepare(args) -> int:
     runs, files = {}, {}
     for e in manifest["directions"]:
         paths = {k: mpath.parent / e[k] for k in ("input", "direct", "pivot")}
-        runs[e["name"]] = (index_by_id(read_jsonl(paths["input"]), paths["input"], ["source_text", "target_text"]),
+        src = index_by_id(read_jsonl(paths["input"]), paths["input"], ["source_text"])
+        refs, paths["reference"] = manifest_references(e, mpath.parent, src, paths["input"])
+        runs[e["name"]] = (src,
                            index_by_id(read_jsonl(paths["direct"]), paths["direct"], ["prediction_text"]),
-                           index_by_id(read_jsonl(paths["pivot"]), paths["pivot"], ["prediction_text"]))
+                           index_by_id(read_jsonl(paths["pivot"]), paths["pivot"], ["prediction_text"]),
+                           refs)
         files[e["name"]] = {k: {"path": str(v), "sha256": sha256_file(v)} for k, v in paths.items()}
     jobs = build_jobs(plan, runs)
     out = Path(args.out)
@@ -212,24 +216,59 @@ def call_judge(template: str, prompt: str, timeout: float) -> tuple[int, str, st
         return proc.returncode, proc.stdout, proc.stderr
 
 
-def load_done(path: Path) -> dict:
-    """Kararı okunmuş işler. Süreç yazarken öldürüldüyse son yarım satır atlanır."""
+def read_results(path) -> list[dict]:
+    """Sonuç dosyası. Süreç yazarken öldürüldüyse yalnızca SON satır yarım olabilir; o atlanır."""
+    lines = Path(path).read_text(encoding="utf-8").split("\n")
+    rows = []
+    for no, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            if no == len(lines):  # dosya sonunda satır sonu yok: yarım kalmış kayıt
+                print(f"[uyarı] {path}: yarım kalmış son satır atlandı", file=sys.stderr)
+                continue
+            raise FormError(f"{path}: satır {no}: JSON okunamadı")
+    return rows
+
+
+def repair_tail(path: Path) -> None:
+    """Sonuna ekleme yapmadan önce yarım kalmış son satırı keser."""
+    if not path.exists() or path.stat().st_size == 0:
+        return
+    data = path.read_bytes()
+    if not data.endswith(b"\n"):
+        cut = data.rfind(b"\n") + 1
+        path.write_bytes(data[:cut])
+        print(f"[run] {path}: yarım kalmış son satır silindi", file=sys.stderr)
+
+
+def run_identity(judge, template, jobs_sha) -> dict:
+    return {"judge": judge, "template": template, "jobs_sha256": jobs_sha}
+
+
+def load_done(path: Path, identity: dict | None = None) -> dict:
+    """Kararı okunmuş işler. identity verilirse dosyadaki her kayıt aynı hakem, komut ve iş
+    dosyasından gelmeli; değilse durur (eski kararlar başka bir koşunun yerine geçmesin)."""
     done = {}
     if path.exists():
-        for line in path.read_text(encoding="utf-8").split("\n"):
-            if not line.strip():
-                continue
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
+        for r in read_results(path):
+            if identity is not None:
+                got = {k: r.get(k) for k in identity}
+                if got != identity:
+                    raise FormError(f"{path}: dosyada başka bir koşunun kaydı var ({got} ≠ {identity}); "
+                                    "yeni bir --out dosyası kullanın")
             if r.get("verdict") is not None:
                 done[r["job_id"]] = r
     return done
 
 
-def run_jobs(jobs, template, judge, out: Path, workers=1, timeout=300.0, retries=1, log=print) -> dict:
-    done = load_done(out)
+def run_jobs(jobs, template, judge, out: Path, workers=1, timeout=300.0, retries=1, log=print,
+             jobs_sha=None) -> dict:
+    identity = run_identity(judge, template, jobs_sha)
+    done = load_done(out, identity)
+    repair_tail(out)
     todo = [j for j in jobs if j["job_id"] not in done]
     stats = Counter()
 
@@ -242,7 +281,7 @@ def run_jobs(jobs, template, judge, out: Path, workers=1, timeout=300.0, retries
             except subprocess.TimeoutExpired:
                 rc, so, se = -1, "", "timeout"
             verdict = parse_verdict(so) if rc == 0 else None
-            last = {"job_id": job["job_id"], "judge": judge, "direction": job["direction"],
+            last = {"job_id": job["job_id"], **identity, "direction": job["direction"],
                     "example_id": job["example_id"], "round": job["round"], "verdict": verdict,
                     "label": verdict_to_label(verdict, job["A"], job["B"]) if verdict else None,
                     "returncode": rc, "seconds": round(time.time() - t0, 1), "attempt": attempt + 1,
@@ -284,7 +323,7 @@ def cmd_run(args) -> int:
     print(f"[run] {args.judge}: {len(jobs)} iş, komut: {template}", file=sys.stderr)
     started = _now()
     stats = run_jobs(jobs, template, args.judge, out, args.workers, args.timeout, args.retries,
-                     log=lambda m: print(m, file=sys.stderr))
+                     log=lambda m: print(m, file=sys.stderr), jobs_sha=sha256_file(args.jobs))
     # Her koşu (devam koşuları dahil) yan dosyaya eklenir: hakem komutu = model ve ayarlar.
     meta = {"judge": args.judge, "template": template, "jobs": str(args.jobs), "jobs_sha256": sha256_file(args.jobs),
             "filters": {"rounds": args.rounds, "direction": args.direction, "limit": args.limit},
@@ -369,8 +408,12 @@ def _fmt(x):
 def cmd_aggregate(args) -> int:
     jobs = read_jsonl(args.jobs)
     judges = {}
+    jobs_sha = sha256_file(args.jobs)
     for path in args.results:
-        rows = read_jsonl(path)
+        rows = read_results(path)
+        other = {r.get("jobs_sha256") for r in rows} - {jobs_sha, None}
+        if other:
+            raise FormError(f"{path}: sonuçlar başka bir iş dosyasından ({sorted(other)[0][:12]}…)")
         names = {r["judge"] for r in rows}
         if len(names) != 1:
             raise FormError(f"{path}: tek hakem bekleniyordu, bulundu: {sorted(names)}")
@@ -384,6 +427,17 @@ def cmd_aggregate(args) -> int:
     for k in keys:
         cons[k] = "tie" if k in identical else council([judges[n][k]["final"] for n in judges], args.council)
 
+    # İki dilli inceleme listesi: konsey review'ları VE konsey karar verse bile herhangi bir
+    # hakemin referanslı turda (R3) fikir değiştirdiği maddeler (önceden kayıtlı kural).
+    queue = {}
+    for k in keys:
+        if k in identical:
+            continue
+        if cons[k] == "review":
+            queue[k] = "konsey_review"
+        elif any("R3 referansla farklı" in judges[n][k]["reasons"] for n in judges):
+            queue[k] = "R3_celiskisi"
+
     human = {}
     if args.human:
         for r in read_jsonl(args.human):
@@ -394,6 +448,7 @@ def cmd_aggregate(args) -> int:
     with open(out / "judge_decisions.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for k in keys:
             row = {"direction": k[0], "example_id": k[1], "council": cons[k], "identical": k in identical,
+                   "bilingual_review": k in queue,
                    "judges": {n: {x: judges[n][k][x] for x in ("r1", "r2", "r3", "blind", "final", "reasons")}
                               for n in judges}}
             if k in human:
@@ -401,12 +456,12 @@ def cmd_aggregate(args) -> int:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     with open(out / "review_queue.csv", "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["direction", "example_id", "council", "reasons"])
+        w.writerow(["direction", "example_id", "council", "why", "reasons"])
         for k in keys:
-            if cons[k] == "review":
+            if k in queue:
                 reasons = "; ".join(f"{n}: {judges[n][k]['final']} ({', '.join(judges[n][k]['reasons']) or 'ok'})"
                                     for n in judges)
-                w.writerow([k[0], k[1], "review", reasons])
+                w.writerow([k[0], k[1], cons[k], queue[k], reasons])
 
     lines = ["# LLM hakem raporu", "", f"İşler: `{args.jobs}` · hakemler: {', '.join(judges)} · "
              f"konsey kuralı: {args.council} · aynı çıktılar otomatik beraberlik", ""]
@@ -444,8 +499,9 @@ def cmd_aggregate(args) -> int:
         missing = [k for k in human if k not in cons]
         if missing:
             lines += ["", f"UYARI: {len(missing)} insan kararı hakem işlerinde yok (ilk: {missing[0]})."]
-    lines += ["", f"İki dilli incelemeye gidecek maddeler: `review_queue.csv` "
-              f"({sum(v == 'review' for v in cons.values())} madde)."]
+    lines += ["", f"İki dilli incelemeye gidecek maddeler: `review_queue.csv` ({len(queue)} madde; "
+              f"konsey review: {sum(v == 'konsey_review' for v in queue.values())}, "
+              f"yalnızca R3 çelişkisi: {sum(v == 'R3_celiskisi' for v in queue.values())})."]
     (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines), file=sys.stderr)
     return 0

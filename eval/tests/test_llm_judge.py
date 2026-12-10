@@ -1,5 +1,6 @@
 """eval/llm_judge.py testleri (gerçek hakem yok; sahte komut kullanılır)."""
 import json
+import shlex
 import sys
 import tempfile
 import unittest
@@ -165,7 +166,7 @@ class EndToEndTests(unittest.TestCase):
             (t / "manifest.json").write_text(json.dumps({"directions": entries}), encoding="utf-8")
             self.assertEqual(lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest",
                                       str(t / "manifest.json"), "--out", str(t / "jobs.jsonl")]), 0)
-            cmd = f"{sys.executable} {fake}"
+            cmd = f"{shlex.quote(sys.executable)} {shlex.quote(str(fake))}"
             res = t / "smart.jsonl"
             # önce 2 madde, sonra tamamı: devam ettirme
             self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "smart", "--cmd", cmd,
@@ -179,7 +180,7 @@ class EndToEndTests(unittest.TestCase):
             os.environ["JUDGE_MODE"] = "a"
             try:
                 self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "biased",
-                                          "--cmd", f"{sys.executable} {fake} {{prompt_file}}",
+                                          "--cmd", f"{cmd} {{prompt_file}}",
                                           "--out", str(t / "biased.jsonl")]), 0)
                 os.environ["JUDGE_MODE"] = "bad"
                 self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "bad", "--cmd", cmd,
@@ -235,7 +236,7 @@ class ReviewFixTests(unittest.TestCase):
                      "A": "direct", "B": "pivot", "identical": False, "prompt": "VERDICT: A"}
                     for d in (D1, D2) for i in range(3) for r in (1, 2, 3)]
             (t / "jobs.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs), encoding="utf-8")
-            cmd = f"{sys.executable} -c \"import sys; sys.stdin.read(); print('VERDICT: TIE')\""
+            cmd = f"{shlex.quote(sys.executable)} -c \"import sys; sys.stdin.read(); print('VERDICT: TIE')\""
             self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "x", "--cmd", cmd,
                                       "--out", str(t / "r.jsonl"), "--limit", "2", "--workers", "4"]), 0)
             rows = hf.read_jsonl(t / "r.jsonl")
@@ -276,3 +277,101 @@ class ReviewFixTests(unittest.TestCase):
                                       "--out", str(t / "o")]), 0)
             row = [l for l in (t / "o" / "report.md").read_text(encoding="utf-8").splitlines() if "| x |" in l][0]
             self.assertIn("| 1.000 |", row)  # q (iki tur da review) tutarlılığa girmez; p tutarlı
+
+
+class Kisi1ReviewTests(unittest.TestCase):
+    """Kişi 1 incelemesi: ayrı referans, güvenli devam, R3 çelişkileri."""
+
+    def _setup(self, t, with_ref_in_input=False):
+        ids = [f"x{i}" for i in range(6)]
+        D = D1
+        def w(name, rows):
+            (t / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+        w("in.jsonl", [dict({"example_id": i, "source_text": f"S {i}"},
+                            **({"target_text": f"R {i}"} if with_ref_in_input else {})) for i in ids])
+        w("ref.jsonl", [{"example_id": i, "target_text": f"REF {i}"} for i in ids])
+        w("direct.jsonl", [{"example_id": i, "prediction_text": f"DIRECT {i}"} for i in ids])
+        w("pivot.jsonl", [{"example_id": i, "prediction_text": f"PIVOT {i}"} for i in ids])
+        plan = hf.build_plan(ids, [D], judge_n=6, calib_n=2, required=1)
+        (t / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+        man = {"directions": [{"name": D, "input": "in.jsonl", "reference": "ref.jsonl",
+                               "direct": "direct.jsonl", "pivot": "pivot.jsonl"}]}
+        (t / "m.json").write_text(json.dumps(man), encoding="utf-8")
+        return ids
+
+    def test_prepare_reads_separate_reference_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            self._setup(t)
+            self.assertEqual(lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest", str(t / "m.json"),
+                                      "--out", str(t / "jobs.jsonl")]), 0)
+            jobs = hf.read_jsonl(t / "jobs.jsonl")
+            r3 = [j for j in jobs if j["round"] == 3]
+            self.assertTrue(all(f"REF {j['example_id']}" in j["prompt"] for j in r3))
+            self.assertTrue(all("Reference" not in j["prompt"] for j in jobs if j["round"] != 3))
+
+    def test_prepare_without_any_reference_stops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            self._setup(t)
+            man = json.loads((t / "m.json").read_text())
+            del man["directions"][0]["reference"]
+            (t / "m.json").write_text(json.dumps(man), encoding="utf-8")
+            self.assertEqual(lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest", str(t / "m.json"),
+                                      "--out", str(t / "jobs.jsonl")]), 2)
+
+    def test_resume_refuses_other_judge_and_repairs_partial_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            self._setup(t)
+            lj.main(["prepare", "--plan", str(t / "plan.json"), "--manifest", str(t / "m.json"),
+                     "--out", str(t / "jobs.jsonl")])
+            q = shlex.quote(sys.executable)
+            cmd_a = f"{q} -c \"import sys; sys.stdin.read(); print('VERDICT: A')\""
+            cmd_b = f"{q} -c \"import sys; sys.stdin.read(); print('VERDICT: B')\""
+            out = t / "r.jsonl"
+            base = ["run", "--jobs", str(t / "jobs.jsonl"), "--out", str(out)]
+            self.assertEqual(lj.main(base + ["--judge", "x", "--cmd", cmd_a, "--limit", "1"]), 0)
+            # farklı hakem ya da komut aynı dosyaya yazamaz
+            self.assertEqual(lj.main(base + ["--judge", "y", "--cmd", cmd_a]), 2)
+            self.assertEqual(lj.main(base + ["--judge", "x", "--cmd", cmd_b]), 2)
+            # yarım satır: devam ederken silinir, aggregate okuyabilir
+            with open(out, "a", encoding="utf-8") as fh:
+                fh.write('{"job_id": "yarim", "verd')
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(out),
+                                      "--out", str(t / "o1")]), 0)
+            self.assertEqual(lj.main(base + ["--judge", "x", "--cmd", cmd_a]), 0)
+            rows = lj.read_results(out)
+            self.assertEqual(len(rows), 6 * 3)
+            self.assertNotIn("yarim", {r["job_id"] for r in rows})
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(out),
+                                      "--out", str(t / "o2")]), 0)
+            # başka iş dosyasının sonuçları reddedilir
+            (t / "jobs2.jsonl").write_text((t / "jobs.jsonl").read_text() + "\n", encoding="utf-8")
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs2.jsonl"), "--results", str(out),
+                                      "--out", str(t / "o3")]), 2)
+
+    def test_r3_conflict_goes_to_bilingual_review_under_majority(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            jobs = []
+            for r, (a, b) in ((1, ("direct", "pivot")), (2, ("pivot", "direct")), (3, ("direct", "pivot"))):
+                jobs.append({"job_id": f"{D1}|z|r{r}", "direction": D1, "example_id": "z", "round": r,
+                             "A": a, "B": b, "identical": False, "prompt": ""})
+            (t / "jobs.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs), encoding="utf-8")
+            verdicts = {"h1": ("A", "B", "B"), "h2": ("A", "B", "A"), "h3": ("A", "B", "A")}  # h1 R3'te döner
+            paths = []
+            for h, vs in verdicts.items():
+                p = t / f"{h}.jsonl"
+                p.write_text("".join(json.dumps({"job_id": j["job_id"], "judge": h, "verdict": v}) + "\n"
+                                     for j, v in zip(jobs, vs)), encoding="utf-8")
+                paths.append(str(p))
+            for mode, council in (("unanimous", "review"), ("majority", "direct")):
+                o = t / mode
+                self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", *paths,
+                                          "--council", mode, "--out", str(o)]), 0)
+                dec = hf.read_jsonl(o / "judge_decisions.jsonl")[0]
+                self.assertEqual(dec["council"], council)
+                self.assertTrue(dec["bilingual_review"])
+                queue = (o / "review_queue.csv").read_text(encoding="utf-8-sig").splitlines()
+                self.assertEqual(len(queue), 2)

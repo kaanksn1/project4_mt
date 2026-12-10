@@ -28,7 +28,8 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from eval.human_form import FormError, index_by_id, parse_direction, read_jsonl, run_info, sha256_file  # noqa: E402
+from eval.human_form import (FormError, index_by_id, manifest_references, parse_direction, read_jsonl,  # noqa: E402
+                             run_info, sha256_file)
 
 N_BOOT = 1000
 SEED = 20261212
@@ -84,9 +85,14 @@ def paired_bootstrap(metric, stats_a, stats_b, n=N_BOOT, seed=SEED) -> dict:
 def load_set(entry, base: Path, systems):
     parse_direction(entry["direction"])
     inp_path = base / entry["input"]
-    refs = index_by_id(read_jsonl(inp_path), inp_path, ["target_text"])
-    ids = list(refs)
-    outs, files, warnings = {}, {"input": {"path": str(inp_path), "sha256": sha256_file(inp_path)}}, []
+    inputs = index_by_id(read_jsonl(inp_path), inp_path, [])
+    refs, ref_path = manifest_references(entry, base, inputs, inp_path)
+    if set(refs) != set(inputs):
+        raise FormError(f"{entry['dataset']} {entry['direction']}: referans ve girdi kimlikleri aynı değil "
+                        f"(fark {len(set(refs) ^ set(inputs))})")
+    ids = list(inputs)
+    outs, files, warnings = {}, {"input": {"path": str(inp_path), "sha256": sha256_file(inp_path)},
+                                 "reference": {"path": str(ref_path), "sha256": sha256_file(ref_path)}}, []
     for s in systems:
         path = base / entry[s]
         rows = index_by_id(read_jsonl(path), path, ["prediction_text"])
@@ -100,7 +106,7 @@ def load_set(entry, base: Path, systems):
             warnings.append(f"{s}: {len(empty)} boş çıktı (ilk: {empty[0]}); boş metin olarak puanlandı")
         outs[s] = [rows[i]["prediction_text"] for i in ids]
         files[s] = {"path": str(path), "sha256": sha256_file(path)}
-    return ids, [refs[i]["target_text"] for i in ids], outs, files, warnings
+    return ids, [refs[i] for i in ids], outs, files, warnings
 
 
 def score_set(refs, outs, systems, n_boot=N_BOOT, seed=SEED) -> dict:
