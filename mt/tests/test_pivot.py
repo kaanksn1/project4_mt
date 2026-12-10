@@ -182,6 +182,70 @@ class RunRecordTests(unittest.TestCase):
             self.assertFalse(os.path.exists(out))
 
 
+class SafetyAndRecordTests(unittest.TestCase):
+    """İki incelemeden: result_type/donanım, girdi koruması, eksik dosyalar."""
+
+    def _input(self, d):
+        inp = os.path.join(d, "in.jsonl")
+        original = json.dumps({"example_id": "a", "source_text": "Kapı açık."}, ensure_ascii=False) + "\n"
+        with open(inp, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(original)
+        return inp, original
+
+    def _main(self, *args):
+        from contextlib import redirect_stderr
+        import io
+        from unittest import mock
+        err = io.StringIO()
+        with mock.patch.object(nllb, "load_model") as lm, redirect_stderr(err):
+            code = pivot.main(list(args))
+        return code, err.getvalue(), lm
+
+    def test_output_same_as_input_stops_and_keeps_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            inp, original = self._input(d)
+            for out in (inp, os.path.join(d, ".", "in.jsonl")):
+                code, err, lm = self._main("--config", "configs/nllb.yaml", "--input", inp, "--output", out,
+                                           "--src", "tur_Latn", "--tgt", "deu_Latn")
+                self.assertEqual(code, 2)
+                self.assertIn("girdiyle aynı dosyayı", err)
+                lm.assert_not_called()
+                with open(inp, encoding="utf-8") as fh:
+                    self.assertEqual(fh.read(), original)
+
+    def test_missing_input_and_config_stop_cleanly(self):
+        with tempfile.TemporaryDirectory() as d:
+            inp, _ = self._input(d)
+            out = os.path.join(d, "o.jsonl")
+            code, err, lm = self._main("--config", "configs/nllb.yaml", "--input", os.path.join(d, "yok.jsonl"),
+                                       "--output", out, "--src", "tur_Latn", "--tgt", "deu_Latn")
+            self.assertEqual(code, 2)
+            self.assertIn("Girdi dosyası bulunamadı", err)
+            code, err, lm2 = self._main("--config", os.path.join(d, "yok.yaml"), "--input", inp,
+                                        "--output", out, "--src", "tur_Latn", "--tgt", "deu_Latn")
+            self.assertEqual(code, 2)
+            self.assertIn("Config dosyası bulunamadı", err)
+            lm.assert_not_called()
+            lm2.assert_not_called()
+
+    def test_record_has_result_type_hardware_and_same_versions_as_direct(self):
+        with tempfile.TemporaryDirectory() as d:
+            inp, out = os.path.join(d, "in.jsonl"), os.path.join(d, "out.jsonl")
+            for path in (inp, out):
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write("{}\n")
+
+            class Args:
+                config, input, output, src, tgt = "configs/nllb.yaml", inp, out, "tur_Latn", "deu_Latn"
+                result_type = "pretrained_inference"
+
+            cfg = dict(CFG, revision="f" * 40, use_safetensors=False)
+            rec = pivot.build_run_record(Args, cfg, "cpu", 1, "t0", truncation={})
+        self.assertEqual(rec["result_type"], "pretrained_inference")
+        self.assertIn("platform", rec["hardware"])
+        self.assertEqual(set(rec["versions"]), {"python", "torch", "transformers", "huggingface_hub", "sentencepiece"})
+
+
 class EmptyOutputTests(unittest.TestCase):
     def test_empty_outputs_are_reported_not_dropped(self):
         def blank_step1(texts, src_lang, tgt_lang, cfg, model=None, tokenizer=None, truncated=None):
