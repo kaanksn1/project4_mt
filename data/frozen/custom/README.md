@@ -12,22 +12,27 @@ Dondurma zamanı (yerel): 2026-12-10 21:34. Bu dosyalar model çıktısı görü
 
 | group_id | Çift |
 |---|---|
-| `drk-fair1` | 111 |
+| `drk-fair1` | 109 |
 | `drk-fair2` | 80 |
-| `muenster-gesundheit` | 76 |
-| **Toplam** | **267** |
+| `muenster-gesundheit` | 75 |
+| **Toplam** | **264** |
 
 ## Dosyalar
 
 | Dosya | Satır | SHA-256 |
 |---|---|---|
-| `data/frozen/custom/custom_deu_Latn-tur_Latn.jsonl` | 267 | `c4790f16c237f44ddbcaffac1f1749d04d8acbe62f8b77fa4d6693cc81966576` |
-| `data/frozen/custom/deu_Latn-tur_Latn.input.jsonl` | 267 | `aa7caf2dac2eb66e34e50f1d37d86d2c6b8d5a9b45afe6d6f6a7a917df026417` |
-| `data/frozen/custom/deu_Latn-tur_Latn.ref.jsonl` | 267 | `0d4eac83912e620a4cdd8963d5deac518f7e2df1ed552bd2b49ae9d593ec1333` |
-| `data/frozen/custom/custom_tur_Latn-deu_Latn.jsonl` | 267 | `72dae9b7ea60020aac1a5032f03f63e0fc7459d0186cbd0f5a20d71147c9d3e5` |
-| `data/frozen/custom/tur_Latn-deu_Latn.input.jsonl` | 267 | `399c1419e7c2f855938ed749677b526215c76cf4c0f67a177b11267f2555db9c` |
-| `data/frozen/custom/tur_Latn-deu_Latn.ref.jsonl` | 267 | `98cb8d3eb67c7048be1f540a5a55b5e46cb654335d7610af9b2e129578d7bb2f` |
+| `data/frozen/custom/custom_deu_Latn-tur_Latn.jsonl` | 264 | `8e8765a4dc9af12653df551c6152edbb500b3cfc593fed4d5be3b67d16901e0d` |
+| `data/frozen/custom/deu_Latn-tur_Latn.input.jsonl` | 264 | `6027cf1bbbb9bbdda3bb1a0ef0bf7f4273477fe455e4529b29eee7bdccbd97fb` |
+| `data/frozen/custom/deu_Latn-tur_Latn.ref.jsonl` | 264 | `13fd3086481b442a4b2ae603c2cafcd4b6095a78863d9d1d68faa99b30bc1964` |
+| `data/frozen/custom/custom_tur_Latn-deu_Latn.jsonl` | 264 | `ebe31223d09b97e1a20cd75c966e239b5510484250fa707a5bf8394110acfe24` |
+| `data/frozen/custom/tur_Latn-deu_Latn.input.jsonl` | 264 | `ef6433e5f80b342bc425e2435497649fd7ac7a89970c01d65da087d7daaa08d1` |
+| `data/frozen/custom/tur_Latn-deu_Latn.ref.jsonl` | 264 | `87fadeddda4b28fd2b5cbaf6bb106a033bd009cca9a8bbee2acaa2ffe93fa26c` |
 | `data/frozen/custom/summary.md` |  | `f484c53b3261fc9c9dc928945946b8001e92ac6fa37c664347714b853c57bdf6` |
 | `data/frozen/custom/manifest.csv` |  | `1669c1397db0bd0b782f2e44cd087e8988c723c382522c014a5244669c71636c` |
+| `data/frozen/custom/cleaning_report.md` |  | `c787d05e149e22a33efcbe15900eea3d0c19b4ddf7c3e6bd49b2d2690d3c1c86` |
 
 `*.input.jsonl`: `example_id`, `source_text` (modele verilen tek girdi). `*.ref.jsonl`: `example_id`, `target_text` (yalnızca puanlamada).
+
+## Son temizlik (10 Aralık, model çıktısından önce)
+
+PDF satır sonu tireleri Türkçe metinden kaldırıldı, başa yapışmış URL/başlık artıkları silindi (5 çift), baş kısmı kopuk 3 çift çıkarıldı; ayrıntı `cleaning_report.md`, kural `data_prep/custom/clean_frozen.py`.
