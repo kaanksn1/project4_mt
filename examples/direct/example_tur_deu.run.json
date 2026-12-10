@@ -1,0 +1,55 @@
+{
+  "route": "direct",
+  "model": "facebook/nllb-200-distilled-600M",
+  "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "use_safetensors": false,
+  "weights_loaded": {
+    "file": "pytorch_model.bin",
+    "snapshot": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "cache_path": "snapshots/f8d333a098d19b4fd9a8b18f94170487ad3f821d/pytorch_model.bin",
+    "sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42"
+  },
+  "tokenizer_files": {
+    "sentencepiece.bpe.model": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+    "tokenizer.json": "e316b82de11d0f951f370943b3c438311629547285129b0b81dadabd01bca665",
+    "tokenizer_config.json": "d1aa8c3697d3e35674f97b5b7e9c99d22b010f528e80140257d97316be90d044",
+    "special_tokens_map.json": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e"
+  },
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 8
+  },
+  "src_lang": "tur_Latn",
+  "tgt_lang": "deu_Latn",
+  "seed": 42,
+  "device": "cpu",
+  "started_at": "2026-12-10T18:53:18+00:00",
+  "finished_at": "2026-12-10T18:53:30+00:00",
+  "command": "python -m mt.direct --config configs/nllb.yaml --input examples/direct/input_tur.jsonl --output examples/direct/example_tur_deu.jsonl --src tur_Latn --tgt deu_Latn",
+  "config": "configs/nllb.yaml",
+  "input": "examples/direct/input_tur.jsonl",
+  "input_sha256": "9800eda6e794d327e160debf9af817c5fe8646636fe9d157c5f1fd24d310b749",
+  "output": "examples/direct/example_tur_deu.jsonl",
+  "output_sha256": "451cce642687f4561ac478b2370ab537cddd1924d9279055a78af478757fe0c0",
+  "n_records": 5,
+  "translate_calls": 1,
+  "empty_outputs": [],
+  "truncated": [],
+  "git_commit": "adefccff1540974c8f30d832ca45590b560a22c7",
+  "git_dirty": false,
+  "code_blobs": {
+    "mt/nllb.py": "37fa9d533ac6e84ac9c7a718b5e06407b685d214",
+    "mt/direct.py": "e356f32bdb9df604aa2b79d8b357ac394f72223f",
+    "mt/records.py": "4808e3722a8d66abfccdd21e512b1f83c6b29837",
+    "configs/nllb.yaml": "88b47593b3df5f75e1b2ffd3d1aabb930bd8292e"
+  },
+  "versions": {
+    "python": "3.14.2",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "huggingface_hub": "2.7.0",
+    "sentencepiece": "0.2.3"
+  }
+}
