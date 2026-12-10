@@ -1,0 +1,21 @@
+# Direct ve pivot rotalarının ortak bağımlılıkları.
+# torch BİLEREK sabitlenmedi: ortama uygun wheel kurulur ve koşu kaydına yazılır.
+#   NVIDIA (CUDA 12.8): pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   README §7'deki WSL2 / ROCm ortamı: torch 2.9.1 + ROCm 7.2.1
+# transformers, .bin ağırlıkları güvenli yüklemek için torch>=2.6 ister.
+#
+# ROCm (Kişi 1) — torch'u ezmemek için sıra önemli:
+#   1) python -c "import torch; print(torch.__version__, torch.version.hip, torch.cuda.is_available())"
+#      çıktı ör. "2.9.1+rocm7.2.1 7.2... True" olmalı (hip dolu, True).
+#   2) torch DIŞINDAKİ paketleri bağımlılıklarıyla kur (transformers torch'u zorunlu bağımlılık
+#      olarak istemez, bu yüzden mevcut ROCm torch'una dokunulmaz):
+#        pip install transformers==5.27.0 "huggingface_hub>=1.0" sentencepiece==0.2.3 pyyaml==6.0.4
+#   3) 1. adımı tekrar çalıştır; sürüm, hip ve True değişmemiş olmalı.
+# ROCm'da "pip install -r requirements.txt" çalıştırma: torch satırı yüzünden PyPI'dan CUDA
+# torch'u çekip ROCm kurulumunun yerine geçebilir. --no-deps de kullanma: transformers'ın
+# tokenizers, safetensors, regex gibi alt bağımlılıkları kurulmaz.
+torch>=2.6
+transformers==5.27.0     # mt/nllb.py bu sürümle denendi
+huggingface_hub>=1.0     # snapshot_download; transformers ile birlikte gelir
+sentencepiece==0.2.3
+pyyaml==6.0.4

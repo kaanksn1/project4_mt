@@ -1,0 +1,4 @@
+# Örnek ve koşu JSONL dosyaları satır sonu dönüşümü olmadan saklanır; koşu kayıtlarındaki
+# sha256 değerleri Windows checkout'unda da eşleşir.
+examples/**/*.jsonl -text
+runs/**/*.jsonl -text

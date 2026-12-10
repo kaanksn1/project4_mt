@@ -1,0 +1,18 @@
+# Ortak NLLB config'i (Kişi 3). Direct ve pivot rotaları aynı dosyayı kullanır;
+# iki rota arasında değişen tek şey rota olsun diye ayarlar burada tek yerde durur.
+model: facebook/nllb-200-distilled-600M   # hocanın varsayılanı
+# Hugging Face main dalının 10 Aralık 2026'daki commit'i. Bu snapshot'ta yalnızca
+# pytorch_model.bin var (sha256 c266c2cf…cc42, Hub LFS kaydıyla aynı).
+revision: f8d333a098d19b4fd9a8b18f94170487ad3f821d
+use_safetensors: false   # bu revision'daki pytorch_model.bin yüklenir (torch>=2.6 gerekir)
+num_beams: 4             # hocanın varsayılanı: 4 beam, iki rotada aynı
+do_sample: false         # örnekleme yok; beam search belirlenimci
+# Üretilecek yeni token üst sınırı. Hocanın baseline tablosunda bu ayar yok.
+# Kişi 5 96 önerdi (PR #2 yorumu); ancak dondurulmuş girdilerin KAYNAK tarafı NLLB
+# tokenizer'ıyla ölçüldüğünde (referanslara ve model çıktısına bakılmadan) en uzun
+# cümleler 103–111 token. 96'da bu cümlelerin çevirisi yarıda kesilirdi.
+# Sınıra takılan çıktılar yine de koşu kaydında 'truncated' altında listelenir.
+max_new_tokens: 256
+batch_size: 8
+device: auto             # cuda varsa cuda (ROCm dahil), yoksa cpu
+seed: 42
