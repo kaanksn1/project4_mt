@@ -366,6 +366,72 @@ class MainTests(unittest.TestCase):
         self.assertIn("DURDUR", err)
         lm.assert_not_called()
 
+    def test_run_record_has_result_type_and_hardware(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out, _, _ = self.run_main(tmp, [rec("a", "Eins.")])
+            run = read_json(direct.run_record_path(out))
+        self.assertEqual(code, 0)
+        self.assertEqual(run["result_type"], "pretrained_inference")
+        for key in ("platform", "machine", "device"):
+            self.assertIn(key, run["hardware"])
+
+    def test_hardware_gpu_only_when_used(self):
+        import sys
+        import types
+
+        class Cuda:
+            is_available = staticmethod(lambda: True)
+            device_count = staticmethod(lambda: 1)
+            current_device = staticmethod(lambda: 0)
+            get_device_name = staticmethod(lambda i: "AMD Radeon RX 7900 XTX")
+
+        class Dev:
+            def __init__(self, d):
+                self.index = int(d.split(":")[1]) if ":" in d else None
+
+        fake = types.SimpleNamespace(cuda=Cuda, device=Dev,
+                                     version=types.SimpleNamespace(cuda=None, hip="7.2.1"))
+        with mock.patch.dict(sys.modules, {"torch": fake}):
+            gpu = records.hardware("cuda:0")
+            cpu = records.hardware("cpu")
+        self.assertEqual((gpu["gpu"], gpu["torch_hip"], gpu["gpu_count"]), ("AMD Radeon RX 7900 XTX", "7.2.1", 1))
+        self.assertEqual((cpu["gpu"], cpu["gpu_count"]), (None, 1))
+
+    def test_output_same_as_input_stops_and_keeps_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = os.path.join(tmp, "in.jsonl")
+            original = json.dumps(rec("a", "Eins."), ensure_ascii=False) + "\n"
+            with open(inp, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(original)
+            err = io.StringIO()
+            for out in (inp, os.path.join(tmp, ".", "in.jsonl"), os.path.join(tmp, "in.run.json")):
+                if out.endswith(".run.json"):  # koşu kaydı girdinin üstüne yazılacaksa
+                    os.rename(inp, out)
+                    inp_now, out_now = out, os.path.join(tmp, "in.jsonl")
+                else:
+                    inp_now, out_now = inp, out
+                with mock.patch.object(nllb, "load_model") as lm, redirect_stderr(err):
+                    code = direct.main(["--config", CONFIG, "--input", inp_now, "--output", out_now,
+                                        "--src", "deu_Latn", "--tgt", "tur_Latn"])
+                self.assertEqual(code, 2)
+                lm.assert_not_called()
+                with open(inp_now, encoding="utf-8") as fh:
+                    self.assertEqual(fh.read(), original)
+        self.assertIn("girdiyle aynı dosyayı", err.getvalue())
+
+    def test_missing_config_stops_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            inp = os.path.join(tmp, "in.jsonl")
+            with open(inp, "w", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec("a", "x")) + "\n")
+            err = io.StringIO()
+            with mock.patch.object(nllb, "load_model") as lm, redirect_stderr(err):
+                code = direct.main(["--config", os.path.join(tmp, "yok.yaml"), "--input", inp,
+                                    "--output", os.path.join(tmp, "o.jsonl"), "--src", "deu_Latn", "--tgt", "tur_Latn"])
+        self.assertEqual(code, 2)
+        self.assertIn("Config dosyası bulunamadı", err.getvalue())
+        lm.assert_not_called()
+
     def test_bad_language_code_stops_before_model_load(self):
         with tempfile.TemporaryDirectory() as tmp:
             code, _, err, lm = self.run_main(tmp, [rec("a", "x")], tgt="tr")

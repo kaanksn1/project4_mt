@@ -78,6 +78,7 @@ def build_run_record(args, cfg, device, n_records, started, info, empties, load_
     load_info = load_info or {}
     return {
         "route": ROUTE,
+        "result_type": args.result_type,
         "model": cfg["model"],
         "model_revision": cfg["revision"],
         "use_safetensors": cfg["use_safetensors"],
@@ -88,6 +89,7 @@ def build_run_record(args, cfg, device, n_records, started, info, empties, load_
         "tgt_lang": args.tgt,
         "seed": cfg["seed"],
         "device": device,
+        "hardware": records.hardware(device),
         "started_at": started,
         "finished_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         "command": " ".join([os.path.basename(sys.executable), "-m", "mt.direct", *sys.argv[1:]]),
@@ -112,10 +114,13 @@ def main(argv=None) -> int:
     ap.add_argument("--output", required=True, help="JSONL çıktı yolu (ör. runs/direct/x.jsonl)")
     ap.add_argument("--src", required=True, help="NLLB kodu, ör. deu_Latn")
     ap.add_argument("--tgt", required=True, help="NLLB kodu, ör. tur_Latn")
+    ap.add_argument("--result-type", choices=records.RESULT_TYPES, default="pretrained_inference",
+                    help="koşu kaydındaki sonuç türü (varsayılan: pretrained_inference)")
     args = ap.parse_args(argv)
 
     started = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
     try:
+        records.check_paths(args.input, args.output, run_record_path(args.output))
         cfg = nllb.load_config(args.config)
         recs = records.read_jsonl(args.input)
         # Model yüklenmeden önce ucuz kontroller
