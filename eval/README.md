@@ -71,10 +71,12 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge claude 
     --out eval/judge/results/flores_claude.jsonl --workers 3
 # Gemini (abonelik, agy)
 python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge gemini \
-    --cmd "agy -p {prompt} --disable-slash-commands" --out eval/judge/results/flores_gemini.jsonl --workers 6
+    --cmd "agy -p {prompt} --disable-slash-commands --model 'Gemini 4 Hydrogen (Medium)'" \
+    --out eval/judge/results/flores_gemini.jsonl --workers 8
 # Codex (arkadaşın bilgisayarında; repo klonlanır, yalnızca sonuç dosyası geri gelir)
 python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
-    --cmd "codex exec {prompt}" --out eval/judge/results/flores_codex.jsonl --workers 3
+    --cmd "codex exec -m MODEL {prompt}" --out eval/judge/results/flores_codex.jsonl --workers 3
+# MODEL: Codex'in model listesinde "dengeli" diye tanımlanan model; Luna değil ("easier tasks" sınıfı)
 ```
 
 - Her iş **ayrı bir süreç** ve boş bir geçici klasörde çalışır: R2, R1'i görmez (yeni oturum); hakem proje dosyalarını görmez.
@@ -95,7 +97,7 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 ### Deneme ölçümleri (10 Ara, 2 madde × 3 tur)
 
 - Claude Sonnet 5.5 (`claude -p`): iş başına ~4–5 sn; 3 işçiyle 1.200 iş ≈ 30 dk.
-- Gemini (`agy -p`): iş başına ~45 sn; 6 işçiyle 1.200 iş ≈ 2,5 saat. Hangi Gemini modelinin kullanıldığı rapora yazılmalı (`--model` ile sabitlenebilir).
+- Gemini (`agy -p`): iş başına ~40–45 sn. Süre modelden bağımsız (varsayılan, Hydrogen Medium ve Hydrogen Low aynı); yük agy'nin kendi açılışında. Bu yüzden model kaliteye göre seçildi: **Gemini 4 Hydrogen (Medium)**; 8 işçiyle 1.200 iş ≈ 1,7 saat.
 - İki hakem de bariz tarih ve olumsuzluk hatalarını üç turda tutarlı yakaladı.
 
 ## Testler
