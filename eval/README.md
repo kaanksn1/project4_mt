@@ -82,7 +82,8 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 - Her iş **ayrı bir süreç** ve boş bir geçici klasörde çalışır: R2, R1'i görmez (yeni oturum); hakem proje dosyalarını görmez.
 - Yarıda kalırsa aynı komut kaldığı yerden devam eder. Deneme için `--limit 5`.
 - Komutta `{prompt}` istemi argüman olarak, `{prompt_file}` dosya yolu olarak verir; ikisi yoksa istem stdin'den gider.
-- Hakem cevabının son satırı `VERDICT: A|B|TIE|REVIEW` olmalı; okunamayan cevap bir kez yeniden denenir, yine okunamazsa `review` sayılır.
+- İstem, hakemden son satıra `VERDICT: A|B|TIE|REVIEW` yazmasını ister; betik cevaptaki **son** `VERDICT:` ifadesini alır (model ardından kapanış cümlesi eklese de okunur). Okunamayan cevap bir kez yeniden denenir; yine okunamazsa sonuç dosyasına `verdict: null` yazılır, sonraki `run` onu tekrar dener, `aggregate` onu `review` sayar (gerekçe: `okunamayan_tur`).
+- Her `run` çağrısı `<sonuç>.runs.jsonl` dosyasına eklenir: hakem komutu (model dahil), işçi/zaman aşımı/yeniden deneme ayarları, sürümler, donanım, git commit.
 
 ### Birleştirme kuralları (önceden kayıtlı)
 
@@ -122,6 +123,7 @@ python eval/score.py --manifest eval/score_manifest.json --out eval/scores
 - Boş çıktı silinmez; boş metin olarak puanlanır ve uyarı verilir.
 - Varsayılan sacreBLEU ayarları (BLEU `tok:13a`, chrF++ `nw:2`); imza `scores.md` sonunda.
 - 1.012 cümle × 1.000 bootstrap ≈ 0,5 sn.
+- Manifestte tam iki sistem olur. Her set için isteğe bağlı `result_type` (varsayılan `pretrained_inference`; LoRA denemesi için `fine_tuned`). `scores.json` komut, paket sürümleri, donanım ve git commit içerir.
 
 ## Testler
 

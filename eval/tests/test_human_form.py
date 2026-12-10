@@ -225,3 +225,19 @@ class EndToEndTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class XlsxTrimmedColumnsTests(unittest.TestCase):
+    def test_short_rows_do_not_crash(self):
+        try:
+            from openpyxl import Workbook
+        except ImportError:
+            self.skipTest("openpyxl yok")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "f.xlsx"
+            wb = Workbook()
+            ws = wb.active
+            ws.append(hf.HEADER)
+            ws.append(["1-01", "evet", "s", "a", "b", "A"])  # Not sütunu yok
+            wb.save(p)
+            self.assertEqual(hf.read_filled_rows(p), {"1-01": ("A", None)})

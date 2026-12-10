@@ -28,7 +28,7 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from eval.human_form import FormError, index_by_id, parse_direction, read_jsonl, sha256_file  # noqa: E402
+from eval.human_form import FormError, index_by_id, parse_direction, read_jsonl, run_info, sha256_file  # noqa: E402
 
 N_BOOT = 1000
 SEED = 20261212
@@ -40,6 +40,10 @@ def make_metrics():
     return {"BLEU": BLEU(), "chrF++": CHRF(word_order=2)}
 
 
+# Eşli bootstrap için sacreBLEU'nun cümle istatistiği fonksiyonları kullanılır (sacreBLEU'nun
+# kendi paired bootstrap'i de bunları kullanır). Alt çizgili oldukları için sürüm <3 ile
+# sınırlı (eval/requirements.txt); test_stats_sum_matches_corpus_score toplamın
+# corpus_score ile aynı olduğunu her sürümde denetler.
 def sentence_stats(metric, hyps, refs):
     import numpy as np
 
@@ -121,12 +125,12 @@ def render_md(results, systems) -> str:
     lines = ["# Otomatik skorlar", "", f"Fark = {b} − {a}. Eşli bootstrap: {n_boot} örnek, seed {SEED}; "
              "p tek yönlü (gözlenen farkın tersine düşen örneklerin oranı).", ""]
     for metric in ("BLEU", "chrF++"):
-        lines += [f"## {metric}", "", f"| Veri seti | Yön | n | {a} | {b} | Fark | Farkın %95 GA | p |",
-                  "|---|---|---|---|---|---|---|---|"]
+        lines += [f"## {metric}", "", f"| Veri seti | Yön | Tür | n | {a} | {b} | Fark | Farkın %95 GA | p |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for r in results:
             pb = r["scores"][metric]["paired_bootstrap"]
             lo, hi = pb["delta_ci95"]
-            lines.append(f"| {r['dataset']} | {r['direction']} | {r['n']} | {_f(pb['a'])} | {_f(pb['b'])} | "
+            lines.append(f"| {r['dataset']} | {r['direction']} | {r['result_type']} | {r['n']} | {_f(pb['a'])} | {_f(pb['b'])} | "
                          f"{pb['delta']:+.1f} | [{lo:+.1f}, {hi:+.1f}] | {pb['p_value']:.3f} |")
         lines.append("")
     sigs = sorted({r["scores"][m]["signature"] for r in results for m in ("BLEU", "chrF++")})
@@ -147,13 +151,14 @@ def main(argv=None) -> int:
         mpath = Path(args.manifest)
         manifest = json.loads(mpath.read_text(encoding="utf-8"))
         systems = manifest.get("systems", ["direct", "pivot"])
-        if len(systems) < 2:
-            raise FormError("en az iki sistem gerekli")
+        if len(systems) != 2:
+            raise FormError(f"tam iki sistem karşılaştırılır (verilen: {systems}); diğerleri için ayrı manifest")
         results = []
         for entry in manifest["sets"]:
             ids, refs, outs, files, warnings = load_set(entry, mpath.parent, systems)
             scores = score_set(refs, outs, systems, args.n_boot)
             results.append({"dataset": entry["dataset"], "direction": entry["direction"], "n": len(ids),
+                            "result_type": entry.get("result_type", "pretrained_inference"),
                             "files": files, "warnings": warnings, "scores": scores})
             pb = scores["BLEU"]["paired_bootstrap"]
             print(f"[score] {entry['dataset']} {entry['direction']}: BLEU {systems[0]} {pb['a']:.1f} / "
@@ -166,7 +171,8 @@ def main(argv=None) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     doc = {"created_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
-           "manifest": str(mpath), "systems": systems, "n_boot": args.n_boot, "seed": SEED, "results": results}
+           "manifest": str(mpath), "manifest_sha256": sha256_file(mpath), "systems": systems,
+           "n_boot": args.n_boot, "seed": SEED, **run_info(("sacrebleu", "numpy")), "results": results}
     (out / "scores.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "scores.md").write_text(render_md(results, systems), encoding="utf-8")
     print(f"[score] -> {out / 'scores.md'}", file=sys.stderr)

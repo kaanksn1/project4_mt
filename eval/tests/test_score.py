@@ -67,11 +67,16 @@ class ScoreTests(unittest.TestCase):
             doc = json.loads((t / "o" / "scores.json").read_text("utf-8"))
             self.assertEqual(doc["results"][0]["n"], len(REFS))
             self.assertTrue(doc["results"][0]["warnings"])
+            self.assertEqual(doc["results"][0]["result_type"], "pretrained_inference")
+            self.assertIn("sacrebleu", doc["versions"])
             md = (t / "o" / "scores.md").read_text("utf-8")
             self.assertIn("| toy | deu_Latn-tur_Latn |", md)
             self.assertIn("50 örnek", md)
             w("pivot.jsonl", piv[:-1])  # eksik kimlik
             self.assertEqual(score.main(["--manifest", str(t / "m.json"), "--out", str(t / "o2")]), 2)
+            man["systems"] = ["direct", "pivot", "lora"]
+            (t / "m.json").write_text(json.dumps(man), "utf-8")
+            self.assertEqual(score.main(["--manifest", str(t / "m.json"), "--out", str(t / "o3")]), 2)
 
 
 if __name__ == "__main__":

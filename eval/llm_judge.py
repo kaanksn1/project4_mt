@@ -36,24 +36,21 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import csv
-import datetime as _dt
 import json
-import os
 import random
 import re
 import shlex
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 from collections import Counter
 from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from eval.human_form import (FormError, LANG_NAMES_TR, index_by_id, parse_direction, read_jsonl,  # noqa: E402
-                             sha256_file)
+from eval.human_form import (FormError, index_by_id, now_iso, parse_direction, read_jsonl,  # noqa: E402
+                             run_info, sha256_file)
 
 LANG_NAMES_EN = {"deu_Latn": "German", "tur_Latn": "Turkish", "eng_Latn": "English"}
 VERDICTS = ("A", "B", "TIE", "REVIEW")
@@ -115,6 +112,8 @@ def build_prompt(direction, source, a, b, reference=None) -> str:
 
 
 def parse_verdict(text: str) -> str | None:
+    """Cevaptaki SON 'VERDICT: ...' ifadesi (istem bunu son satır olarak ister; modeller bazen
+    ardından kapanış cümlesi ekler, o yüzden yalnızca son satıra bakılmaz)."""
     found = VERDICT_RE.findall(text or "")
     return found[-1].upper() if found else None
 
@@ -180,7 +179,7 @@ def cmd_prepare(args) -> int:
             fh.write(json.dumps(j, ensure_ascii=False) + "\n")
     meta = {"created_at": _now(), "prompt_version": PROMPT_VERSION, "plan": str(args.plan),
             "plan_sha256": sha256_file(args.plan), "files": files, "n_jobs": len(jobs),
-            "jobs_sha256": sha256_file(out)}
+            "jobs_sha256": sha256_file(out), **run_info()}
     Path(str(out) + ".meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     per = Counter(j["direction"] for j in jobs)
     for d, n in per.items():
@@ -192,8 +191,7 @@ def cmd_prepare(args) -> int:
 
 # ---------------------------------------------------------------- run
 
-def _now() -> str:
-    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+_now = now_iso
 
 
 def call_judge(template: str, prompt: str, timeout: float) -> tuple[int, str, str]:
@@ -215,9 +213,16 @@ def call_judge(template: str, prompt: str, timeout: float) -> tuple[int, str, st
 
 
 def load_done(path: Path) -> dict:
+    """Kararı okunmuş işler. Süreç yazarken öldürüldüyse son yarım satır atlanır."""
     done = {}
     if path.exists():
-        for r in read_jsonl(path):
+        for line in path.read_text(encoding="utf-8").split("\n"):
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
             if r.get("verdict") is not None:
                 done[r["job_id"]] = r
     return done
@@ -226,7 +231,6 @@ def load_done(path: Path) -> dict:
 def run_jobs(jobs, template, judge, out: Path, workers=1, timeout=300.0, retries=1, log=print) -> dict:
     done = load_done(out)
     todo = [j for j in jobs if j["job_id"] not in done]
-    lock = threading.Lock()
     stats = Counter()
 
     def one(job):
@@ -247,12 +251,15 @@ def run_jobs(jobs, template, judge, out: Path, workers=1, timeout=300.0, retries
                 break
         return last
 
+    # Biten iş, bitiş sırasıyla hemen diske yazılır (yalnızca ana iş parçacığı yazar);
+    # süreç kesilirse bitmiş hiçbir iş kaybolmaz.
     with open(out, "a", encoding="utf-8", newline="\n") as fh, cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        for k, res in enumerate(ex.map(one, todo), start=1):
-            with lock:
-                fh.write(json.dumps(res, ensure_ascii=False) + "\n")
-                fh.flush()
-                stats["ok" if res["verdict"] else "fail"] += 1
+        futures = [ex.submit(one, j) for j in todo]
+        for k, fut in enumerate(cf.as_completed(futures), start=1):
+            res = fut.result()
+            fh.write(json.dumps(res, ensure_ascii=False) + "\n")
+            fh.flush()
+            stats["ok" if res["verdict"] else "fail"] += 1
             if k % 20 == 0 or k == len(todo):
                 log(f"[run] {judge}: {k}/{len(todo)} (başarısız {stats['fail']})")
     stats["skipped_done"] = len(done)
@@ -270,13 +277,22 @@ def cmd_run(args) -> int:
     if args.direction:
         jobs = [j for j in jobs if j["direction"] == args.direction]
     if args.limit:
-        ids = list(dict.fromkeys(j["example_id"] for j in jobs))[:args.limit]
-        jobs = [j for j in jobs if j["example_id"] in set(ids)]
+        keys = set(list(dict.fromkeys((j["direction"], j["example_id"]) for j in jobs))[:args.limit])
+        jobs = [j for j in jobs if (j["direction"], j["example_id"]) in keys]
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     print(f"[run] {args.judge}: {len(jobs)} iş, komut: {template}", file=sys.stderr)
+    started = _now()
     stats = run_jobs(jobs, template, args.judge, out, args.workers, args.timeout, args.retries,
                      log=lambda m: print(m, file=sys.stderr))
+    # Her koşu (devam koşuları dahil) yan dosyaya eklenir: hakem komutu = model ve ayarlar.
+    meta = {"judge": args.judge, "template": template, "jobs": str(args.jobs), "jobs_sha256": sha256_file(args.jobs),
+            "filters": {"rounds": args.rounds, "direction": args.direction, "limit": args.limit},
+            "workers": args.workers, "timeout": args.timeout, "retries": args.retries,
+            "prompt_version": PROMPT_VERSION, "started_at": started, "finished_at": _now(), "stats": stats,
+            **run_info()}
+    with open(str(out) + ".runs.jsonl", "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(meta, ensure_ascii=False) + "\n")
     print(f"[run] bitti: {stats}  -> {out}", file=sys.stderr)
     return 0 if not stats.get("fail") else 1
 
@@ -291,12 +307,15 @@ def cohen_kappa(pairs) -> float | None:
     po = sum(a == b for a, b in pairs) / n
     ca, cb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
     pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / (n * n)
-    return 1.0 if pe == 1 else (po - pe) / (1 - pe)
+    if pe == 1:  # tek etiket: kappa tanımsız (0/0)
+        return None
+    return (po - pe) / (1 - pe)
 
 
 def per_judge_decisions(jobs, results) -> dict:
     """{(yön, kimlik): {r1, r2, r3, blind, final, reasons}} — tek hakem için."""
     by_job = {r["job_id"]: r for r in results if r.get("verdict")}
+    attempted = {r["job_id"] for r in results}
     items = {}
     for j in jobs:
         key = (j["direction"], j["example_id"])
@@ -304,11 +323,14 @@ def per_judge_decisions(jobs, results) -> dict:
         lab = verdict_to_label(r["verdict"], j["A"], j["B"]) if r else "review"
         items.setdefault(key, {})[f"r{j['round']}"] = lab
         if not r:
-            items[key].setdefault("missing", []).append(j["round"])
+            kind = "unreadable" if j["job_id"] in attempted else "missing"
+            items[key].setdefault(kind, []).append(j["round"])
     for it in items.values():
         reasons = []
+        if it.get("unreadable"):
+            reasons.append("okunamayan_tur(review):" + ",".join(map(str, it["unreadable"])))
         if it.get("missing"):
-            reasons.append("eksik_tur:" + ",".join(map(str, it["missing"])))
+            reasons.append("koşulmamış_tur(review):" + ",".join(map(str, it["missing"])))
         blind = it["r1"] if it["r1"] == it["r2"] else "review"
         if it["r1"] != it["r2"]:
             reasons.append("R1≠R2 (konum)")
@@ -338,13 +360,6 @@ def agreement_stats(pred: dict, human: dict) -> dict:
             "accuracy_on_decided": len(agree) / len(decided) if decided else None,
             "correct_over_all": len(agree) / len(keys) if keys else None,
             "kappa": cohen_kappa((pred[k], human[k]) for k in decided)}
-
-
-def summarize(labels: dict) -> dict:
-    out = {}
-    for (d, _), lab in labels.items():
-        out.setdefault(d, Counter())[lab] += 1
-    return out
 
 
 def _fmt(x):
@@ -393,7 +408,7 @@ def cmd_aggregate(args) -> int:
                                     for n in judges)
                 w.writerow([k[0], k[1], "review", reasons])
 
-    lines = [f"# LLM hakem raporu", "", f"İşler: `{args.jobs}` · hakemler: {', '.join(judges)} · "
+    lines = ["# LLM hakem raporu", "", f"İşler: `{args.jobs}` · hakemler: {', '.join(judges)} · "
              f"konsey kuralı: {args.council} · aynı çıktılar otomatik beraberlik", ""]
     lines += ["## Kararlar (yön başına)", "", "| Yön | Hakem | direct | pivot | tie | review | kapsama | "
               "R1=R2 tutarlılık | R3 uyumu |", "|---|---|---|---|---|---|---|---|---|"]
@@ -407,7 +422,9 @@ def cmd_aggregate(args) -> int:
             cov = 1 - c["review"] / len(dk)
             cons_rate = r3_rate = None
             if jd:
-                cons_rate = sum(jd[k]["r1"] == jd[k]["r2"] for k in dk) / len(dk)
+                # tutarlılık: en az bir turda karar verilen maddelerde R1 = R2 (ikisi de review sayılmaz)
+                tried = [k for k in dk if "review" not in (jd[k]["r1"], jd[k]["r2"]) or jd[k]["r1"] != jd[k]["r2"]]
+                cons_rate = sum(jd[k]["r1"] == jd[k]["r2"] for k in tried) / len(tried) if tried else None
                 blind_ok = [k for k in dk if jd[k]["blind"] != "review"]
                 r3_rate = sum(jd[k]["blind"] == jd[k]["r3"] for k in blind_ok) / len(blind_ok) if blind_ok else None
             lines.append(f"| {d} | {name} | {c['direct']} | {c['pivot']} | {c['tie']} | {c['review']} | "

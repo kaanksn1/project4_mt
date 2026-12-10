@@ -116,7 +116,7 @@ class AggregateLogicTests(unittest.TestCase):
     def test_missing_round_is_review(self):
         it = self.decide("TIE", "TIE", None)
         self.assertEqual(it["final"], "review")
-        self.assertTrue(any(r.startswith("eksik_tur") for r in it["reasons"]))
+        self.assertTrue(any(r.startswith("koşulmamış_tur") for r in it["reasons"]))
 
     def test_council(self):
         self.assertEqual(lj.council(["direct", "direct", "direct"]), "direct")
@@ -220,3 +220,59 @@ class EndToEndTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixTests(unittest.TestCase):
+    """PR #3 incelemesi sonrası eklenen davranışlar."""
+
+    def test_kappa_undefined_for_single_label(self):
+        self.assertIsNone(lj.cohen_kappa([("direct", "direct"), ("direct", "direct")]))
+
+    def test_limit_counts_direction_and_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            jobs = [{"job_id": f"{d}|x{i}|r{r}", "direction": d, "example_id": f"x{i}", "round": r,
+                     "A": "direct", "B": "pivot", "identical": False, "prompt": "VERDICT: A"}
+                    for d in (D1, D2) for i in range(3) for r in (1, 2, 3)]
+            (t / "jobs.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs), encoding="utf-8")
+            cmd = f"{sys.executable} -c \"import sys; sys.stdin.read(); print('VERDICT: TIE')\""
+            self.assertEqual(lj.main(["run", "--jobs", str(t / "jobs.jsonl"), "--judge", "x", "--cmd", cmd,
+                                      "--out", str(t / "r.jsonl"), "--limit", "2", "--workers", "4"]), 0)
+            rows = hf.read_jsonl(t / "r.jsonl")
+            self.assertEqual(len(rows), 2 * 3)  # 2 madde (aynı yön) × 3 tur, 2 × 2 değil
+            meta = hf.read_jsonl(t / "r.jsonl.runs.jsonl")
+            self.assertEqual(meta[0]["template"], cmd)
+            self.assertIn("versions", meta[0])
+
+    def test_resume_skips_truncated_last_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "r.jsonl"
+            p.write_text(json.dumps({"job_id": "a", "verdict": "A"}) + "\n" + '{"job_id": "b", "verd', encoding="utf-8")
+            self.assertEqual(set(lj.load_done(p)), {"a"})
+
+    def test_unreadable_vs_missing_reason(self):
+        jobs = [{"job_id": f"{D1}|x|r{r}", "direction": D1, "example_id": "x", "round": r, "A": "direct",
+                 "B": "pivot", "identical": False} for r in (1, 2, 3)]
+        res = [{"job_id": jobs[0]["job_id"], "verdict": "A"}, {"job_id": jobs[1]["job_id"], "verdict": None}]
+        it = lj.per_judge_decisions(jobs, res)[(D1, "x")]
+        self.assertEqual(it["final"], "review")
+        self.assertTrue(any(r.startswith("okunamayan_tur") for r in it["reasons"]))
+        self.assertTrue(any(r.startswith("koşulmamış_tur") for r in it["reasons"]))
+
+    def test_consistency_ignores_double_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            jobs = []
+            for eid in ("p", "q"):
+                for r, (a, b) in ((1, ("direct", "pivot")), (2, ("pivot", "direct")), (3, ("direct", "pivot"))):
+                    jobs.append({"job_id": f"{D1}|{eid}|r{r}", "direction": D1, "example_id": eid, "round": r,
+                                 "A": a, "B": b, "identical": False, "prompt": ""})
+            verdicts = {"p": ("A", "B", "A"), "q": ("REVIEW", "REVIEW", "REVIEW")}
+            res = [{"job_id": j["job_id"], "judge": "x", "verdict": verdicts[j["example_id"]][j["round"] - 1]}
+                   for j in jobs]
+            (t / "jobs.jsonl").write_text("".join(json.dumps(j) + "\n" for j in jobs), encoding="utf-8")
+            (t / "res.jsonl").write_text("".join(json.dumps(r) + "\n" for r in res), encoding="utf-8")
+            self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(t / "res.jsonl"),
+                                      "--out", str(t / "o")]), 0)
+            row = [l for l in (t / "o" / "report.md").read_text(encoding="utf-8").splitlines() if "| x |" in l][0]
+            self.assertIn("| 1.000 |", row)  # q (iki tur da review) tutarlılığa girmez; p tutarlı

@@ -109,6 +109,30 @@ def now_iso() -> str:
     return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
 
 
+def run_info(packages=()) -> dict:
+    """Tekrarlanabilirlik kaydı: komut, Python ve paket sürümleri, donanım, git durumu."""
+    import platform
+    import subprocess
+
+    def git(*a):
+        try:
+            return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+
+    versions = {"python": platform.python_version()}
+    for name in packages:
+        try:
+            versions[name] = __import__(name).__version__
+        except Exception:  # noqa: BLE001 - kayıt için en iyi çaba
+            versions[name] = None
+    status = git("status", "--porcelain", "--untracked-files=no")
+    return {"command": " ".join(["python", *sys.argv]), "versions": versions,
+            "hardware": {"platform": platform.platform(), "machine": platform.machine(),
+                         "processor": platform.processor() or None},
+            "git_commit": git("rev-parse", "HEAD"), "git_dirty": None if status is None else bool(status)}
+
+
 # ---------------------------------------------------------------- sample
 
 def build_plan(ids, directions, judge_n=200, calib_n=40, calib_pool=None, required=30, seed=20261211):
@@ -164,6 +188,7 @@ def cmd_sample(args) -> int:
     plan["created_at"] = now_iso()
     plan["test_input"] = str(args.test_input)
     plan["test_input_sha256"] = sha256_file(args.test_input)
+    plan["run_info"] = run_info()
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -268,11 +293,9 @@ def write_xlsx_form(path: Path, form, alignment_rows=None) -> bool:
     for i, line in enumerate(INSTRUCTIONS, start=1):
         ws.cell(row=i, column=1, value=line).alignment = Alignment(wrap_text=True)
     ws["A1"].font = Font(bold=True)
-    sheet_names = []
     for k, (d, rows) in enumerate(form.items(), start=1):
         title = f"{k}. {direction_title(d)}"[:31]
         sh = wb.create_sheet(title)
-        sheet_names.append(title)
         sh.append(HEADER)
         for c in sh[1]:
             c.font = Font(bold=True)
@@ -347,6 +370,7 @@ def cmd_make(args) -> int:
         "rows_per_direction": {d: len(r) for d, r in form.items()},
         "skipped_identical": {d: len(s) for d, s in skipped.items()},
         "alignment_rows": len(align) if align else 0,
+        **run_info(("openpyxl",)),
     }
     (out / "form_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for d, rows in form.items():
@@ -375,20 +399,24 @@ def normalize_choice(value) -> str | None:
     return aliases.get(v.casefold(), "GEÇERSİZ:" + v)
 
 
-def read_filled_rows(form_path: Path, mapping) -> dict:
+def read_filled_rows(form_path: Path) -> dict:
     """{kod: (karar, not)} döndürür. XLSX veya CSV (yön başına dosya) okur."""
     out = {}
     if form_path.suffix.lower() == ".xlsx":
         from openpyxl import load_workbook
 
         wb = load_workbook(form_path, read_only=True, data_only=True)
-        for ws in wb.worksheets:
-            rows = list(ws.iter_rows(values_only=True))
-            if not rows or list(rows[0][:len(HEADER)]) != HEADER:
-                continue
-            for r in rows[1:]:
-                if r and r[0]:
-                    out[str(r[0]).strip()] = (r[5], r[6])
+        try:
+            for ws in wb.worksheets:
+                rows = list(ws.iter_rows(values_only=True))
+                if not rows or [str(c).strip() if c is not None else "" for c in rows[0][:len(HEADER)]] != HEADER:
+                    continue
+                for r in rows[1:]:
+                    r = list(r) + [None] * (len(HEADER) - len(r))  # sondaki boş sütunlar kırpılmış olabilir
+                    if r[0] is not None and str(r[0]).strip():
+                        out[str(r[0]).strip()] = (r[5], r[6])
+        finally:
+            wb.close()
     else:
         paths = [form_path] if form_path.is_file() else sorted(form_path.glob("form_*.csv"))
         for p in paths:
@@ -427,7 +455,7 @@ def collect(mapping, filled) -> tuple[list[dict], list[str]]:
 
 def cmd_collect(args) -> int:
     mapping = json.loads(Path(args.mapping).read_text(encoding="utf-8"))
-    filled = read_filled_rows(Path(args.form), mapping)
+    filled = read_filled_rows(Path(args.form))
     decisions, errors = collect(mapping, filled)
     if errors:
         print("[collect] DURDUR:\n  " + "\n  ".join(errors), file=sys.stderr)
