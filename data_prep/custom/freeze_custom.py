@@ -94,6 +94,17 @@ def main() -> int:
     for r in read_jsonl(proc / f"custom_{DIRECTIONS[0]}.jsonl"):
         groups[r.get("group_id", "?")] = groups.get(r.get("group_id", "?"), 0) + 1
 
+    if any(g in groups for g in ("kg-merkblatt", "kiz-merkblatt")):
+        FAMILIENKASSE_NOTE = (
+            "- Familienkasse belgelerinde Türkçe sürüm daha eski baskıdır; tutarı değişen cümleler "
+            "\"sayılar farklı\" filtresinde atıldı."
+        )
+    else:
+        FAMILIENKASSE_NOTE = (
+            "- Familienkasse broşürleri (Kindergeld, Kinderzuschlag) çıkarıldı: Almanca ve Türkçe "
+            "sürümlerin aynı baskı olduğu doğrulanamadı (Türkçe sürüm daha eski baskı; Kaan'ın "
+            "denemesinde tutarlar farklı çıktı). Ekip kararı, 10 Aralık."
+        )
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = [
         "# DE↔TR Kamu Bilgilendirme Seti — dondurulmuş test dosyaları",
@@ -105,8 +116,7 @@ def main() -> int:
         "- Kimlik: `custom-NNNN`, iki yönde aynı. `group_id` = belge kimliği. `split` = test.",
         "- DRK ve Münster belgeleri iki dilli tek PDF'tir (aynı baskı); "
         "`data_prep/custom/split_bilingual.py` ile DE/TR .txt'ye bölünüp hizalandı.",
-        "- Familienkasse belgelerinde Türkçe sürüm daha eski baskıdır; tutarı değişen cümleler "
-        "\"sayılar farklı\" filtresinde atıldı.",
+        FAMILIENKASSE_NOTE,
         "",
         "## Belge başına çift",
         "",

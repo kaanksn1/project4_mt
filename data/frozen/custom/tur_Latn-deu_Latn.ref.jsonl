@@ -1,551 +1,267 @@
-{"example_id": "custom-0001", "target_text": "Das Kindergeld ist eine staatliche Geldleistung an Eltern und wird in Höhe des sogenannten Existenzminimums eines Kindes gezahlt."}
-{"example_id": "custom-0002", "target_text": "Unter dem Existenzminimum versteht man den Mindestbedarf für Unterhalt, Betreuung und Ausbildung eines Kindes."}
-{"example_id": "custom-0003", "target_text": "Wenn das Kindergeld für diese Zwecke nicht benötigt wird, dient es der Förderung der Familie."}
-{"example_id": "custom-0004", "target_text": "Das Kindergeld wird bei der Familienkasse beantragt und auch von dieser ausgezahlt."}
-{"example_id": "custom-0005", "target_text": "Das Existenzminimum des Kindes wird von der Einkommensteuer der Eltern befreit."}
-{"example_id": "custom-0006", "target_text": "Damit ist das Kindergeld eine Steuervergütung."}
-{"example_id": "custom-0007", "target_text": "Wurde eine Einkommensteuererklärung eingereicht, führt das Finanzamt nachträglich die sogenannte Günstigerprüfung durch."}
-{"example_id": "custom-0008", "target_text": "Hier wird geprüft, bei welcher Variante Sie einen höheren Steuervorteil haben: mit der Auszahlung des Kindergeldes oder mit dem Abzug des Kinderfreibetrags."}
-{"example_id": "custom-0009", "target_text": "Hier werden viele wichtige Begriffe noch einmal kurz erklärt."}
-{"example_id": "custom-0010", "target_text": "Sie möchten nur die Auszahlungstermine für Kindergeld und Kinderzuschlag wissen?"}
-{"example_id": "custom-0011", "target_text": "Die Familienkasse fragt sie beim Berechtigten ab oder ermittelt diese Nummer bei Nichtvorliegen gegebenenfalls selbst."}
-{"example_id": "custom-0012", "target_text": "Ausländische Staatsangehörige der EU-/EWR-Mitgliedstaaten und der Schweiz Die folgenden Voraussetzungen gelten für Staatsangehörige der Schweiz und für ausländische Staatsangehörige, die freizügigkeitsberechtigte Staatsangehörige des Europäischen Wirtschaftsraumes (EWR) oder der Europäischen Union (EU) sind und deren Rechtsstellung von dem Gesetz über die allgemeine Freizügigkeit von Unionsbürgern geregelt ist."}
-{"example_id": "custom-0013", "target_text": "Am 1. Februar 2020 ist Großbritannien aus der EU ausgetreten."}
-{"example_id": "custom-0014", "target_text": "Die Schweiz gehört zu keiner der oben aufgeführten Gruppen, wird aber für die Beantragung und den Bezug von Kindergeld berücksichtigt."}
-{"example_id": "custom-0015", "target_text": "Für diese Staaten gibt es über- und zwischenstaatliche Abkommen, mit denen sie in Deutschland als Arbeitnehmer im Sinne des jeweiligen Abkommens gelten."}
-{"example_id": "custom-0016", "target_text": "Wenn Sie eine Kopie der Niederlassungserlaubnis oder des Aufenthaltstitels einreichen, dürfen aus Datenschutzgründen die Zahlenkombinationen auf der Vorderseite oben rechts und unten rechts sowie auf der Rückseite geschwärzt werden."}
-{"example_id": "custom-0017", "target_text": "Auch die nicht benötigten Angaben zur Augenfarbe oder Körpergröße können Sie schwärzen."}
-{"example_id": "custom-0018", "target_text": "Arbeitnehmer mit Beschäftigung im Ausland Für Arbeitnehmer, die im Ausland (insbesondere in der EU) beschäftigt sind, gelten besondere Regelungen und Mitteilungspflichten."}
-{"example_id": "custom-0019", "target_text": "Kindergeld nach dem Bundeskindergeldgesetz (BKGG) Wer im Ausland wohnt und in Deutschland nicht unbeschränkt steuerpflichtig ist, kann Kindergeld als Sozialleistung nach dem Bundeskindergeldgesetz erhalten."}
-{"example_id": "custom-0020", "target_text": "Hat der eine Elternteil Anspruch auf Kindergeld nach dem Einkommensteuergesetz und der andere Elternteil nach dem Bundeskindergeldgesetz, hat der Anspruch nach dem Einkommensteuergesetz Vorrang."}
-{"example_id": "custom-0021", "target_text": "Kindergeld wird für Kinder gezahlt, die ihren Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland oder in einem Mitgliedstaat des Europäischen Wirtschaftsraumes oder in der Schweiz haben."}
-{"example_id": "custom-0022", "target_text": "Das Pflegekind muss wie ein eigenes Kind zur Familie gehören."}
-{"example_id": "custom-0023", "target_text": "Es darf kein engeres Verhältnis zu den leiblichen Eltern mehr bestehen als zu den Pflegeeltern."}
-{"example_id": "custom-0024", "target_text": "Es reicht auch nicht, wenn das Kind während der Woche nur tageweise von Ihnen betreut wird oder wenn sich das Kind abwechselnd bei der Pflegeperson und den Eltern aufhält."}
-{"example_id": "custom-0025", "target_text": "In diesem Fall wird das Kindergeld nach dem Bundeskindergeldgesetz ausgezahlt."}
-{"example_id": "custom-0026", "target_text": "Dies geschieht mit Hilfe einer steuerlichen Identifikationsnummer ."}
-{"example_id": "custom-0027", "target_text": "Ab Erreichen der Volljährigkeit eines Kindes (ab dem 18. Geburtstag) wird das Kindergeld nur unter bestimmten Voraussetzungen bis zum 21. oder 25. Lebensjahr weitergezahlt."}
-{"example_id": "custom-0028", "target_text": "Übt das als arbeitsuchend gemeldete Kind eine geringfügige Tätigkeit aus, kann das Kindergeld weitergezahlt werden."}
-{"example_id": "custom-0029", "target_text": "Solange ein Kind für einen Beruf ausgebildet wird, kann Kindergeld bis zur Vollendung des 25. Lebensjahres gezahlt werden."}
-{"example_id": "custom-0030", "target_text": "Diese Maßnahmen müssen den Auszubildenden Kenntnisse, Fähigkeiten und Erfahrungen vermitteln, die für die spätere Ausübung des angestrebten Berufs notwendig, nützlich und förderlich sind."}
-{"example_id": "custom-0031", "target_text": "Wenn die Ausbildung des Kindes wegen Krankheit für einen vorübergehenden Zeitraum unterbrochen werden muss, wird das Kindergeld in der Regel weitergezahlt, wenn die Erkrankung nicht länger als sechs Monate währt und wenn der Arzt das voraussichtliche Ende der Erkrankung bescheinigt."}
-{"example_id": "custom-0032", "target_text": "Kommt es nach Ablauf der Mutterschutzfristen zu weiteren Unterbrechungszeiten wegen Kindesbetreuung (zum Beispiel durch Elternzeit), muss die Familienkasse ebenfalls informiert werden."}
-{"example_id": "custom-0033", "target_text": "Die Zahlung des Kindergeldes endet beim Besuch von allgemeinbildenden Schulen spätestens mit dem Ende des letzten Schuljahres."}
-{"example_id": "custom-0034", "target_text": "Bei der betrieblichen Ausbildung oder im Studium endet die Kindergeldzahlung in dem Monat, in dem das Kind offiziell und schriftlich über das Gesamtergebnis der Abschlussprüfung unterrichtet wurde."}
-{"example_id": "custom-0035", "target_text": "Es spielt keine Rolle, ob dabei der Ausbildungsvertrag noch für eine längere Dauer abgeschlossen war oder das Kind nach der Abschlussprüfung an der (Fach-)Hochschule weiter immatrikuliert bleibt."}
-{"example_id": "custom-0036", "target_text": "Das Kind wird offiziell als Ratsuchender oder Bewerber für einen Ausbildungsplatz oder eine Bildungsmaßnahme geführt, und zwar bei der Berufsberatung einer Agentur für Arbeit in Deutschland oder bei einem anderen Leistungsträger, der für Bürgergeld zuständig ist (zum Beispiel bei einem Jobcenter)."}
-{"example_id": "custom-0037", "target_text": "Das Kind hat bereits eine Zusage für einen Ausbildungsplatz, kann diesen aber erst später antreten, zum Beispiel mit Beginn des betrieblichen Ausbildungsjahres."}
-{"example_id": "custom-0038", "target_text": "In diesem Fall muss das Kind eine schriftliche Erklärung über die konkrete Bewerbungsabsicht bei der Familienkasse abgeben."}
-{"example_id": "custom-0039", "target_text": "Erst ab dem Zeitpunkt, an dem die Erklärung des Kindes bei der Familienkasse eingeht, besteht der Anspruch auf Kindergeld."}
-{"example_id": "custom-0040", "target_text": "Aus diesem Grund führen auch die Bemühungen um eine Stelle für einen Freiwilligendienst nicht zur Berücksichtigung als ausbildungsplatzsuchendes Kind (siehe 4.3)."}
-{"example_id": "custom-0041", "target_text": "Der Besuch einer allgemeinbildenden Schule führt nicht zu einer abgeschlossenen Erstausbildung."}
-{"example_id": "custom-0042", "target_text": "Sowohl die Berufsausbildung als auch ein Studium müssen in einem geordneten Ausbildungsgang erfolgen (Lehrjahre, Semester, Zwischenprüfungen) und werden in der Regel durch eine staatliche oder staatlich anerkannte Prüfung abgeschlossen."}
-{"example_id": "custom-0043", "target_text": "Eine erstmalige Berufsausbildung oder ein Erststudium sind grundsätzlich abgeschlossen, wenn sie das Kind zur Aufnahme eines Berufs befähigen."}
-{"example_id": "custom-0044", "target_text": "Hier muss die Ausbildungsmaßnahme Gegenstand des Dienstverhältnisses sein."}
-{"example_id": "custom-0045", "target_text": "Geringfügige Erwerbstätigkeiten im Sinne der §§ 8 und 8a des Vierten Buches Sozialgesetzbuch (zum Beispiel 603-Euro-Job)."}
-{"example_id": "custom-0046", "target_text": "20 Stunden wöchentlich ausgeweitet werden."}
-{"example_id": "custom-0047", "target_text": "Bitte wenden Sie sich in solchen Fällen an Ihre Familienkasse."}
-{"example_id": "custom-0048", "target_text": "Die Behinderung des Kindes muss vor der Vollendung des 25. Lebensjahres eingetreten sein und nachgewiesen werden."}
-{"example_id": "custom-0049", "target_text": "Der notwendige Lebensbedarf eines Kindes mit Behinderung setzt sich aus dem allgemeinen Lebensbedarf und dem behinderungsbedingten Mehrbedarf zusammen."}
-{"example_id": "custom-0050", "target_text": "Der behinderungsbedingte Mehrbedarf ergibt sich zum Beispiel aus Kosten für eine Heimunterbringung, aus dem Pflegebedarf in Höhe des gezahlten Pflegegeldes, aus Bedarf, für den Leistungen nach dem Zwölften Buch Sozialgesetzbuch gezahlt werden oder nach dem Pauschbetrag für behinderte Menschen, wenn kein höherer Einzelnachweis vorgelegt wird."}
-{"example_id": "custom-0051", "target_text": "alle steuerpflichtigen Einkünfte im Sinne des § 2 Absatz 1 Einkommensteuergesetz, insbesondere Einkünfte aus selbständiger Arbeit, nichtselbstständiger Arbeit und Einkünfte aus Kapitalvermögen."}
-{"example_id": "custom-0052", "target_text": "Als „Einkünfte“ bezeichnet man die steuerpflichtigen Einnahmen abzüglich Werbungskosten bzw."}
-{"example_id": "custom-0053", "target_text": "alle steuerfreien Einnahmen, wie zum Beispiel Leistungen nach dem Zweiten, Dritten, Neunten und Zwölften Buch Sozialgesetzbuch und nach dem Gesetz zum Elterngeld und zur Elternzeit, Leistungen der Pflegeversicherung (Pflegegeld), Eingliederungshilfe, Fahrkostenzuschüsse von dritter Seite."}
-{"example_id": "custom-0054", "target_text": "Von der Summe der steuerfreien Einnahmen wird pro Kalenderjahr eine Kostenpauschale in Höhe von 180 Euro abgezogen."}
-{"example_id": "custom-0055", "target_text": "Ein Anspruch auf Kindergeld besteht nur dann, wenn die eigenen Mittel des Kindes seinen notwendigen Lebensbedarf nicht übersteigen."}
-{"example_id": "custom-0056", "target_text": "Wenn das Kind im gemeinsamen Haushalt beider Elternteile lebt, können die Eltern untereinander durch eine Berechtigtenbestimmung festlegen, wer von ihnen das Kindergeld erhalten soll (Kindergeldberechtigter)."}
-{"example_id": "custom-0057", "target_text": "Hierfür gibt es am Ende des Antragvordrucks eine Erklärung."}
-{"example_id": "custom-0058", "target_text": "Wenn keine Berechtigtenbestimmung getroffen wird, weil sich die Elternteile nicht einigen können, muss beim Amtsgericht als Familiengericht der Antrag gestellt werden, den vorrangig Kindergeldberechtigten zu bestimmen."}
-{"example_id": "custom-0059", "target_text": "Diesen Antrag kann jeder stellen, der ein berechtigtes Interesse an der Zahlung des Kindergeldes hat."}
-{"example_id": "custom-0060", "target_text": "Wenn also jemand eine dieser Leistungen für das Kind erhalten kann, gibt es kein deutsches Kindergeld für dieses Kind."}
-{"example_id": "custom-0061", "target_text": "Das Kindergeld muss immer schriftlich beantragt werden."}
-{"example_id": "custom-0062", "target_text": "Hierzu gibt es den Kindergeldantrag."}
-{"example_id": "custom-0063", "target_text": "Für jedes Kind, für das Kindergeld beantragt wird, muss eine „Anlage Kind“ ausgefüllt werden."}
-{"example_id": "custom-0064", "target_text": "Hier können Sie das Antragsformular online ausfüllen."}
-{"example_id": "custom-0065", "target_text": "Nach erfolgreicher Identifizierung durch die BundID werden Ihre eingetragenen Daten am Ende auf elektronischem und verschlüsseltem Weg an die Familienkasse übertragen."}
-{"example_id": "custom-0066", "target_text": "Wie unterstützt mich die Familienkasse bei der Antragstellung?"}
-{"example_id": "custom-0067", "target_text": "Die andere Person oder Stelle wird nicht zum Berechtigten."}
-{"example_id": "custom-0068", "target_text": "Welche Familienkasse ist für mich zuständig?"}
-{"example_id": "custom-0069", "target_text": "Das ist in erster Linie die Familienkasse, in deren Bezirk Sie wohnen oder Ihren gewöhnlichen Aufenthalt haben."}
-{"example_id": "custom-0070", "target_text": "Beim Antrag auf Kindergeld müssen Sie bestimmte Angaben nachweisen."}
-{"example_id": "custom-0071", "target_text": "Dadurch wird die Überzahlung von Kindergeld vermieden."}
-{"example_id": "custom-0072", "target_text": "Auch Angaben über die Gesundheit sollten Sie unkenntlich machen, außer wenn diese für den Nachweis des Kindergeldanspruchs für ein erkranktes Kind bzw. ein Kind mit Behinderung notwendig sind."}
-{"example_id": "custom-0073", "target_text": "Nutzen Sie das Familienkassen-Profil und richten Sie sich einen dauerhaften digitalen Kommunikationskanal zur Familienkasse ein."}
-{"example_id": "custom-0074", "target_text": "Ihre eingereichten Papierunterlagen werden deshalb in die elektronische Form überführt."}
-{"example_id": "custom-0075", "target_text": "Wenn Sie Kindergeld beantragt haben, ergibt sich nach § 68 Absatz 1 des Einkommensteuergesetzes (EStG) eine Mitteilungspflicht (auch: Mitwirkungspflicht)."}
-{"example_id": "custom-0076", "target_text": "Es reicht nicht, wenn Sie solche Änderungen anderen Behörden (zum Beispiel der Gemeindeverwaltung, dem Einwohnermeldeamt oder dem Finanzamt), einer anderen Stelle der Bundesagentur für Arbeit oder Ihrem Arbeitgeber bzw. Dienstherrn mitteilen."}
-{"example_id": "custom-0077", "target_text": "Genauso müssen Sie Veränderungen mitteilen, wenn über Ihren Antrag noch nicht entschieden wurde."}
-{"example_id": "custom-0078", "target_text": "Mit dem Postfach im Familienkassen-Profil können Sie ganz einfach und sicher mit der Familienkasse digital kommunizieren."}
-{"example_id": "custom-0079", "target_text": "Den Vordruck erhalten Sie online zum Ausdrucken unter www.familienkasse.de."}
-{"example_id": "custom-0080", "target_text": "Welche Veränderungen müssen der Familienkasse mitgeteilt werden?"}
-{"example_id": "custom-0081", "target_text": "Außerdem müssen Sie mit einer Geldbuße oder mit strafrechtlicher Verfolgung rechnen."}
-{"example_id": "custom-0082", "target_text": "Der Bescheid enthält alle wichtigen Informationen zu Ihrem Kindergeldbezug."}
-{"example_id": "custom-0083", "target_text": "Falls Sie mit der Entscheidung Ihrer Familienkasse nicht einverstanden sind, können Sie dagegen Einspruch (beim Kindergeld nach dem EStG) bzw. Widerspruch (beim Kindergeld nach dem BKGG) einlegen."}
-{"example_id": "custom-0084", "target_text": "Wie lege ich Einspruch bzw. Widerspruch gegen die Entscheidung der Familienkasse ein? - Am besten digital!"}
-{"example_id": "custom-0085", "target_text": "Nutzen Sie unsere eServices „Einspruch einlegen“ und „Widerspruch einlegen“."}
-{"example_id": "custom-0086", "target_text": "Gegen die Entscheidung der Familienkasse über einen Einspruch können Sie Klage vor dem Finanzgericht erheben."}
-{"example_id": "custom-0087", "target_text": "Wenn Sie zu Unrecht Kindergeld erhalten haben, müssen Sie dieses zurückzahlen, und zwar unabhängig von der Frage, ob Sie dies verschuldet haben."}
-{"example_id": "custom-0088", "target_text": "Das bedeutet, dass Sie solange monatlich weniger Kindergeld (bis zur Hälfte) erhalten, bis der zurückgeforderte Betrag des in der Vergangenheit unrechtmäßig gezahlten Kindergeldes durch die Einbehaltung der monatlichen Zahlungen beglichen ist."}
-{"example_id": "custom-0089", "target_text": "Sie müssen den gesamten Rückforderungsbetrag trotz Ihres Einspruchsverfahrens grundsätzlich zunächst überweisen."}
-{"example_id": "custom-0090", "target_text": "Zudem wird geprüft, ob das Kindergeld in der zutreffenden Höhe gezahlt wird."}
-{"example_id": "custom-0091", "target_text": "Sie erhalten dann zu gegebener Zeit einen Fragebogen oder es wird Ihnen mit einem Anforderungsschreiben mitgeteilt, welche Angaben bzw. welche Nachweise von Ihnen benötigt werden."}
-{"example_id": "custom-0092", "target_text": "Falls Sie nicht genau wissen, ob sich eine Veränderung auf Ihren Kindergeldanspruch auswirkt, fragen Sie bitte bei Ihrer Familienkasse nach."}
-{"example_id": "custom-0093", "target_text": "Der Zeitpunkt der Auszahlung richtet sich nach der letzten Ziffer der Kindergeldnummer (Endziffer)."}
-{"example_id": "custom-0094", "target_text": "Das Kindergeld wird unbar durch Überweisung auf ein Konto bei einem Geldinstitut gezahlt."}
-{"example_id": "custom-0095", "target_text": "Dieses Konto muss der Kindergeldberechtigte bei Beantragung des Kindergeldes angeben."}
-{"example_id": "custom-0096", "target_text": "Wenn Kindergeldberechtigte ihrem Kind keinen Unterhalt leisten, kann die Familienkasse das Kindergeld für dieses Kind auf Verlangen an diejenige Person oder Behörde auszahlen, die dem Kind tatsächlich Unterhalt gewährt."}
-{"example_id": "custom-0097", "target_text": "Dieser Vorgang nennt sich Abzweigung."}
-{"example_id": "custom-0098", "target_text": "Eine Abzweigung des Kindergeldes kann auch erfolgen, wenn der Berechtigte dem Kind Unterhalt leistet, der jedoch niedriger ist als das Kindergeld für dieses Kind."}
-{"example_id": "custom-0099", "target_text": "Hier spricht man von einem Kontopfändungsschutz."}
-{"example_id": "custom-0100", "target_text": "Bitte wenden Sie sich hierfür an Ihre Familienkasse."}
-{"example_id": "custom-0101", "target_text": "Ihre für die Bearbeitung erforderlichen persönlichen Daten werden dabei von der Familienkasse der Bundesagentur für Arbeit elektronisch gespeichert, maschinell verarbeitet und vor dem Zugriff durch Dritte geschützt."}
-{"example_id": "custom-0102", "target_text": "Kindergeldakten werden in der Regel nach dem Ende der Kindergeldzahlung noch für 6 Jahre aufbewahrt."}
-{"example_id": "custom-0103", "target_text": "Wie viel Geld ein Kind zum Leben braucht."}
-{"example_id": "custom-0104", "target_text": "Wenn ein Kind mehr als 20 Stunden jede Woche arbeitet und deswegen kein Kindergeld mehr bekommen kann."}
-{"example_id": "custom-0105", "target_text": "Wenn ein Kind arbeitet und trotzdem Kindergeld bekommt."}
-{"example_id": "custom-0106", "target_text": "Eine Behinderung wird amtlich bzw. ärztlich bescheinigt."}
-{"example_id": "custom-0107", "target_text": "Wenn nicht die Eltern für das Kind sorgen, sondern andere Personen oder Sozialhilfeträger, haben diese ein berechtigtes Interesse am Kindergeld und können es bekommen."}
-{"example_id": "custom-0108", "target_text": "Die Vorbereitung eines Kindes zur Ausübung eines Berufes, damit es später in dem Beruf arbeiten kann."}
-{"example_id": "custom-0109", "target_text": "Die BundID bietet Ihnen die Möglichkeit, sich für Ihre Online-Anträge (z. B. mit einem Online-Ausweis) zu identifizieren und diese damit zu unterschreiben."}
-{"example_id": "custom-0110", "target_text": "Der Anteil vom eigenen verdienten Geld, auf den man Steuern an den Staat zahlen muss."}
-{"example_id": "custom-0111", "target_text": "Zum Beispiel auf Arbeitslohn, auf Zinsen und auf Gewinn aus einem eigenen Betrieb oder aus einem vermieteten Haus."}
-{"example_id": "custom-0112", "target_text": "Die Möglichkeit, sich zu wehren, wenn man mit einer Entscheidung der Familienkasse nicht einverstanden ist."}
-{"example_id": "custom-0113", "target_text": "Bekommt man nur, wenn man in der Elternzeit nicht zu viel verdient."}
-{"example_id": "custom-0114", "target_text": "Die Zeit nach der Geburt eines Kindes, in der Eltern freiwillig nicht arbeiten, weil sie sich hauptsächlich um das Kind kümmern, und darum auch keinen Lohn bekommen."}
-{"example_id": "custom-0115", "target_text": "Eine Arbeit, mit der man Geld verdient."}
-{"example_id": "custom-0116", "target_text": "Ein Abkommen zwischen der Europäischen Union (EU) und der Europäischen Freihandelsassoziation (EFTA), damit die Mitgliedsländer untereinander frei handeln können."}
-{"example_id": "custom-0117", "target_text": "Dazu zählen Kosten für Unterhalt, Betreuung und Ausbildung."}
-{"example_id": "custom-0118", "target_text": "Ihr Profil im Online-Konto der Bundesagentur für Arbeit ist Ihr digitaler Zugang zur Familienkasse."}
-{"example_id": "custom-0119", "target_text": "Die Entscheidung der Familienkasse, ob jemand Kindergeld bekommt."}
-{"example_id": "custom-0120", "target_text": "freizügigkeitsberechtigte Staatsangehörige Personen aus der EU, die in Deutschland leben und arbeiten dürfen."}
-{"example_id": "custom-0121", "target_text": "Eine Arbeit, bei der man nicht mehr als 603 Euro im Monat verdient."}
-{"example_id": "custom-0122", "target_text": "Gesetz über die allgemeine Freizügigkeit von Unionsbürgern Das Gesetz, das es Personen aus der EU erlaubt, in Deutschland zu leben und zu arbeiten."}
-{"example_id": "custom-0123", "target_text": "Der Ort, an dem man länger als sechs Monate am Stück lebt."}
-{"example_id": "custom-0124", "target_text": "Geld, das Beamte mit Kindern bekommen, zum Beispiel Familienzuschlag, Kinder-Erhöhungsbetrag."}
-{"example_id": "custom-0125", "target_text": "Dann entscheidet ein Richter."}
-{"example_id": "custom-0126", "target_text": "Bewirkt, dass immer ein (monatlicher) Mindestbetrag auf dem Bankkonto verbleiben muss, auch wenn man Schulden hat."}
-{"example_id": "custom-0127", "target_text": "Zum Beispiel, wenn das Kind von zu Hause auszieht oder die Ausbildung nicht mehr weitermacht."}
-{"example_id": "custom-0128", "target_text": "Wenn zwei Personen das Kindergeld bekommen können (zum Beispiel Vater und Mutter) gibt es Regeln, wer es bekommt."}
-{"example_id": "custom-0129", "target_text": "Die Person, die es nicht bekommt, nennt man nachrangiger Kindergeldberechtigter."}
-{"example_id": "custom-0130", "target_text": "öffentlicher Dienst auch: Staatsdienst."}
-{"example_id": "custom-0131", "target_text": "Wenn einem das Kindergeld weggenommen wird, weil man seine Schulden nicht bezahlt."}
-{"example_id": "custom-0132", "target_text": "Ein Brief von der Familienkasse, in dem steht, dass man das Kindergeld zurückzahlen muss."}
-{"example_id": "custom-0133", "target_text": "Geld vom Staat, für das man keine Steuern zahlen muss, zum Beispiel Kindergeld, Elterngeld, Sozialhilfe."}
-{"example_id": "custom-0134", "target_text": "Eine Nummer vom Bundeszentralamt für Steuern, die jeder in Deutschland automatisch nach der Geburt bekommt."}
-{"example_id": "custom-0135", "target_text": "Mit dieser Nummer weiß die Familienkasse immer genau, welche Person für welche Kinder Kindergeld bekommt und bei gleichen Namen wird keiner verwechselt."}
-{"example_id": "custom-0136", "target_text": "Der Besuch einer Universität oder Fachhochschule."}
-{"example_id": "custom-0137", "target_text": "Kindergeld, das man zu viel bekommen hat."}
-{"example_id": "custom-0138", "target_text": "Die Pflicht, von allem, was man verdient, einen Teil als Steuern an den Staat zu bezahlen."}
-{"example_id": "custom-0139", "target_text": "Die Verpflichtung, für einen anderen Menschen zu sorgen, entweder, wenn man zusammenwohnt, oder wenn man dem anderen Geld gibt, damit er für sich selbst sorgt."}
-{"example_id": "custom-0140", "target_text": "Zum Beispiel machen das Eltern für ihre Kinder."}
-{"example_id": "custom-0141", "target_text": "Wenn ein Kind 18 Jahre alt wird, hat es die Volljährigkeit erreicht."}
-{"example_id": "custom-0142", "target_text": "Wenn zwei Personen das Kindergeld bekommen können, regelt das Gesetz, wer es bekommen soll."}
-{"example_id": "custom-0143", "target_text": "Meistens sind das Vater oder Mutter, manchmal die Großeltern."}
-{"example_id": "custom-0144", "target_text": "Die Regelung bei geschiedenen Eltern, dass das Kind mal beim Vater und mal bei der Mutter lebt."}
-{"example_id": "custom-0145", "target_text": "Ein Freiwilligendienst in Deutschland, bei dem man freiwillig und ohne Geld im Ausland etwas arbeitet, das allen hilft."}
-{"example_id": "custom-0146", "target_text": "Das wird aufgeschrieben und man muss nur noch unterschreiben."}
-{"example_id": "custom-0147", "target_text": "Der Kinderzuschlag (KiZ) ist eine Sozialleistung des Bundes für geringverdienende Eltern."}
-{"example_id": "custom-0148", "target_text": "In diesem Höchstbetrag ist der Sofortzuschlag für Kinder in Höhe von monatlich 25 Euro je Kind enthalten."}
-{"example_id": "custom-0149", "target_text": "Der Kinderzuschlag wird zusammen mit dem Kindergeld ausgezahlt."}
-{"example_id": "custom-0150", "target_text": "Der Kinderzuschlag ist eine Unterstützung für Familien."}
-{"example_id": "custom-0151", "target_text": "Den Kinderzuschlag bekommen Eltern, die genug verdienen, um für sich selbst zu sorgen, deren Einkommen aber nicht oder nur knapp für die gesamte Familie reicht."}
-{"example_id": "custom-0152", "target_text": "Wenn die Wohnkosten besonders hoch sind oder mehrere Kinder im Haushalt wohnen, kann auch bis in mittlere Einkommensbereiche hinein ein reduzierter Kinderzuschlag bezogen werden."}
-{"example_id": "custom-0153", "target_text": "Der Kinderzuschlag beträgt ab 1. Januar 2025 monatlich bis zu 297 Euro je Kind."}
-{"example_id": "custom-0154", "target_text": "Ihr Einkommen und Vermögen und das Ihres Kindes werden auf den Kinderzuschlag teilweise angerechnet und reduzieren die Höhe des Kinderzuschlags."}
-{"example_id": "custom-0155", "target_text": "Der Kinderzuschlag wird für 6 Monate bewilligt."}
-{"example_id": "custom-0156", "target_text": "Außerdem können Sie sich von den KiTa-Gebühren befreien lassen."}
-{"example_id": "custom-0157", "target_text": "Beginnt Ihr Kind ein Studium kann es die Studienstarthilfe in Höhe von 1.000 Euro beantragen."}
-{"example_id": "custom-0158", "target_text": "www.familienkasse.de bzw. www.kinderzuschlag.de Dort finden Sie auch den KiZ-Lotsen, mit dem Sie prüfen können, ob für Sie Kinderzuschlag in Betracht kommen könnte."}
-{"example_id": "custom-0159", "target_text": "Sollten Sie noch Fragen haben, auf die Sie keine Antwort finden, gibt Ihnen Ihre Familienkasse gerne die gewünschte Auskunft."}
-{"example_id": "custom-0160", "target_text": "Bitte halten Sie bei telefonischen Anfragen immer Ihre Kindergeldnummer bereit!"}
-{"example_id": "custom-0161", "target_text": "Den Kinderzuschlag können Sie erhalten, wenn Ihr monatliches Einkommen (z. B. Brutto-Einkommen aus Erwerbstätigkeit, Arbeitslosengeld oder Krankengeld) die Mindesteinkommensgrenze erreicht."}
-{"example_id": "custom-0162", "target_text": "Diese beträgt für Elternpaare 900 Euro und für Alleinerziehende 600 Euro."}
-{"example_id": "custom-0163", "target_text": "Wohngeld, Kindergeld und Kinderzuschlag werden dabei nicht berücksichtigt."}
-{"example_id": "custom-0164", "target_text": "Für die Entscheidung über die Mindesteinkommensgrenze werden die Einkommensverhältnisse der letzten sechs Monate vor Antragstellung zu Grunde gelegt und der durchschnittliche Betrag aus dem Einkommen ermittelt (Bemessungszeitraum)."}
-{"example_id": "custom-0165", "target_text": "Haben Sie und Ihre Partnerin/Ihr Partner im Bemessungszeitraum nur Grundsicherungsgeld, Sozialhilfe oder Leistungen für Asylbewerber bezogen und kein anderes Einkommen erzielt, steht Ihnen der Kinderzuschlag nicht zu."}
-{"example_id": "custom-0166", "target_text": "Den Kinderzuschlag können Sie in der Regel erhalten, wenn Sie mit Ihrem Einkommen, dem Kindergeld, dem eventuell zustehendem Wohngeld und dem Kinderzuschlag den Bedarf der ganzen Familie im Sinne des Zweiten Buches Sozialgesetzbuch (SGB II) decken können."}
-{"example_id": "custom-0167", "target_text": "Ansonsten können Sie Leistungen nach dem SGB II beim Jobcenter beantragen."}
-{"example_id": "custom-0168", "target_text": "Auch wenn Sie ein Einkommen haben, mit dem Sie den Bedarf Ihrer Familie bereits decken können, können Sie unter Umständen einen reduzierten Kinderzuschlag bekommen."}
-{"example_id": "custom-0169", "target_text": "Weitere Auskünfte hierzu erhalten Sie von Ihrer Familienkasse."}
-{"example_id": "custom-0170", "target_text": "Für die Ermittlung der Wohnkosten sind die Verhältnisse im Antragsmonat maßgeblich, wenn Sie die Wohnung gemietet haben."}
-{"example_id": "custom-0171", "target_text": "Es werden die Grundmiete, die Nebenkosten und die Heizkosten berücksichtigt."}
-{"example_id": "custom-0172", "target_text": "Bei Wohneigentum wird aus den monatlichen Kosten im Kalenderjahr vor der Bewilligung ein Durchschnittswert gebildet."}
-{"example_id": "custom-0173", "target_text": "Regelbedarf der Eltern Kindergeldberechtigter 506 Euro nach SGB II Ehegatte 506 Euro + Regelbedarf der Kinder Kind, 16 Jahre 471 Euro nach SGB II Kind, 11 Jahre 390 Euro + Wohnkosten 900 Euro = gesamter Bedarf 2.773 Euro Die Eltern haben ein Brutto-Einkommen von 2.700 Euro monatlich."}
-{"example_id": "custom-0174", "target_text": "Außerdem erhalten sie monatlich 518 Euro Kindergeld für die beiden Kinder sowie Wohngeld in Höhe von 450 Euro."}
-{"example_id": "custom-0175", "target_text": "Die Familie hat somit monatlich 2.568 Euro zur Verfügung (1.600 Euro plus 518 Euro Kindergeld und 450 Euro Wohngeld)."}
-{"example_id": "custom-0176", "target_text": "Zusammen mit einem Kinderzuschlag in Höhe von 594 Euro hat die Familie ein Gesamteinkommen von 3.162 Euro (2.568 Euro + 594 Euro) und kann ihren Bedarf in Höhe von 2.773 Euro decken."}
-{"example_id": "custom-0177", "target_text": "Sie ist somit nicht auf Leistungen nach dem SGB II angewiesen, das heißt, es besteht keine Hilfebedürftigkeit nach dem SGB II."}
-{"example_id": "custom-0178", "target_text": "Die Familie kann einen Anspruch auf Kinderzuschlag geltend machen."}
-{"example_id": "custom-0179", "target_text": "Beispiel 2: Bedarf der Familie kann mit Kinderzuschlag nicht gedeckt werden Wie Beispiel 1, jedoch haben die Eltern ein Brutto-Einkommen von 1.300 Euro."}
-{"example_id": "custom-0180", "target_text": "Zusammen mit dem Kindergeld (518 Euro) und dem Wohngeld (800 Euro) verfügt die Familie somit lediglich über ein monatliches Einkommen von 2.018 Euro."}
-{"example_id": "custom-0181", "target_text": "Selbst bei Zahlung des Kinderzuschlags würde das Gesamteinkommen (2.018 Euro + 594 Euro = 2.612 Euro) nicht ausreichen, um den monatlichen Bedarf in Höhe von 2.773 Euro zu decken."}
-{"example_id": "custom-0182", "target_text": "Statt Kinderzuschlag und Wohngeld kann diese Familie beim Jobcenter Leistungen nach dem SGB II beantragen."}
-{"example_id": "custom-0183", "target_text": "Wenn Sie keine Leistungen nach dem SGB II erhalten und auch aktuell nicht beantragt haben, können Sie stattdessen Kinderzuschlag bekommen."}
-{"example_id": "custom-0184", "target_text": "Voraussetzung für den erweiterten Zugang zum Kinderzuschlag ist, dass Ihnen mit Erwerbseinkommen, Kinderzuschlag und gegebenenfalls Wohngeld höchstens 100 Euro fehlen, um den Bedarf der Familie zu decken."}
-{"example_id": "custom-0185", "target_text": "Beispiel: Erweiterter Zugang zum Kinderzuschlag Wie Beispiel 1 unter 1.3, jedoch haben die Eltern ein Brutto-Einkommen von 1.800 Euro."}
-{"example_id": "custom-0186", "target_text": "Zusammen mit dem Kindergeld (518 Euro) und dem Wohngeld (600 Euro) verfügt die Familie somit über ein monatliches Einkommen von 2.148 Euro."}
-{"example_id": "custom-0187", "target_text": "Mit dem Kinderzuschlag würde das Gesamteinkommen (2.148 Euro + 594 Euro = 2.742 Euro) knapp nicht ausreichen, um den monatlichen Bedarf in Höhe von 2.773 Euro zu decken."}
-{"example_id": "custom-0188", "target_text": "Da jedoch nur 31 Euro fehlen, um den Bedarf zu decken und Hilfebedürftigkeit nach dem SGB II zu vermeiden, kann die Familie über den erweiterten Zugang Kinderzuschlag beantragen."}
-{"example_id": "custom-0189", "target_text": "Wenn Sie keine SGB II-Leistungen beziehen möchten und Kinderzuschlag über den erweiterten Zugang beantragen, haben Sie auf einzelne Vergünstigungen oder Freistellungen, wie z. B. die Befreiung vom Rundfunkbeitrag, keinen Anspruch mehr."}
-{"example_id": "custom-0190", "target_text": "Ihre Familienkasse berät Sie gerne zum erweiterten Zugang."}
-{"example_id": "custom-0191", "target_text": "Wie wirken sich Einkommen und Vermögen auf den Kinderzuschlag aus?"}
-{"example_id": "custom-0192", "target_text": "Ihr Einkommen und Vermögen und das Ihres Kindes werden auf den Kinderzuschlag in unterschiedlichem Umfang angerechnet und reduzieren die Höhe des Kinderzuschlags."}
-{"example_id": "custom-0193", "target_text": "Es wird nicht in vollem Umfang auf den Kinderzuschlag angerechnet, sondern nur zu 45 Prozent."}
-{"example_id": "custom-0194", "target_text": "Beispiel: Anrechnung von Unterhalt auf Kinderzuschlag Das Kind erhält monatlich Unterhalt in Höhe von 300 Euro."}
-{"example_id": "custom-0195", "target_text": "Davon werden 45 Prozent, also 135 Euro, auf den Kinderzuschlag von 297 Euro angerechnet."}
-{"example_id": "custom-0196", "target_text": "Kinderzuschlag wird daher höchstens in Höhe von 162 Euro gezahlt."}
-{"example_id": "custom-0197", "target_text": "Zu dem Einkommen des Kindes gehören neben Erwerbseinkommen und Unterhaltsleistungen des anderen Elternteils für dieses Kind auch Leistungen nach dem Unterhaltsvorschussgesetz."}
-{"example_id": "custom-0198", "target_text": "Es ist bei weiteren Kindern in der Familie nicht zu berücksichtigen und nicht mit dem Einkommen der Eltern zusammenzurechnen."}
-{"example_id": "custom-0199", "target_text": "Die monatliche Miete beträgt 900 Euro."}
-{"example_id": "custom-0200", "target_text": "Die Mutter hat ein monatliches Brutto-Einkommen von 750 Euro."}
-{"example_id": "custom-0201", "target_text": "Es ergibt sich ein zu berücksichtigendes Einkommen in Höhe von 330 Euro."}
-{"example_id": "custom-0202", "target_text": "Außerdem erhalten sie monatlich Wohngeld in Höhe von 500 Euro."}
-{"example_id": "custom-0203", "target_text": "Das zu berücksichtigende Einkommen der Eltern in Höhe von 1.915 Euro (Vater 1.585 Euro, Mutter 330 Euro) ist höher als ihr eigener Bedarf in Höhe von 1.570 Euro."}
-{"example_id": "custom-0204", "target_text": "Regelbedarf der Eltern Mutter 506 Euro nach SGB II Vater 506 Euro + Anteile der Wohnkostern 62 % der Eltern von 900 Euro Miete 558 Euro = gesamter Bedarf der Eltern 1.570 Euro Der übersteigende Betrag von 345 Euro ist daher auf den Kinderzuschlag für die drei Kinder anzurechnen."}
-{"example_id": "custom-0205", "target_text": "Die Anrechnung erfolgt jedoch nur zu 45 Prozent, weil das Einkommen aus Erwerbstätigkeit erzielt wird."}
-{"example_id": "custom-0206", "target_text": "Die monatliche Miete beträgt 800 Euro."}
-{"example_id": "custom-0207", "target_text": "Der Vater hat ein monatliches Brutto-Einkommen in Höhe von 3.300 Euro."}
-{"example_id": "custom-0208", "target_text": "Es ergibt sich ein zu berücksichtigendes Einkommen in Höhe von 2.100 Euro."}
-{"example_id": "custom-0209", "target_text": "Regelbedarf der Eltern Mutter 506 Euro nach SGB II Vater 506 Euro + Anteile der Wohnkostern 83 % der Eltern von 800 Euro Miete 664 Euro = gesamter Bedarf der Eltern 1.676 Euro Der übersteigende Betrag von 424 Euro ist daher auf den Kinderzuschlag anzurechnen."}
-{"example_id": "custom-0210", "target_text": "Das heißt, es werden 190,80 Euro (45 % von 424 Euro) auf den Kinderzuschlag von 297 Euro angerechnet und Kinderzuschlag aufgerundet in Höhe von 106 Euro an die Familie gezahlt."}
-{"example_id": "custom-0211", "target_text": "Ist das zu berücksichtigende Vermögen niedriger als der monatliche Anspruch auf Kinderzuschlag, wird der Kinderzuschlag im ersten Monat des Bewilligungszeitraums um das entsprechende Vermögen gemindert."}
-{"example_id": "custom-0212", "target_text": "Ab dem Folgemonat wird das Vermögen als verbraucht behandelt, so dass Kinderzuschlag in der Höhe gezahlt wird, die sich ohne Vermögensanrechnung ergibt."}
-{"example_id": "custom-0213", "target_text": "Ist das zu berücksichtigende Vermögen höher als der monatliche Anspruch auf Kinderzuschlag, entfällt der Anspruch auf Kinderzuschlag."}
-{"example_id": "custom-0214", "target_text": "Sobald das Vermögen verbraucht ist, kann ein erneuter Antrag auf Kinderzuschlag gestellt werden."}
-{"example_id": "custom-0215", "target_text": "Was ist als Einkommen und Vermögen zu berücksichtigen?"}
-{"example_id": "custom-0216", "target_text": "Was als Einkommen bei der Berechnung des Kinderzuschlags zu berücksichtigen ist, bestimmt sich nach dem SGB II."}
-{"example_id": "custom-0217", "target_text": "Es werden bei der Ermittlung auch verschiedene Freibeträge abgezogen."}
-{"example_id": "custom-0218", "target_text": "Mit dem bei der Berechnung des Kinderzuschlags „zu berücksichtigenden Einkommen“ ist immer das Einkommen nach Abzug sämtlicher Posten und Freibeträge nach dem SGB II gemeint."}
-{"example_id": "custom-0219", "target_text": "Kindergeld, Wohngeld, Kinderzuschlag und Leistungen nach dem SGB II werden bei der Berechnung des Kinderzuschlags nicht berücksichtigt."}
-{"example_id": "custom-0220", "target_text": "Einkommen sind in der Regel alle Einnahmen in Geld und Geldeswert."}
-{"example_id": "custom-0221", "target_text": "ein Elterngeld-Freibetrag in Höhe von monatlich bis zu 300 Euro bei Bezug von Basiselterngeld bzw. bis zu 150 Euro bei Bezug von ElterngeldPlus für Elterngeldberechtigte, die vor der Geburt des Kindes erwerbstätig waren."}
-{"example_id": "custom-0222", "target_text": "Als Vermögen sind in der Regel alle verwertbaren Vermögensgegenstände zu berücksichtigen."}
-{"example_id": "custom-0223", "target_text": "Dazu gehören insbesondere Bargeld, (Spar-) Guthaben wie z. B. Wertpapiere, Bausparguthaben sowie Haus- und Grundeigentum."}
-{"example_id": "custom-0224", "target_text": "Angaben zum Vermögen müssen Sie nur machen, wenn das Vermögen erheblich ist."}
-{"example_id": "custom-0225", "target_text": "Der Kinderzuschlag wird für 6 Monate bewilligt (Bewilligungszeitraum)."}
-{"example_id": "custom-0226", "target_text": "Der Bewilligungszeitraum beginnt mit dem Monat, in dem Sie den Antrag auf Kinderzuschlag stellen."}
-{"example_id": "custom-0227", "target_text": "Der Antrag auf Kinderzuschlag wird am 15. Januar 2026 gestellt."}
-{"example_id": "custom-0228", "target_text": "Bewilligt wird der Kinderzuschlag für den Zeitraum Januar 2026 bis Juni 2026."}
-{"example_id": "custom-0229", "target_text": "Mitteilung von Änderungen im Bewilligungszeitraum Ändert sich während des Bewilligungszeitraums etwas an Ihrem Einkommen oder Ihren Wohnkosten, müssen Sie dies der Familienkasse nicht mitteilen, da dies Ihren Kinderzuschlag nicht verändert."}
-{"example_id": "custom-0230", "target_text": "Nur wenn jemand in Ihren Haushalt einzieht oder aus Ihrem Haushalt auszieht oder ein Kind in die Familie geboren wird, hat dies Auswirkungen auf Ihre Bewilligung."}
-{"example_id": "custom-0231", "target_text": "Sollten sich die finanziellen Verhältnisse derart verschlechtern, dass der Kinderzuschlag nicht mehr ausreicht, um den gesamten Bedarf der Familie zu decken, besteht die Möglichkeit, ergänzende Leistungen nach dem SGB II beim Jobcenter zu beantragen."}
-{"example_id": "custom-0232", "target_text": "An wen wird der Kinderzuschlag gezahlt?"}
-{"example_id": "custom-0233", "target_text": "Für ein und dasselbe Kind kann immer nur eine Person den Kinderzuschlag erhalten."}
-{"example_id": "custom-0234", "target_text": "Dieser wird an denjenigen Elternteil gezahlt, der auch das Kindergeld bezieht."}
-{"example_id": "custom-0235", "target_text": "Was muss man tun, um den Kinderzuschlag zu bekommen?"}
-{"example_id": "custom-0236", "target_text": "Der Kinderzuschlag muss im Regelfall schriftlich beantragt werden."}
-{"example_id": "custom-0237", "target_text": "Den Antrag auf Kinderzuschlag können Sie auch online unter www.kiz-digital.de stellen."}
-{"example_id": "custom-0238", "target_text": "Wenn Sie über eine Bund-ID verfügen, müssen Sie den Online-Antrag nicht mehr ausdrucken, sondern können diesen ohne Unterschrift direkt online an die Familienkasse übermitteln."}
-{"example_id": "custom-0239", "target_text": "Die BundID bietet Ihnen ein zentrales Konto zur Identifizierung für alle Ihre Online-Anträge (z. B. mit einem Online-Ausweis)."}
-{"example_id": "custom-0240", "target_text": "Sie können das Formular Ihres Online-Antrags durch das Hinterlegen Ihrer persönlichen Daten vorausfüllen lassen."}
-{"example_id": "custom-0241", "target_text": "Das spart Zeit, ist sicher und bewahrt Sie vor Tippfehlern."}
-{"example_id": "custom-0242", "target_text": "Ohne Identifizierung über BundID ist es erforderlich, dass Sie den Antrag ausdrucken, unterschreiben und bei der Familienkasse einreichen."}
-{"example_id": "custom-0243", "target_text": "Stellen Sie den Antrag so schnell wie möglich, denn für Monate vor der Antragstellung können Sie in der Regel keinen Kinderzuschlag erhalten."}
-{"example_id": "custom-0244", "target_text": "Für jeden neuen Bewilligungszeitraum ist stets ein neuer Antrag zu stellen."}
-{"example_id": "custom-0245", "target_text": "Alle Angaben sind in der Regel durch entsprechende Nachweise zu belegen."}
-{"example_id": "custom-0246", "target_text": "Welche Nachweise im Einzelnen erforderlich sind, ergibt sich aus dem Antrag auf Kinderzuschlag."}
-{"example_id": "custom-0247", "target_text": "Sie haben die Möglichkeit im Wechsel zum vollständigen Antrag einen Kurzantrag zu stellen, wenn sich keine wesentlichen Änderungen zum letzten Antrag ergeben haben."}
-{"example_id": "custom-0248", "target_text": "Beim Kurzantrag wird der Kinderzuschlag anhand der bereits vorliegenden Angaben berechnet und Sie müssen keine Nachweise einreichen."}
-{"example_id": "custom-0249", "target_text": "Die Familienkassen der Bundesagentur für Arbeit führen Ihre Akte in elektronischer Form."}
-{"example_id": "custom-0250", "target_text": "Bitte beachten Sie, dass von Ihnen eingereichte Papierunterlagen nach Überführung in die elektronische Form nach kurzer Zeit vernichtet werden."}
-{"example_id": "custom-0251", "target_text": "Übermitteln Sie daher nach Möglichkeit keine Originale, sondern Kopien von den erforderlichen Nachweisen."}
-{"example_id": "custom-0252", "target_text": "Was müssen Sie der Familienkasse mitteilen?"}
-{"example_id": "custom-0253", "target_text": "Wenn Sie Kinderzuschlag beantragt haben oder bekommen, müssen Sie der Familienkasse der Bundesagentur für Arbeit unverzüglich alle Änderungen mitteilen, die sich auf die Leistung auswirken können."}
-{"example_id": "custom-0254", "target_text": "Es genügt nicht, wenn Sie die Änderungen einer anderen Behörde oder sonstigen Stelle mitteilen."}
-{"example_id": "custom-0255", "target_text": "Bitte teilen Sie Ihrer Familienkasse auch mit, wenn sich etwas in Ihren persönlichen Verhältnissen (Anschrift, Bankverbindung) geändert hat."}
-{"example_id": "custom-0256", "target_text": "Ihre Änderungen können Sie der Familienkasse direkt online über den eService „Mitteilung an die Familienkasse“ melden."}
-{"example_id": "custom-0257", "target_text": "Auch Nachweise können Sie so online hochladen und übermitteln."}
-{"example_id": "custom-0258", "target_text": "Wenn Sie Veränderungen verspätet oder gar nicht mitteilen, müssen Sie den zu Unrecht gezahlten Kinderzuschlag zurückzahlen."}
-{"example_id": "custom-0259", "target_text": "Sie müssen außerdem mit einer Geldbuße oder strafrechtlichen Verfolgung rechnen."}
-{"example_id": "custom-0260", "target_text": "Falls Sie nicht genau wissen, ob sich eine Veränderung auf den Kinderzuschlag auswirkt, fragen Sie bitte bei Ihrer Familienkasse nach."}
-{"example_id": "custom-0261", "target_text": "Wenn Sie Kinderzuschlag bekommen, können Sie Leistungen zur Bildung und Teilhabe für ihre Kinder erhalten."}
-{"example_id": "custom-0262", "target_text": "Diese Leistungen sind bei der zuständigen kommunalen Stelle zu beantragen."}
-{"example_id": "custom-0263", "target_text": "Bei den zuständigen Stellen erhalten Sie auch weitere Auskünfte zu den Bildungs- und Teilhabeleistungen."}
-{"example_id": "custom-0264", "target_text": "Unter der Telefonnummer 030 221 911 003 ist das Bürgertelefon zum Thema „Bildungspaket\" montags bis donnerstags zwischen 8:00 und 17:00 Uhr sowie freitags von 8.00 bis 12:00 Uhr erreichbar."}
-{"example_id": "custom-0265", "target_text": "Wenn Sie Kinderzuschlag bekommen, können Sie eine Befreiung von den KiTa-Gebühren beantragen."}
-{"example_id": "custom-0266", "target_text": "Informationen zur Befreiung erhalten Sie beim zuständigen Jugendamt."}
-{"example_id": "custom-0267", "target_text": "Sie auf die kurze Frist für die Antragstellung."}
-{"example_id": "custom-0268", "target_text": "Alle Angaben, die Sie gegenüber der Familienkasse in diesem Zusammenhang machen, unterliegen dem Sozialgeheimnis und dem Datenschutz."}
-{"example_id": "custom-0269", "target_text": "Das bedeutet, dass anderen Stellen Ihre Daten nur übermittelt werden, wenn diese für deren Aufgabenerfüllung erforderlich sind und ihre Übermittlung gesetzlich zulässig ist."}
-{"example_id": "custom-0270", "target_text": "Ihre für die Bearbeitung erforderlichen persönlichen Daten werden dabei von der Familienkasse elektronisch gespeichert, maschinell verarbeitet und vor dem Zugriff durch Dritte geschützt."}
-{"example_id": "custom-0271", "target_text": "Bitte achten Sie darauf, besondere Kategorien personenbezogener Daten (Artikel 9 der Datenschutz-Grundverordnung der Europäischen Union (DSGVO)) in Ihren Antragsunterlagen unkenntlich zu machen."}
-{"example_id": "custom-0272", "target_text": "Geschwärzt werden dürfen die in den Nachweisen enthaltenen besonderen Arten personenbezogener Daten, wie beispielsweise Angaben über die ethnische Herkunft, politische Meinungen, religiöse und weltanschauliche Überzeugungen, Gewerkschaftszugehörigkeit, Gesundheit oder Sexualleben."}
-{"example_id": "custom-0273", "target_text": "Für die Bearbeitung des Kinderzuschlags wird z. B. der voraussichtliche Entbindungstermin einer Schwangeren benötigt."}
-{"example_id": "custom-0274", "target_text": "Andere Gesundheitsdaten auf diesem Nachweis können geschwärzt werden."}
-{"example_id": "custom-0275", "target_text": "Für die Berücksichtigung des Mehrbedarfes für kostenaufwendige Ernährung ist es notwendig, Daten und Informationen, die der Schweigepflicht unterliegen, von dem behandelnden Arzt einzuholen."}
-{"example_id": "custom-0276", "target_text": "Die Abgabe der Erklärung zur Entbindung von der Schweigepflicht durch Sie ist freiwillig."}
-{"example_id": "custom-0277", "target_text": "Es wird auch auf die Möglichkeit der Schwärzung einzelner Buchungen in Kontoauszügen hingewiesen, deren Kenntnis für die Aufgabenerfüllung nicht erforderlich ist."}
-{"example_id": "custom-0278", "target_text": "Einnahmen dürfen auf den Kontoauszügen nicht geschwärzt werden."}
-{"example_id": "custom-0279", "target_text": "Denn Geldeingänge muss die Familienkasse daraufhin prüfen, ob diese als Einkommen den Leistungsanspruch mindern."}
-{"example_id": "custom-0280", "target_text": "Bei Ausgabebuchungen dürfen das Buchungs- und Wertstellungsdatum oder der Betrag ebenfalls nicht geschwärzt werden."}
-{"example_id": "custom-0281", "target_text": "Nur bestimmte Passagen des Empfängers und des Buchungstextes dürfen geschwärzt werden, wenn der zu Grunde liegende Geschäftsvorgang für die Prüfung plausibel bleibt."}
-{"example_id": "custom-0282", "target_text": "Nähere Informationen über die Verarbeitung Ihrer Daten durch die Familienkasse und zu Ihren Rechten nach Artikel 13 bis 22 DSGVO erhalten Sie im Internet unter www.arbeitsagentur.de/ datenschutz-familienkasse."}
-{"example_id": "custom-0283", "target_text": "Hier finden Sie auch die Kontaktdaten der beziehungsweise des Datenschutzbeauftragten."}
-{"example_id": "custom-0284", "target_text": "Die Dokumente zum Kinderzuschlag in der elektronischen Akte werden in der Regel nach dem Ende der Zahlung des Kinderzuschlages noch für sechs Jahre aufbewahrt."}
-{"example_id": "custom-0285", "target_text": "Das Geld hilft den Eltern bei Unterhalt, Betreuung und Ausbildung der Kinder."}
-{"example_id": "custom-0286", "target_text": "Zuständig ist die Familienkasse der Bundesagentur für Arbeit."}
-{"example_id": "custom-0287", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)."}
-{"example_id": "custom-0288", "target_text": "themen/familie/familienleistungen/kindergeld Ausführliche Informationen finde ich im Merkblatt der Familienkasse."}
-{"example_id": "custom-0289", "target_text": "Kann ich Kindergeld beantragen?"}
-{"example_id": "custom-0290", "target_text": "» Mein Kind ist jünger als 18 Jahre und wohnt in Deutschland."}
-{"example_id": "custom-0291", "target_text": "bei der Arbeitsagentur oder dem Jobcenter gemeldet."}
-{"example_id": "custom-0292", "target_text": "Wenn mein Kind 18 Jahre oder älter ist, kann es den Antrag auf Kindergeld selbst stellen."}
-{"example_id": "custom-0293", "target_text": "Wenn ich oder meine Kinder nicht in Deutschland leben, kann ich unter bestimmten Umständen ebenfalls Kindergeld bekommen."}
-{"example_id": "custom-0294", "target_text": "Kann ich Kindergeld beantragen, wenn ich nicht aus Deutschland komme?"}
-{"example_id": "custom-0295", "target_text": "Ja, wenn ich die oben genannten Voraussetzungen erfülle."}
-{"example_id": "custom-0296", "target_text": "Wie viel Geld bekomme ich?"}
-{"example_id": "custom-0297", "target_text": "Ab dem 1. Januar 2026 beträgt das Kindergeld für jedes Kind 259 €."}
-{"example_id": "custom-0298", "target_text": "Hinweis: Wenn ich Bürgergeld erhalte, dann wird das Kindergeld in voller Höhe angerechnet."}
-{"example_id": "custom-0299", "target_text": "Ich bekomme dann also weniger Geld vom Jobcenter."}
-{"example_id": "custom-0300", "target_text": "Wie lange dauert es, bis das Geld kommt?"}
-{"example_id": "custom-0301", "target_text": "Das Geld kommt einmal im Monat."}
-{"example_id": "custom-0302", "target_text": "Wann stelle ich den Antrag?"}
-{"example_id": "custom-0303", "target_text": "So früh wie möglich, direkt nach der Geburt des Kindes."}
-{"example_id": "custom-0304", "target_text": "Wenn sich etwas an der beruflichen Situation meines Kindes ändert: so schnell wie möglich."}
-{"example_id": "custom-0305", "target_text": "Es ist wichtig, den Antrag rechtzeitig zu stellen."}
-{"example_id": "custom-0306", "target_text": "Kindergeld kann für bis zu 6 Monate rückwirkend gezahlt werden."}
-{"example_id": "custom-0307", "target_text": "Voraussetzung ist, dass mir das Kindergeld zustand, aber nicht gezahlt wurde."}
-{"example_id": "custom-0308", "target_text": "Das ist zum Beispiel der Fall, wenn ich keinen Antrag gestellt hatte."}
-{"example_id": "custom-0309", "target_text": "Den ausgefüllten Antrag muss ich an die zuständige Familienkasse schicken."}
-{"example_id": "custom-0310", "target_text": "Was muss ich tun, wenn sich etwas ändert?"}
-{"example_id": "custom-0311", "target_text": "Ausführliche Informationen finde ich im Merkblatt zum Kindergeld (KG2)."}
-{"example_id": "custom-0312", "target_text": "Hinweise zum Antrag erhalte ich auf der Kindergeld Startseite der Bundesagentur für Arbeit."}
-{"example_id": "custom-0313", "target_text": "Dort gibt es alle Merkblätter, Formulare und Anträge der Familienkasse zum Download."}
-{"example_id": "custom-0314", "target_text": "Der Kinderzuschlag ist eine finanzielle Unterstützung für Familien mit geringem Einkommen."}
-{"example_id": "custom-0315", "target_text": "Kann ich Kinderzuschlag beantragen?"}
-{"example_id": "custom-0316", "target_text": "» Ich habe ein unverheiratetes Kind unter 25 Jahren bei mir zuhause."}
-{"example_id": "custom-0317", "target_text": "» Ich bekomme Kindergeld für mein Kind."}
-{"example_id": "custom-0318", "target_text": "Kann ich Kinderzuschlag beantragen, wenn ich nicht aus Deutschland komme?"}
-{"example_id": "custom-0319", "target_text": "Ja, wenn ich Kindergeld bekomme und die oben genannten Voraussetzungen erfülle."}
-{"example_id": "custom-0320", "target_text": "Maximal 297 € im Monat für jedes Kind."}
-{"example_id": "custom-0321", "target_text": "Wie viel ich bekomme, ist abhängig von meinem Einkommen."}
-{"example_id": "custom-0322", "target_text": "Den exakten Betrag teilt mir die Familienkasse mit."}
-{"example_id": "custom-0323", "target_text": "Der Zuschuss wird für 6 Monate bewilligt."}
-{"example_id": "custom-0324", "target_text": "Am Anfang kann es etwas dauern, bis der Antrag bearbeitet ist."}
-{"example_id": "custom-0325", "target_text": "Das Geld kommt einmal im Monat, am selben Tag wie das Kindergeld."}
-{"example_id": "custom-0326", "target_text": "» Als Alleinerziehende verdiene ich 1.800 € brutto / Monat."}
-{"example_id": "custom-0327", "target_text": "Dann habe ich im 2. Monat die Mindesteinkommensgrenze von 3.600 € erreicht."}
-{"example_id": "custom-0328", "target_text": "» Als Paar verdienen wir 1.800 € brutto / Monat."}
-{"example_id": "custom-0329", "target_text": "Dann haben wir im 3. Monat die Mindesteinkommens grenze von 5.400 € erreicht."}
-{"example_id": "custom-0330", "target_text": "Also können wir bereits im 3. Monat Kinderzuschlag beantragen."}
-{"example_id": "custom-0331", "target_text": "Kinderzuschlag wird erst ab dem Monat der Antragstellung bewilligt, nicht rückwirkend."}
-{"example_id": "custom-0332", "target_text": "Welche Unterlagen brauche ich?"}
-{"example_id": "custom-0333", "target_text": "Anschrift, Bankverbindung, Familienstand, Kinder im Haushalt."}
-{"example_id": "custom-0334", "target_text": "Ausführliche Informationen finde ich im Merkblatt zum Kinderzuschlag (KiZ 2)."}
-{"example_id": "custom-0335", "target_text": "Hinweise zum Antrag erhalte ich auf der Kinderzuschlag Startseite der Bundesagentur für Arbeit."}
-{"example_id": "custom-0336", "target_text": "Die Leistungen für Bildung und Teilhabe sind eine finanzielle Unterstützung für Kinder, Jugendliche und junge Erwachsene aus Familien mit geringem Einkommen."}
-{"example_id": "custom-0337", "target_text": "Man sagt auch „Bildungs- und Teilhabepaket“."}
-{"example_id": "custom-0338", "target_text": "Das Geld hilft dabei, an Angeboten in der Schule und in der Freizeit teilzunehmen."}
-{"example_id": "custom-0339", "target_text": "Zuständig ist das Jobcenter bzw. die Stadt- oder Kreisverwaltung."}
-{"example_id": "custom-0340", "target_text": "Bildung und Teilhabe beantragen?"}
-{"example_id": "custom-0341", "target_text": "Bildung und Teilhabe beantragen, wenn ich nicht aus Deutschland komme?"}
-{"example_id": "custom-0342", "target_text": "Ja, wenn ich oder mein Kind die oben genannten Voraussetzungen erfüllen."}
-{"example_id": "custom-0343", "target_text": "» Beispiele: Schulranzen, Sportzeug, Stifte, Füller, Hefte, Bastelmaterial, Taschenrechner und Lernsoftware » Hinweis: Dieser Betrag wird jährlich erhöht."}
-{"example_id": "custom-0344", "target_text": "» Hinweis: Wenn die Schulbücher teurer sind als der pauschale Betrag, dann kann ich beim Jobcenter einen Antrag stellen, damit die tatsächlichen Kosten übernommen werden."}
-{"example_id": "custom-0345", "target_text": "Dafür muss ich dann Nachweise (Rechnungen) vorlegen."}
-{"example_id": "custom-0346", "target_text": "Es kann ein paar Wochen dauern, bis der Antrag bearbeitet ist."}
-{"example_id": "custom-0347", "target_text": "Hinweis: Das Geld für die tatsächlichen Kosten kann erst ausgezahlt werden, wenn die Unterlagen vollständig eingereicht wurden."}
-{"example_id": "custom-0348", "target_text": "So früh wie möglich, sobald ich wenig Geld für die Bildung oder Teilhabe habe."}
-{"example_id": "custom-0349", "target_text": "Sofort, wenn ich Leistungen vom Jobcenter oder Sozialamt beziehe oder wenn ich Kinderzuschlag oder Wohngeld erhalte."}
-{"example_id": "custom-0350", "target_text": "» Für manche Leistungen für Bildung und Teilhabe muss ich beim Jobcenter einen eigenen Antrag stellen."}
-{"example_id": "custom-0351", "target_text": "Für manche Angebote in der Schule und in der Freizeit reicht es, dass ich die Nachweise über die Kosten einreiche."}
-{"example_id": "custom-0352", "target_text": "Am besten informiere ich mich beim Jobcenter vor Ort."}
-{"example_id": "custom-0353", "target_text": "» Hinweis: Wenn die Schulbücher teurer sind als der pauschale Betrag, dann kann ich beim Jobcenter einen Härtefall-Antrag stellen, damit die tatsächlichen Kosten übernommen werden."}
-{"example_id": "custom-0354", "target_text": "Den Antrag muss ich beim Jobcenter abgeben oder mit der Post verschicken."}
-{"example_id": "custom-0355", "target_text": "» Ich finde Informationen und Vordrucke im Internet bei meinem Jobcenter."}
-{"example_id": "custom-0356", "target_text": "» Den ausgefüllten Antrag muss ich an das zuständige Jobcenter schicken."}
-{"example_id": "custom-0357", "target_text": "» Ich stelle den Antrag auf Leistungen für Bildung und Teilhabe bei meiner Stadt- oder Kreisverwaltung."}
-{"example_id": "custom-0358", "target_text": "» Ich finde Informationen und Vordrucke im Internet bei der zuständigen Stadt- oder Kreisverwaltung."}
-{"example_id": "custom-0359", "target_text": "» Ich stelle den Antrag auf Leistungen für Bildung und Teilhabe bei meiner Stadt bzw. Gemeinde."}
-{"example_id": "custom-0360", "target_text": "Welche Unterlagen brauche ich für den Antrag beim Jobcenter?"}
-{"example_id": "custom-0361", "target_text": "Alle Antragsformulare finde ich im Internet bei meinem zuständigen Jobcenter."}
-{"example_id": "custom-0362", "target_text": "Wenn mein Kind in die Schule geht und jünger als 15 Jahre alt ist, ist kein weiterer Nachweis erforderlich."}
-{"example_id": "custom-0363", "target_text": "» Wenn die Schulsachen teurer sind als der Pauschalbetrag, dann kann ich beantragen, dass die tatsächlichen Kosten übernommen werden."}
-{"example_id": "custom-0364", "target_text": "Hinweis: Alle Rechnungen und Belege sollte ich aufbewahren, denn die Behörden dürfen überprüfen, ob ich das Geld für mein Kind richtig verwendet habe."}
-{"example_id": "custom-0365", "target_text": "Alle Antragsformulare finde ich im Internet bei meiner Stadt- oder Kreisverwaltung."}
-{"example_id": "custom-0366", "target_text": "Anschrift, Bankverbindung, Mitgliedschaft im Verein usw."}
-{"example_id": "custom-0367", "target_text": "Ausführliche Informationen finde ich auf der Internetseite „Bildungspaket“ vom Bundesministerium für Arbeit und Soziales (BMAS)."}
-{"example_id": "custom-0368", "target_text": "Das Wohngeld ist eine finanzielle Unterstützung für Menschen mit geringem Einkommen."}
-{"example_id": "custom-0369", "target_text": "Das Geld hilft dabei, die Wohnkosten zu bezahlen."}
-{"example_id": "custom-0370", "target_text": "Zuständig ist die Wohngeldbehörde der Stadt oder Gemeinde, in der die Wohnung liegt."}
-{"example_id": "custom-0371", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB)."}
-{"example_id": "custom-0372", "target_text": "Kann ich Wohngeld beantragen?"}
-{"example_id": "custom-0373", "target_text": "» Ich verdiene mein eigenes Geld."}
-{"example_id": "custom-0374", "target_text": "» Ich beziehe kein Bürgergeld (Leistungen nach dem SGB II) vom Jobcenter."}
-{"example_id": "custom-0375", "target_text": "» Ich beziehe keine Sozialhilfe (Leistungen nach dem SGB XII) vom Sozialamt."}
-{"example_id": "custom-0376", "target_text": "» Wenn ich aus einem EU-Land komme, ist es kein Problem."}
-{"example_id": "custom-0377", "target_text": "» Wenn ich nicht aus einem EU-Land komme, muss ich einen gültigen Aufenthaltstitel vorlegen."}
-{"example_id": "custom-0378", "target_text": "» Vorsicht: Manche Ausländerbehörden entziehen den Aufenthaltstitel, wenn eine Person, die nicht aus einem EU-Land kommt, Wohngeld erhält."}
-{"example_id": "custom-0379", "target_text": "Daher ist es besser, vorher mit der Ausländerbehörde darüber zu sprechen."}
-{"example_id": "custom-0380", "target_text": "Den exakten Betrag teilt mir die Wohngeldbehörde mit."}
-{"example_id": "custom-0381", "target_text": "Der Zuschuss wird in der Regel für 12 Monate bewilligt."}
-{"example_id": "custom-0382", "target_text": "Nachdem ich alle Unterlagen eingereicht habe, kann es noch 6 Wochen dauern, bis der Antrag bearbeitet ist."}
-{"example_id": "custom-0383", "target_text": "Die Auszahlung erfolgt monatlich."}
-{"example_id": "custom-0384", "target_text": "Das Geld kommt zu Beginn des Monats."}
-{"example_id": "custom-0385", "target_text": "So früh wie möglich, sobald ich Arbeit habe."}
-{"example_id": "custom-0386", "target_text": "Wohngeld wird erst ab dem Tag der Antragstellung bewilligt, nicht rückwirkend."}
-{"example_id": "custom-0387", "target_text": "Den ausgefüllten Antrag muss ich bei der Wohngeldbehörde in meiner Kommune abgeben."}
-{"example_id": "custom-0388", "target_text": "Alle Änderungen, die das Wohngeld betreffen, muss ich direkt der Wohngeldbehörde mitteilen."}
-{"example_id": "custom-0389", "target_text": "Anschrift, Bankverbindung, Einkommen (Gehalt, Lohn)."}
-{"example_id": "custom-0390", "target_text": "Ich kann den Wohngeldrechner (Wohngeld-Plus-Rechner) des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB) nutzen und einen ersten Überschlag über die Höhe des Wohngeldes errechnen lassen."}
-{"example_id": "custom-0391", "target_text": "Ich kann den ausführlichen Wohngeldrechner NRW nutzen und herausfinden, ob ich Anspruch auf Wohngeld habe und wie hoch dieser ist."}
-{"example_id": "custom-0392", "target_text": "Hinweis: Beim Wohngeldrechner NRW kann ich nach der Berechnung direkt mit meinen Daten den Online-Antrag stellen."}
-{"example_id": "custom-0393", "target_text": "Ausführliche Informationen finde ich auf der Internetseite des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB)."}
-{"example_id": "custom-0394", "target_text": "Informationen und Antragsformulare finde ich auf der Internetseite des Ministeriums für Heimat, Kommunales, Bau und Digitalisierung des Landes Nordrhein-Westfalen (MHKBD NRW)."}
-{"example_id": "custom-0395", "target_text": "Auch dort gibt es Antworten auf häufige Fragen zum Wohngeld."}
-{"example_id": "custom-0396", "target_text": "Der Mindestlohn ist der niedrigste Lohn, der für die Arbeit bezahlt werden muss."}
-{"example_id": "custom-0397", "target_text": "Der Mindestlohn ist gesetzlich geregelt."}
-{"example_id": "custom-0398", "target_text": "Grundsätzlich hat jede*r Arbeitnehmer*in einen Anspruch darauf, dass das Arbeitsentgelt (Lohn) mindestens so hoch ist wie der Mindestlohn."}
-{"example_id": "custom-0399", "target_text": "Der Mindestlohn ist also eine Lohn-Untergrenze."}
-{"example_id": "custom-0400", "target_text": "Es gibt nur sehr wenige Ausnahmen vom allgemeinen gesetzlichen Mindestlohn."}
-{"example_id": "custom-0401", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Arbeit und Soziales (BMAS)."}
-{"example_id": "custom-0402", "target_text": "Ausführliche Informationen finde ich in der Broschüre des BMAS."}
-{"example_id": "custom-0403", "target_text": "Wie hoch ist der allgemeine Mindestlohn?"}
-{"example_id": "custom-0404", "target_text": "Der allgemeine Mindestlohn beträgt brutto 13,90 € pro Stunde (seit 1. Januar 2026)."}
-{"example_id": "custom-0405", "target_text": "Der gesetzliche Mindestlohn wird in den kommenden Jahren schrittweise weiter erhöht."}
-{"example_id": "custom-0406", "target_text": "Zum 1. Januar 2027 steigt der Mindestlohn auf 14,60 € pro Stunde."}
-{"example_id": "custom-0407", "target_text": "Wie hoch ist der Branchen-Mindestlohn?"}
-{"example_id": "custom-0408", "target_text": "Habe ich ein Recht auf den Mindestlohn?"}
-{"example_id": "custom-0409", "target_text": "» Ich bin Arbeitnehmer*in."}
-{"example_id": "custom-0410", "target_text": "» Ich bin mindestens 18 Jahre alt."}
-{"example_id": "custom-0411", "target_text": "» Ich bin jünger als 18 Jahre alt."}
-{"example_id": "custom-0412", "target_text": "» Ich habe eine abgeschlossene Berufsausbildung."}
-{"example_id": "custom-0413", "target_text": "» Ausnahme 2: Es handelt sich um ein freiwilliges Praktikum mit einer Dauer von maximal 3 Monaten, das ich zur Orientierung bei der Berufs- oder Studienwahl absolviere oder im Rahmen meines Studiums absolviere."}
-{"example_id": "custom-0414", "target_text": "Hinweis: Neben dem Mindestlohn gibt es weitere Mindest-Arbeitsbedingungen."}
-{"example_id": "custom-0415", "target_text": "Welche das sind, erfahre ich auf der Internetseite vom Zoll."}
-{"example_id": "custom-0416", "target_text": "Gilt der Mindestlohn auch, wenn ich nicht aus Deutschland komme?"}
-{"example_id": "custom-0417", "target_text": "Der Mindestlohn gilt für alle Beschäftigten, die in Deutschland arbeiten."}
-{"example_id": "custom-0418", "target_text": "Der Mindestlohn gilt auch, wenn ich im Ausland lebe und grenzüberschreitend in Deutschland arbeite."}
-{"example_id": "custom-0419", "target_text": "Der Mindestlohn gilt unabhängig von der gesamten Stundenzahl, also auch für Aushilfen und Minijobs."}
-{"example_id": "custom-0420", "target_text": "Hinweis: Der Arbeitgeber muss die Arbeitszeiten von Minijobbern dokumentieren und die Dokumente zwei Jahre lang aufbewahren, um sie bei einer Prüfung durch den Zoll vorlegen zu können."}
-{"example_id": "custom-0421", "target_text": "Für wen gilt der Mindestlohn nicht?"}
-{"example_id": "custom-0422", "target_text": "Hinweis: Als langzeitarbeitslos gelten Personen, die mindestens ein Jahr arbeitslos gemeldet sind."}
-{"example_id": "custom-0423", "target_text": "Mein Anspruch auf Zahlung des Mindestlohns ist gesetzlich geschützt."}
-{"example_id": "custom-0424", "target_text": "Das heißt, ein Verzicht ist nicht möglich und anderslautende Vereinbarungen mit meinem Arbeitgeber sind ungültig."}
-{"example_id": "custom-0425", "target_text": "Wenn ich die Vorrausetzungen für den Mindestlohn erfülle, aber mein Arbeitgeber mir weniger bezahlt, dann kann ich meinen Arbeitgeber darauf hinweisen, dass er den Mindestlohn bezahlen muss."}
-{"example_id": "custom-0426", "target_text": "Verstöße gegen das Mindestlohngesetz stellen eine Ordnungswidrigkeit dar."}
-{"example_id": "custom-0427", "target_text": "Dies kann eine Geldbuße von bis zu 500.000 € für den Arbeitgeber nach sich ziehen."}
-{"example_id": "custom-0428", "target_text": "Wenn mein Arbeitgeber trotzdem den Mindestlohn nicht bezahlt, dann kann ich mein Recht vor Gericht durchsetzen, und zwar indem ich eine Lohnzahlungsklage vor dem Arbeitsgericht einreiche."}
-{"example_id": "custom-0429", "target_text": "Diese Klage kann ich auch ohne einen Anwalt einreichen."}
-{"example_id": "custom-0430", "target_text": "Rechtliche Beratung und Unterstützung durch einen Anwalt können sehr hilfreich sein."}
-{"example_id": "custom-0431", "target_text": "Wenn ich eine Arbeits-Rechtsschutzversicherung habe, kann ich Rechtsschutz für die Durchsetzung des Mindestlohns in Anspruch nehmen."}
-{"example_id": "custom-0432", "target_text": "Wenn ich Mitglied in einer Gewerkschaft bin, kann ich gewerkschaftlichen Rechtsschutz für die Durchsetzung des Mindestlohns in Anspruch nehmen."}
-{"example_id": "custom-0433", "target_text": "Für den Anspruch auf Mindestlohn gilt die regelmäßige Verjährungsfrist von 3 Jahren."}
-{"example_id": "custom-0434", "target_text": "Das heißt, innerhalb von 3 Jahren kann ich meinen Anspruch geltend machen und gegebenenfalls Klage einreichen."}
-{"example_id": "custom-0435", "target_text": "Diese Zeit ist gesetzlich geschützt und kann nicht verkürzt werden."}
-{"example_id": "custom-0436", "target_text": "Wer kontrolliert, dass der Mindestlohn gezahlt wird?"}
-{"example_id": "custom-0437", "target_text": "Zuständig für die Kontrolle ist der Zoll, genauer gesagt die Finanzkontrolle Schwarzarbeit (FKS)."}
-{"example_id": "custom-0438", "target_text": "Der Zoll prüft die Einhaltung des allgemeinen Mindestlohns und der speziellen Branchen-Mindestlöhne."}
-{"example_id": "custom-0439", "target_text": "Der Zoll ist außerdem für die Kontrolle von Schwarzarbeit zuständig und prüft, ob der Arbeitgeber die Arbeit ordnungsgemäß bei der Sozialversicherung angemeldet hat."}
-{"example_id": "custom-0440", "target_text": "Wenn ich als Arbeitnehmer*in Sozialleistungen erhalte, dann prüft der Zoll, ob ich dies ordnungsgemäß dem Jobcenter, der Arbeitsagentur bzw. dem Sozialamt mitgeteilt habe."}
-{"example_id": "custom-0441", "target_text": "Der Zoll ist zuständig für die Verfolgung von Rechtsverstößen."}
-{"example_id": "custom-0442", "target_text": "Ein Verstoß gegen die Mitteilungspflicht stellt eine Ordnungswidrigkeit dar."}
-{"example_id": "custom-0443", "target_text": "Dies kann eine Geldbuße von bis zu 5.000 € nach sich ziehen."}
-{"example_id": "custom-0444", "target_text": "Wer absichtlich falsche oder unvollständige Angaben macht oder Änderungen nicht sofort mitteilt und dadurch Leistungen erhält, die ihm nicht zustehen, macht sich wegen Betrug bzw. Erschleichen von Sozialleistungen strafbar."}
-{"example_id": "custom-0445", "target_text": "Das kann mit einer Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft werden."}
-{"example_id": "custom-0446", "target_text": "Ich kann mit dem Mindestlohn-Rechner des BMAS ausrechnen, wie hoch mein Stundenlohn ist."}
-{"example_id": "custom-0447", "target_text": "Wo können sich Arbeitgeber informieren?"}
-{"example_id": "custom-0448", "target_text": "Das Bundesministerium für Arbeit und Soziales (BMAS) informiert Arbeitgeber über ihre Rechten und Pflichten bezüglich des Mindestlohns, zum Beispiel Mindestarbeitsbedingungen, Branchenmindestlöhne und Dokumentationspflichten."}
-{"example_id": "custom-0449", "target_text": "Ausführlichere Informationen finden sich auf der Internetseite vom BMAS und in der Broschüre."}
-{"example_id": "custom-0450", "target_text": "Die Schwarzarbeit bezeichnet eine Arbeit, die nicht ordnungsgemäß angemeldet beziehungsweise versteuert wird."}
-{"example_id": "custom-0451", "target_text": "Zum Beispiel: Wenn der Lohn nicht versteuert wird, die Sozialabgaben nicht gezahlt werden oder die behördlichen Meldepflichten nicht erfüllt werden, dann leisten sowohl derjenige, der die Arbeit beauftragt, als auch derjenige, der die Arbeit ausführt, Schwarzarbeit."}
-{"example_id": "custom-0452", "target_text": "Schwarzarbeit ist verboten; es handelt sich um eine Ordnungswidrigkeit oder sogar eine Straftat."}
-{"example_id": "custom-0453", "target_text": "Zuständig für die Verfolgung von Schwarzarbeit ist der Zoll."}
-{"example_id": "custom-0454", "target_text": "Erste Informationen finde ich im Faltblatt „Der Zoll gegen Schwarzarbeit und illegale Beschäftigung“."}
-{"example_id": "custom-0455", "target_text": "Ausführliche Informationen finde ich auf der Internetseite vom Zoll (Deutsch, English)."}
-{"example_id": "custom-0456", "target_text": "Was genau ist Schwarzarbeit?"}
-{"example_id": "custom-0457", "target_text": "» Der Auftraggeber erfüllt seine sozialversicherungsrechtlichen Melde-, Beitrags- oder Aufzeichnungspflichten nicht."}
-{"example_id": "custom-0458", "target_text": "» Der Auftraggeber und/oder Auftragnehmer erfüllt seine steuerlichen Pflichten nicht."}
-{"example_id": "custom-0459", "target_text": "» Der Auftragnehmer erhält Sozialleistungen und erfüllt seine Mitteilungspflicht gegenüber dem Sozialleistungsträger nicht."}
-{"example_id": "custom-0460", "target_text": "» Der Auftragnehmer ist der erforderlichen gewerberechtlichen Anzeigepflicht nicht nachgekommen oder hat die erforderliche Reisegewerbekarte nicht erworben."}
-{"example_id": "custom-0461", "target_text": "» Der Auftragnehmer betreibt ein zulassungspflichtiges Handwerk als stehendes Gewerbe ohne Eintragung in die Handwerksrolle."}
-{"example_id": "custom-0462", "target_text": "Schwarzarbeit leisten auch Auftragnehmer und Auftraggeber, die eine Dienstleistung oder Werkleistung vortäuschen, um dadurch unrechtmäßig Sozialleistungen zu erhalten."}
-{"example_id": "custom-0463", "target_text": "» Beispiel für eine Dienstleistung: Ein Frisör führt den Auftrag „Haare schneiden“ aus."}
-{"example_id": "custom-0464", "target_text": "» Beispiel für eine Werkleistung: Ein Maler führt den Auftrag „Wand streichen“ aus."}
-{"example_id": "custom-0465", "target_text": "» Arbeiten als Nachbarschaftshilfe oder Selbsthilfe Hinweis: Eine kleine Entschädigung für den Aufwand ist erlaubt."}
-{"example_id": "custom-0466", "target_text": "» Der Auftraggeber beschäftigt unerlaubt eine*n Ausländer*in, zum Beispiel bei fehlender Aufenthaltserlaubnis."}
-{"example_id": "custom-0467", "target_text": "» Der Auftragnehmer ist ein*e Ausländer*in und übt die Erwerbstätigkeit ohne Erlaubnis aus, zum Beispiel bei fehlender Arbeitserlaubnis."}
-{"example_id": "custom-0468", "target_text": "» Der Auftraggeber beschäftigt Personen ohne die erforderliche Erlaubnis nach dem Arbeitnehmerüberlassungsgesetz bzw. nach dem Gesetz zur Sicherung von Arbeitnehmerrechten in der Fleischwirtschaft."}
-{"example_id": "custom-0469", "target_text": "» Der Auftraggeber beschäftigt Personen, ohne die Arbeitsbedingungen zu erfüllen, die das Mindestlohngesetz, das Arbeitnehmer-Entsendegesetz oder das Arbeitnehmerüberlassungsgesetz vorschreiben."}
-{"example_id": "custom-0470", "target_text": "» Der Auftraggeber beschäftigt Personen zu ausbeuterischen Arbeitsbedingungen."}
-{"example_id": "custom-0471", "target_text": "Sowohl dem Auftraggeber als auch dem Auftragnehmer drohen Geldbußen bis zu 500.000 € und Freiheitsstrafe bis zu 10 Jahren."}
-{"example_id": "custom-0472", "target_text": "Schwarzarbeit ist nicht versichert."}
-{"example_id": "custom-0473", "target_text": "Wenn es bei der Arbeit zu einem Unfall kommt, ist der Arbeitnehmer nicht durch die gesetzliche Unfallversicherung finanziell abgesichert."}
-{"example_id": "custom-0474", "target_text": "Der Zoll ist für die Kontrolle von Schwarzarbeit zuständig und prüft, ob der Arbeitgeber die Arbeit ordnungsgemäß bei der Sozialversicherung angemeldet hat."}
-{"example_id": "custom-0475", "target_text": "Der Zoll prüft außerdem die Einhaltung des allgemeinen Mindestlohns und der speziellen Branchen-Mindestlöhne."}
-{"example_id": "custom-0476", "target_text": "Sie sind erst kürzlich in Deutschland angekommen und leben jetzt in Münster."}
-{"example_id": "custom-0477", "target_text": "Das Gesundheitsamt möchte Ihnen nachfolgend wichtige Hinweise und Tipps für einen gesunden Start in einem neuen Land geben."}
-{"example_id": "custom-0478", "target_text": "Diese Broschüre gibt es in den Sprachen Deutsch, Arabisch, Englisch, Französisch, Kurdisch, Persisch (Farsi), Russisch und Türkisch."}
-{"example_id": "custom-0479", "target_text": "Über Hinweise zu notwendigen Änderungen oder Ergänzungen dieses Infoblattes freuen wir uns."}
-{"example_id": "custom-0480", "target_text": "Achten Sie auf einen Mindestabstand von 1,5 Metern zu anderen Personen."}
-{"example_id": "custom-0481", "target_text": "» Niesen oder husten Sie in die Armbeuge oder in ein Taschentuch – und entsorgen Sie das Taschentuch anschließend in einem Mülleimer."}
-{"example_id": "custom-0482", "target_text": "» Vermeiden Sie es, mit den Händen Mund, Augen oder Nase zu berühren."}
-{"example_id": "custom-0483", "target_text": "vor dem Anlegen und nach dem Ablegen der Mund-Nasen-Bedeckung."}
-{"example_id": "custom-0484", "target_text": "» dort, wo es vorgeschrieben ist, » generell, wenn Sie Krankheitszeichen haben und das Haus verlassen müssen, » wenn der Mindestabstand von 1,5 Metern nicht eingehalten werden kann."}
-{"example_id": "custom-0485", "target_text": "Wenn Sie sich krank fühlen und zum Doktor wollen, können Sie zu einer Praxis für Allgemeinmedizin oder Allgemeine Innere Medizin gehen (auch Hausarztpraxis genannt)."}
-{"example_id": "custom-0486", "target_text": "In Deutschland ist es nicht üblich, außerhalb eines Notfalls in ein Krankenhaus zu gehen."}
-{"example_id": "custom-0487", "target_text": "Sie können Ihre Arztpraxis frei wählen."}
-{"example_id": "custom-0488", "target_text": "Legen Sie bitte in der Praxis Ihre elektronische Gesundheitskarte vor."}
-{"example_id": "custom-0489", "target_text": "Wenn es medizinisch notwendig ist, werden Sie zu einem Spezialisten (= Facharzt/ Fachärztin) weitergeschickt („überwiesen“)."}
-{"example_id": "custom-0490", "target_text": "» die elektronische Gesundheitskarte von Ihrer Krankenkasse oder Sie bringen einen Nachweis über Ihren Krankenversicherungsschutz aus Ihrem Herkunftsland (EU) mit."}
-{"example_id": "custom-0491", "target_text": "» einen Dolmetscher/Übersetzer, wenn Sie noch nicht genug Deutsch sprechen."}
-{"example_id": "custom-0492", "target_text": "Alle nach dem Asylbewerberleistungsgesetz berechtigten Flüchtlinge erhalten die elektronische Gesundheitskarte der Techniker Krankenkasse (TK), die für die ersten 18 Monate des Aufenthaltes in Deutschland gültig ist."}
-{"example_id": "custom-0493", "target_text": "Nach 18 Monaten Aufenthalt im Bundesgebiet können Flüchtlinge eine „gesetzliche Krankenversicherung“ wählen."}
-{"example_id": "custom-0494", "target_text": "Von dieser Krankenkasse erhalten sie dann eine neue Gesundheitskarte/Versichertenkarte."}
-{"example_id": "custom-0495", "target_text": "Diese gilt nur für die Person, für die sie ausgestellt ist."}
-{"example_id": "custom-0496", "target_text": "Wenn Sie die Gesundheitskarte in der Arztpraxis vorlegen, rechnet der Arzt die Behandlung direkt mit der Krankenkasse ab."}
-{"example_id": "custom-0497", "target_text": "Das Sozialamt erstattet der Krankenkasse die entstehenden Kosten und bleibt damit letztlich der Kostenträger."}
-{"example_id": "custom-0498", "target_text": "Eine Arztpraxis hat feste Sprechzeiten, zu denen sie für Patientinnen und Patienten geöffnet ist."}
-{"example_id": "custom-0499", "target_text": "Vereinbaren Sie am besten einen Termin für Ihren Besuch beim Arzt oder bei der Ärztin, damit Sie nicht lange warten müssen."}
-{"example_id": "custom-0500", "target_text": "Sagen Sie den Termin rechtzeitig ab, wenn Sie doch nicht zum Doktor gehen können!"}
-{"example_id": "custom-0501", "target_text": "Hinweis: Kosten für eine Taxifahrt werden nur erstattet, wenn der Arzt/die Ärztin sie verordnet hat."}
-{"example_id": "custom-0502", "target_text": "Damit die Ärztin oder der Arzt Sie gut behandeln kann, braucht sie oder er Informationen » über frühere Krankheiten » über Ihre Medikation » über aktuelle Beschwerden."}
-{"example_id": "custom-0503", "target_text": "Bitte bringen Sie zu jedem Arztbesuch neben der Gesundheitskarte die Dokumente mit, die Auskunft über Ihre Gesundheit geben (z.B. Impfausweis, Dokumentationsbogen „Erstgespräch zur Erfassung der gesundheitlichen Situation“ mit der Sozialarbeiterin oder dem Sozialarbeiter aus der Flüchtlingsunterkunft, soweit vorhanden medizinische Berichte)."}
-{"example_id": "custom-0504", "target_text": "Wenn Sie selbst nicht so gut Deutsch sprechen, nehmen Sie jemanden mit, der oder die dolmetschen kann, zum Beispiel eine Mitbewohnerin oder einen Mitbewohner, ein Familienmitglied oder einen Freund oder eine Freundin."}
-{"example_id": "custom-0505", "target_text": "Nur in Ausnahmefällen können Dolmetscherkosten mit vorheriger Zustimmung vom Sozialamt übernommen werden."}
-{"example_id": "custom-0506", "target_text": "Damit Sie wirklich wieder gesund werden, nutzen Sie bitte die Kontrolltermine, die Ihnen der Arzt oder die Ärztin anbietet."}
-{"example_id": "custom-0507", "target_text": "Hinweis: Damit Sie alle wichtigen Dokumente stets bei sich haben, könnten Sie sie sicherheitshalber zusätzlich mit Ihrem Smartphone fotografieren!"}
-{"example_id": "custom-0508", "target_text": "Vielleicht bekommen Sie vom Arzt/von der Ärztin » ein Rezept für Medikamente oder für Heil- und Hilfsmittel » eine Einweisung ins Krankenhaus DAS REZEPT Wenn Sie Medikamente brauchen, bekommen Sie vom Arzt ein rosafarbenes Rezept, auf dem die Handelsnamen der Medikamente aufgeführt sind."}
-{"example_id": "custom-0509", "target_text": "Mit diesem Rezept können Sie die Medikamente in einer Apotheke abholen."}
-{"example_id": "custom-0510", "target_text": "Es gibt aber auch Befreiungen von der Zuzahlung (zum Beispiel für Kinder und Asylbewerber/-innen)."}
-{"example_id": "custom-0511", "target_text": "Hierzu berät Sie die Krankenkasse und stellt ggf. einen „Befreiungsausweis“ aus."}
-{"example_id": "custom-0512", "target_text": "Legen Sie diesen Ausweis in der Arztpraxis bzw. in der Apotheke vor."}
-{"example_id": "custom-0513", "target_text": "Am Abend, in der Nacht und am Wochenende haben nur bestimmte Apotheken geöffnet (Apotheken-Notdienst)."}
-{"example_id": "custom-0514", "target_text": "Es gibt auch Rezepte für Heil- und Hilfsmittel."}
-{"example_id": "custom-0515", "target_text": "Heilmittel sind z. B. Physiotherapie und Logopädie und Hilfsmittel sind z. B. Brillen und Gehhilfen."}
-{"example_id": "custom-0516", "target_text": "Auch hier müssen Sie eventuell etwas zuzahlen."}
-{"example_id": "custom-0517", "target_text": "Fragen zur möglichen Befreiung von Zuzahlungen klären Sie bitte mit Ihrer Krankenkasse."}
-{"example_id": "custom-0518", "target_text": "Das Rezept gilt nur für den Patienten oder die Patientin, für den/die es die Ärztin oder der Arzt ausgestellt hat."}
-{"example_id": "custom-0519", "target_text": "» Nehmen Sie das Medikament so lange und in der Dosierung wie die Ärztin/der Arzt es verschrieben hat."}
-{"example_id": "custom-0520", "target_text": "Auch wenn Sie sich schon wieder besser fühlen, kann die Krankheit sonst noch einmal schlimmer werden."}
-{"example_id": "custom-0521", "target_text": "» Medikamente für Erwachsene sind nicht für Kinder geeignet."}
-{"example_id": "custom-0522", "target_text": "» Bewahren Sie Medikamente so auf, dass Kinder sie nicht erreichen können."}
-{"example_id": "custom-0523", "target_text": "Wenn Ihr Arzt oder Ihre Ärztin eine Krankenhausbehandlung für erforderlich hält, werden Sie von ihm oder ihr eine „Krankenhauseinweisung“ bekommen."}
-{"example_id": "custom-0524", "target_text": "Medizinisch notwendige Krankenhausbehandlungen werden von Ihrer Krankenkasse bezahlt."}
-{"example_id": "custom-0525", "target_text": "Bei einer plötzlich erforderlichen Krankenhausbehandlung, z. B. bei einer beginnenden Geburt, können Sie direkt ins Krankenhaus gehen."}
-{"example_id": "custom-0526", "target_text": "Am Abend, in der Nacht und am Wochenende sind Arztpraxen geschlossen."}
-{"example_id": "custom-0527", "target_text": "Falls Ihre Deutschkenntnisse zum Telefonieren nicht ausreichen, bitten Sie jemanden um Hilfe."}
-{"example_id": "custom-0528", "target_text": "Telefon: 112 oder direkt zu einem Krankenhaus gehen."}
-{"example_id": "custom-0529", "target_text": "Der Rettungsdienst kann mit einem Krankenwagen innerhalb kürzester Zeit bei Ihnen sein."}
-{"example_id": "custom-0530", "target_text": "Flucht nach Erlebnissen wie Krieg oder Terror bedeutet für viele Menschen, dass ihre bisherige Welt und die ihrer Familie in die Brüche gegangen ist."}
-{"example_id": "custom-0531", "target_text": "Bei der seelischen Verarbeitung der Erlebnisse brauchen viele Kinder und Jugendliche professionelle Unterstützung."}
-{"example_id": "custom-0532", "target_text": "Schwangere können sich kostenlos bei einer Frauenärztin/einem Frauenarzt (= Gynäkologin/Gynäkologe) oder einer Hebamme untersuchen lassen."}
-{"example_id": "custom-0533", "target_text": "Nutzen Sie diese Vorsorgemöglichkeit auch schon am Anfang der Schwangerschaft."}
-{"example_id": "custom-0534", "target_text": "Nach der Geburt können Sie sich und Ihrem Baby von einer Hebamme helfen lassen und bei gesundheitlichen Problemen einen Kinderarzt oder eine Kinderärztin aufsuchen."}
-{"example_id": "custom-0535", "target_text": "Wenn Sie Leistungen vom Sozialamt oder Jobcenter beziehen, informieren Sie das Sozialamt bzw. Jobcenter bitte schnellstmöglich über die Geburt, damit auch für Ihr Kind die Kostenübernahme gesichert ist."}
-{"example_id": "custom-0536", "target_text": "Auf der Internetseite der Kassenärztlichen Vereinigung gibt es die Möglichkeit, eine passende Arztpraxis zu suchen."}
-{"example_id": "custom-0537", "target_text": "Die beste Ernährung für Ihr Baby ist die Muttermilch."}
-{"example_id": "custom-0538", "target_text": "Die Beratung ist kostenlos und kann auf Wunsch anonym erfolgen."}
-{"example_id": "custom-0539", "target_text": "Bei Bedarf können Sie sich von einer Sprach- und Kulturmittlerin dolmetschen und unterstützen lassen."}
-{"example_id": "custom-0540", "target_text": "kinder-und-jugendgesundheit/ beratungsstelle-fruehe-hilfen.html Damit Ihr Kind gesund aufwächst, sollte es regelmäßig untersucht werden – auch wenn es nicht krank ist."}
-{"example_id": "custom-0541", "target_text": "Die Untersuchungen und Impfungen sind kostenlos und werden im ersten Lebensjahr häufiger angeboten (U1-U5) und dann immer zum Geburtstag (U6-U9)."}
-{"example_id": "custom-0542", "target_text": "So wird bis zum Schulalter kontrolliert, ob sich die Knochen, die Muskeln, die Organe und die Fähigkeiten altersentsprechend entwickeln."}
-{"example_id": "custom-0543", "target_text": "Um bestimmte Krankheiten zu vermeiden, werden die Kinder auch kostenlos geimpft."}
-{"example_id": "custom-0544", "target_text": "Die durchgeführten Impfungen werden in einem Impfausweis dokumentiert."}
-{"example_id": "custom-0545", "target_text": "Dieser muss zu jedem Arztbesuch mitgebracht werden."}
-{"example_id": "custom-0546", "target_text": "Fragen Sie den Kinderarzt oder die Kinderärztin, sie beraten Sie gern über Untersuchungen und Impfungen."}
-{"example_id": "custom-0547", "target_text": "Es gibt Momente, da haben Eltern Zweifel, ob sich ihr Kind normal entwickelt – weil es zum Beispiel zu spät oder zu wenig spricht, sich anders als Gleichaltrige bewegt, nicht zuhört, unruhig ist, wenig spielt, kaum auf Ansprache oder Anlächeln reagiert oder auch dem Lerntempo im Kindergarten oder in der Schule nicht gewachsen ist."}
-{"example_id": "custom-0548", "target_text": "Man kann nach Fachrichtungen, Schwerpunkten, Erreichbarkeit und Barrierefreiheit suchen oder auch nach den Sprachen, die in der Praxis gesprochen werden."}
-{"example_id": "custom-0549", "target_text": "Es gibt im Internet einen umfangreichen Gesundheitswegweiser des Bundesministeriums für Gesundheit in Zusammenarbeit mit dem Ethno-Medizinischen Zentrum e. V. in 14 Sprachen: Arabisch, Deutsch, Englisch, Farsi/Persisch, Französisch, Italienisch, Kurdisch, Paschtu, Polnisch, Russisch, Bosnisch/ Serbisch/Kroatisch, Spanisch, Türkisch."}
-{"example_id": "custom-0550", "target_text": "Das Kommunale Integrationszentrum verwaltet zudem einen Pool an ehrenamtlichen Sprachmittlerinnen und Sprachmittlern, die bei niedrigschwelligen Beratungsgesprächen im Gesundheitsbereich mehrsprachige Unterstützung leisten."}
-{"example_id": "custom-0551", "target_text": "Die Beratungsstelle muss die Sprachmittlung anfordern."}
+{"example_id": "custom-0001", "target_text": "Das Geld hilft den Eltern bei Unterhalt, Betreuung und Ausbildung der Kinder."}
+{"example_id": "custom-0002", "target_text": "Zuständig ist die Familienkasse der Bundesagentur für Arbeit."}
+{"example_id": "custom-0003", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)."}
+{"example_id": "custom-0004", "target_text": "themen/familie/familienleistungen/kindergeld Ausführliche Informationen finde ich im Merkblatt der Familienkasse."}
+{"example_id": "custom-0005", "target_text": "Kann ich Kindergeld beantragen?"}
+{"example_id": "custom-0006", "target_text": "» Mein Kind ist jünger als 18 Jahre und wohnt in Deutschland."}
+{"example_id": "custom-0007", "target_text": "bei der Arbeitsagentur oder dem Jobcenter gemeldet."}
+{"example_id": "custom-0008", "target_text": "Wenn mein Kind 18 Jahre oder älter ist, kann es den Antrag auf Kindergeld selbst stellen."}
+{"example_id": "custom-0009", "target_text": "Wenn ich oder meine Kinder nicht in Deutschland leben, kann ich unter bestimmten Umständen ebenfalls Kindergeld bekommen."}
+{"example_id": "custom-0010", "target_text": "Kann ich Kindergeld beantragen, wenn ich nicht aus Deutschland komme?"}
+{"example_id": "custom-0011", "target_text": "Ja, wenn ich die oben genannten Voraussetzungen erfülle."}
+{"example_id": "custom-0012", "target_text": "Wie viel Geld bekomme ich?"}
+{"example_id": "custom-0013", "target_text": "Ab dem 1. Januar 2026 beträgt das Kindergeld für jedes Kind 259 €."}
+{"example_id": "custom-0014", "target_text": "Hinweis: Wenn ich Bürgergeld erhalte, dann wird das Kindergeld in voller Höhe angerechnet."}
+{"example_id": "custom-0015", "target_text": "Ich bekomme dann also weniger Geld vom Jobcenter."}
+{"example_id": "custom-0016", "target_text": "Wie lange dauert es, bis das Geld kommt?"}
+{"example_id": "custom-0017", "target_text": "Das Geld kommt einmal im Monat."}
+{"example_id": "custom-0018", "target_text": "Wann stelle ich den Antrag?"}
+{"example_id": "custom-0019", "target_text": "So früh wie möglich, direkt nach der Geburt des Kindes."}
+{"example_id": "custom-0020", "target_text": "Wenn sich etwas an der beruflichen Situation meines Kindes ändert: so schnell wie möglich."}
+{"example_id": "custom-0021", "target_text": "Es ist wichtig, den Antrag rechtzeitig zu stellen."}
+{"example_id": "custom-0022", "target_text": "Kindergeld kann für bis zu 6 Monate rückwirkend gezahlt werden."}
+{"example_id": "custom-0023", "target_text": "Voraussetzung ist, dass mir das Kindergeld zustand, aber nicht gezahlt wurde."}
+{"example_id": "custom-0024", "target_text": "Das ist zum Beispiel der Fall, wenn ich keinen Antrag gestellt hatte."}
+{"example_id": "custom-0025", "target_text": "Den ausgefüllten Antrag muss ich an die zuständige Familienkasse schicken."}
+{"example_id": "custom-0026", "target_text": "Was muss ich tun, wenn sich etwas ändert?"}
+{"example_id": "custom-0027", "target_text": "Ausführliche Informationen finde ich im Merkblatt zum Kindergeld (KG2)."}
+{"example_id": "custom-0028", "target_text": "Hinweise zum Antrag erhalte ich auf der Kindergeld Startseite der Bundesagentur für Arbeit."}
+{"example_id": "custom-0029", "target_text": "Dort gibt es alle Merkblätter, Formulare und Anträge der Familienkasse zum Download."}
+{"example_id": "custom-0030", "target_text": "Der Kinderzuschlag ist eine finanzielle Unterstützung für Familien mit geringem Einkommen."}
+{"example_id": "custom-0031", "target_text": "Kann ich Kinderzuschlag beantragen?"}
+{"example_id": "custom-0032", "target_text": "» Ich habe ein unverheiratetes Kind unter 25 Jahren bei mir zuhause."}
+{"example_id": "custom-0033", "target_text": "» Ich bekomme Kindergeld für mein Kind."}
+{"example_id": "custom-0034", "target_text": "Kann ich Kinderzuschlag beantragen, wenn ich nicht aus Deutschland komme?"}
+{"example_id": "custom-0035", "target_text": "Ja, wenn ich Kindergeld bekomme und die oben genannten Voraussetzungen erfülle."}
+{"example_id": "custom-0036", "target_text": "Maximal 297 € im Monat für jedes Kind."}
+{"example_id": "custom-0037", "target_text": "Wie viel ich bekomme, ist abhängig von meinem Einkommen."}
+{"example_id": "custom-0038", "target_text": "Den exakten Betrag teilt mir die Familienkasse mit."}
+{"example_id": "custom-0039", "target_text": "Der Zuschuss wird für 6 Monate bewilligt."}
+{"example_id": "custom-0040", "target_text": "Am Anfang kann es etwas dauern, bis der Antrag bearbeitet ist."}
+{"example_id": "custom-0041", "target_text": "Das Geld kommt einmal im Monat, am selben Tag wie das Kindergeld."}
+{"example_id": "custom-0042", "target_text": "» Als Alleinerziehende verdiene ich 1.800 € brutto / Monat."}
+{"example_id": "custom-0043", "target_text": "Dann habe ich im 2. Monat die Mindesteinkommensgrenze von 3.600 € erreicht."}
+{"example_id": "custom-0044", "target_text": "» Als Paar verdienen wir 1.800 € brutto / Monat."}
+{"example_id": "custom-0045", "target_text": "Dann haben wir im 3. Monat die Mindesteinkommens grenze von 5.400 € erreicht."}
+{"example_id": "custom-0046", "target_text": "Also können wir bereits im 3. Monat Kinderzuschlag beantragen."}
+{"example_id": "custom-0047", "target_text": "Kinderzuschlag wird erst ab dem Monat der Antragstellung bewilligt, nicht rückwirkend."}
+{"example_id": "custom-0048", "target_text": "Welche Unterlagen brauche ich?"}
+{"example_id": "custom-0049", "target_text": "Anschrift, Bankverbindung, Familienstand, Kinder im Haushalt."}
+{"example_id": "custom-0050", "target_text": "Ausführliche Informationen finde ich im Merkblatt zum Kinderzuschlag (KiZ 2)."}
+{"example_id": "custom-0051", "target_text": "Hinweise zum Antrag erhalte ich auf der Kinderzuschlag Startseite der Bundesagentur für Arbeit."}
+{"example_id": "custom-0052", "target_text": "Die Leistungen für Bildung und Teilhabe sind eine finanzielle Unterstützung für Kinder, Jugendliche und junge Erwachsene aus Familien mit geringem Einkommen."}
+{"example_id": "custom-0053", "target_text": "Man sagt auch „Bildungs- und Teilhabepaket“."}
+{"example_id": "custom-0054", "target_text": "Das Geld hilft dabei, an Angeboten in der Schule und in der Freizeit teilzunehmen."}
+{"example_id": "custom-0055", "target_text": "Zuständig ist das Jobcenter bzw. die Stadt- oder Kreisverwaltung."}
+{"example_id": "custom-0056", "target_text": "Bildung und Teilhabe beantragen?"}
+{"example_id": "custom-0057", "target_text": "Bildung und Teilhabe beantragen, wenn ich nicht aus Deutschland komme?"}
+{"example_id": "custom-0058", "target_text": "Ja, wenn ich oder mein Kind die oben genannten Voraussetzungen erfüllen."}
+{"example_id": "custom-0059", "target_text": "» Beispiele: Schulranzen, Sportzeug, Stifte, Füller, Hefte, Bastelmaterial, Taschenrechner und Lernsoftware » Hinweis: Dieser Betrag wird jährlich erhöht."}
+{"example_id": "custom-0060", "target_text": "» Hinweis: Wenn die Schulbücher teurer sind als der pauschale Betrag, dann kann ich beim Jobcenter einen Antrag stellen, damit die tatsächlichen Kosten übernommen werden."}
+{"example_id": "custom-0061", "target_text": "Dafür muss ich dann Nachweise (Rechnungen) vorlegen."}
+{"example_id": "custom-0062", "target_text": "Es kann ein paar Wochen dauern, bis der Antrag bearbeitet ist."}
+{"example_id": "custom-0063", "target_text": "Hinweis: Das Geld für die tatsächlichen Kosten kann erst ausgezahlt werden, wenn die Unterlagen vollständig eingereicht wurden."}
+{"example_id": "custom-0064", "target_text": "So früh wie möglich, sobald ich wenig Geld für die Bildung oder Teilhabe habe."}
+{"example_id": "custom-0065", "target_text": "Sofort, wenn ich Leistungen vom Jobcenter oder Sozialamt beziehe oder wenn ich Kinderzuschlag oder Wohngeld erhalte."}
+{"example_id": "custom-0066", "target_text": "» Für manche Leistungen für Bildung und Teilhabe muss ich beim Jobcenter einen eigenen Antrag stellen."}
+{"example_id": "custom-0067", "target_text": "Für manche Angebote in der Schule und in der Freizeit reicht es, dass ich die Nachweise über die Kosten einreiche."}
+{"example_id": "custom-0068", "target_text": "Am besten informiere ich mich beim Jobcenter vor Ort."}
+{"example_id": "custom-0069", "target_text": "» Hinweis: Wenn die Schulbücher teurer sind als der pauschale Betrag, dann kann ich beim Jobcenter einen Härtefall-Antrag stellen, damit die tatsächlichen Kosten übernommen werden."}
+{"example_id": "custom-0070", "target_text": "Den Antrag muss ich beim Jobcenter abgeben oder mit der Post verschicken."}
+{"example_id": "custom-0071", "target_text": "» Ich finde Informationen und Vordrucke im Internet bei meinem Jobcenter."}
+{"example_id": "custom-0072", "target_text": "» Den ausgefüllten Antrag muss ich an das zuständige Jobcenter schicken."}
+{"example_id": "custom-0073", "target_text": "» Ich stelle den Antrag auf Leistungen für Bildung und Teilhabe bei meiner Stadt- oder Kreisverwaltung."}
+{"example_id": "custom-0074", "target_text": "» Ich finde Informationen und Vordrucke im Internet bei der zuständigen Stadt- oder Kreisverwaltung."}
+{"example_id": "custom-0075", "target_text": "» Ich stelle den Antrag auf Leistungen für Bildung und Teilhabe bei meiner Stadt bzw. Gemeinde."}
+{"example_id": "custom-0076", "target_text": "Welche Unterlagen brauche ich für den Antrag beim Jobcenter?"}
+{"example_id": "custom-0077", "target_text": "Alle Antragsformulare finde ich im Internet bei meinem zuständigen Jobcenter."}
+{"example_id": "custom-0078", "target_text": "Wenn mein Kind in die Schule geht und jünger als 15 Jahre alt ist, ist kein weiterer Nachweis erforderlich."}
+{"example_id": "custom-0079", "target_text": "» Wenn die Schulsachen teurer sind als der Pauschalbetrag, dann kann ich beantragen, dass die tatsächlichen Kosten übernommen werden."}
+{"example_id": "custom-0080", "target_text": "Hinweis: Alle Rechnungen und Belege sollte ich aufbewahren, denn die Behörden dürfen überprüfen, ob ich das Geld für mein Kind richtig verwendet habe."}
+{"example_id": "custom-0081", "target_text": "Alle Antragsformulare finde ich im Internet bei meiner Stadt- oder Kreisverwaltung."}
+{"example_id": "custom-0082", "target_text": "Anschrift, Bankverbindung, Mitgliedschaft im Verein usw."}
+{"example_id": "custom-0083", "target_text": "Ausführliche Informationen finde ich auf der Internetseite „Bildungspaket“ vom Bundesministerium für Arbeit und Soziales (BMAS)."}
+{"example_id": "custom-0084", "target_text": "Das Wohngeld ist eine finanzielle Unterstützung für Menschen mit geringem Einkommen."}
+{"example_id": "custom-0085", "target_text": "Das Geld hilft dabei, die Wohnkosten zu bezahlen."}
+{"example_id": "custom-0086", "target_text": "Zuständig ist die Wohngeldbehörde der Stadt oder Gemeinde, in der die Wohnung liegt."}
+{"example_id": "custom-0087", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB)."}
+{"example_id": "custom-0088", "target_text": "Kann ich Wohngeld beantragen?"}
+{"example_id": "custom-0089", "target_text": "» Ich verdiene mein eigenes Geld."}
+{"example_id": "custom-0090", "target_text": "» Ich beziehe kein Bürgergeld (Leistungen nach dem SGB II) vom Jobcenter."}
+{"example_id": "custom-0091", "target_text": "» Ich beziehe keine Sozialhilfe (Leistungen nach dem SGB XII) vom Sozialamt."}
+{"example_id": "custom-0092", "target_text": "» Wenn ich aus einem EU-Land komme, ist es kein Problem."}
+{"example_id": "custom-0093", "target_text": "» Wenn ich nicht aus einem EU-Land komme, muss ich einen gültigen Aufenthaltstitel vorlegen."}
+{"example_id": "custom-0094", "target_text": "» Vorsicht: Manche Ausländerbehörden entziehen den Aufenthaltstitel, wenn eine Person, die nicht aus einem EU-Land kommt, Wohngeld erhält."}
+{"example_id": "custom-0095", "target_text": "Daher ist es besser, vorher mit der Ausländerbehörde darüber zu sprechen."}
+{"example_id": "custom-0096", "target_text": "Den exakten Betrag teilt mir die Wohngeldbehörde mit."}
+{"example_id": "custom-0097", "target_text": "Der Zuschuss wird in der Regel für 12 Monate bewilligt."}
+{"example_id": "custom-0098", "target_text": "Nachdem ich alle Unterlagen eingereicht habe, kann es noch 6 Wochen dauern, bis der Antrag bearbeitet ist."}
+{"example_id": "custom-0099", "target_text": "Die Auszahlung erfolgt monatlich."}
+{"example_id": "custom-0100", "target_text": "Das Geld kommt zu Beginn des Monats."}
+{"example_id": "custom-0101", "target_text": "So früh wie möglich, sobald ich Arbeit habe."}
+{"example_id": "custom-0102", "target_text": "Wohngeld wird erst ab dem Tag der Antragstellung bewilligt, nicht rückwirkend."}
+{"example_id": "custom-0103", "target_text": "Den ausgefüllten Antrag muss ich bei der Wohngeldbehörde in meiner Kommune abgeben."}
+{"example_id": "custom-0104", "target_text": "Alle Änderungen, die das Wohngeld betreffen, muss ich direkt der Wohngeldbehörde mitteilen."}
+{"example_id": "custom-0105", "target_text": "Anschrift, Bankverbindung, Einkommen (Gehalt, Lohn)."}
+{"example_id": "custom-0106", "target_text": "Ich kann den Wohngeldrechner (Wohngeld-Plus-Rechner) des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB) nutzen und einen ersten Überschlag über die Höhe des Wohngeldes errechnen lassen."}
+{"example_id": "custom-0107", "target_text": "Ich kann den ausführlichen Wohngeldrechner NRW nutzen und herausfinden, ob ich Anspruch auf Wohngeld habe und wie hoch dieser ist."}
+{"example_id": "custom-0108", "target_text": "Hinweis: Beim Wohngeldrechner NRW kann ich nach der Berechnung direkt mit meinen Daten den Online-Antrag stellen."}
+{"example_id": "custom-0109", "target_text": "Ausführliche Informationen finde ich auf der Internetseite des Bundesministeriums für Wohnen, Stadtentwicklung und Bauwesen (BMWSB)."}
+{"example_id": "custom-0110", "target_text": "Informationen und Antragsformulare finde ich auf der Internetseite des Ministeriums für Heimat, Kommunales, Bau und Digitalisierung des Landes Nordrhein-Westfalen (MHKBD NRW)."}
+{"example_id": "custom-0111", "target_text": "Auch dort gibt es Antworten auf häufige Fragen zum Wohngeld."}
+{"example_id": "custom-0112", "target_text": "Der Mindestlohn ist der niedrigste Lohn, der für die Arbeit bezahlt werden muss."}
+{"example_id": "custom-0113", "target_text": "Der Mindestlohn ist gesetzlich geregelt."}
+{"example_id": "custom-0114", "target_text": "Grundsätzlich hat jede*r Arbeitnehmer*in einen Anspruch darauf, dass das Arbeitsentgelt (Lohn) mindestens so hoch ist wie der Mindestlohn."}
+{"example_id": "custom-0115", "target_text": "Der Mindestlohn ist also eine Lohn-Untergrenze."}
+{"example_id": "custom-0116", "target_text": "Es gibt nur sehr wenige Ausnahmen vom allgemeinen gesetzlichen Mindestlohn."}
+{"example_id": "custom-0117", "target_text": "Erste Informationen und Beispiele finde ich auf der Internetseite des Bundesministeriums für Arbeit und Soziales (BMAS)."}
+{"example_id": "custom-0118", "target_text": "Ausführliche Informationen finde ich in der Broschüre des BMAS."}
+{"example_id": "custom-0119", "target_text": "Wie hoch ist der allgemeine Mindestlohn?"}
+{"example_id": "custom-0120", "target_text": "Der allgemeine Mindestlohn beträgt brutto 13,90 € pro Stunde (seit 1. Januar 2026)."}
+{"example_id": "custom-0121", "target_text": "Der gesetzliche Mindestlohn wird in den kommenden Jahren schrittweise weiter erhöht."}
+{"example_id": "custom-0122", "target_text": "Zum 1. Januar 2027 steigt der Mindestlohn auf 14,60 € pro Stunde."}
+{"example_id": "custom-0123", "target_text": "Wie hoch ist der Branchen-Mindestlohn?"}
+{"example_id": "custom-0124", "target_text": "Habe ich ein Recht auf den Mindestlohn?"}
+{"example_id": "custom-0125", "target_text": "» Ich bin Arbeitnehmer*in."}
+{"example_id": "custom-0126", "target_text": "» Ich bin mindestens 18 Jahre alt."}
+{"example_id": "custom-0127", "target_text": "» Ich bin jünger als 18 Jahre alt."}
+{"example_id": "custom-0128", "target_text": "» Ich habe eine abgeschlossene Berufsausbildung."}
+{"example_id": "custom-0129", "target_text": "» Ausnahme 2: Es handelt sich um ein freiwilliges Praktikum mit einer Dauer von maximal 3 Monaten, das ich zur Orientierung bei der Berufs- oder Studienwahl absolviere oder im Rahmen meines Studiums absolviere."}
+{"example_id": "custom-0130", "target_text": "Hinweis: Neben dem Mindestlohn gibt es weitere Mindest-Arbeitsbedingungen."}
+{"example_id": "custom-0131", "target_text": "Welche das sind, erfahre ich auf der Internetseite vom Zoll."}
+{"example_id": "custom-0132", "target_text": "Gilt der Mindestlohn auch, wenn ich nicht aus Deutschland komme?"}
+{"example_id": "custom-0133", "target_text": "Der Mindestlohn gilt für alle Beschäftigten, die in Deutschland arbeiten."}
+{"example_id": "custom-0134", "target_text": "Der Mindestlohn gilt auch, wenn ich im Ausland lebe und grenzüberschreitend in Deutschland arbeite."}
+{"example_id": "custom-0135", "target_text": "Der Mindestlohn gilt unabhängig von der gesamten Stundenzahl, also auch für Aushilfen und Minijobs."}
+{"example_id": "custom-0136", "target_text": "Hinweis: Der Arbeitgeber muss die Arbeitszeiten von Minijobbern dokumentieren und die Dokumente zwei Jahre lang aufbewahren, um sie bei einer Prüfung durch den Zoll vorlegen zu können."}
+{"example_id": "custom-0137", "target_text": "Für wen gilt der Mindestlohn nicht?"}
+{"example_id": "custom-0138", "target_text": "Hinweis: Als langzeitarbeitslos gelten Personen, die mindestens ein Jahr arbeitslos gemeldet sind."}
+{"example_id": "custom-0139", "target_text": "Mein Anspruch auf Zahlung des Mindestlohns ist gesetzlich geschützt."}
+{"example_id": "custom-0140", "target_text": "Das heißt, ein Verzicht ist nicht möglich und anderslautende Vereinbarungen mit meinem Arbeitgeber sind ungültig."}
+{"example_id": "custom-0141", "target_text": "Wenn ich die Vorrausetzungen für den Mindestlohn erfülle, aber mein Arbeitgeber mir weniger bezahlt, dann kann ich meinen Arbeitgeber darauf hinweisen, dass er den Mindestlohn bezahlen muss."}
+{"example_id": "custom-0142", "target_text": "Verstöße gegen das Mindestlohngesetz stellen eine Ordnungswidrigkeit dar."}
+{"example_id": "custom-0143", "target_text": "Dies kann eine Geldbuße von bis zu 500.000 € für den Arbeitgeber nach sich ziehen."}
+{"example_id": "custom-0144", "target_text": "Wenn mein Arbeitgeber trotzdem den Mindestlohn nicht bezahlt, dann kann ich mein Recht vor Gericht durchsetzen, und zwar indem ich eine Lohnzahlungsklage vor dem Arbeitsgericht einreiche."}
+{"example_id": "custom-0145", "target_text": "Diese Klage kann ich auch ohne einen Anwalt einreichen."}
+{"example_id": "custom-0146", "target_text": "Rechtliche Beratung und Unterstützung durch einen Anwalt können sehr hilfreich sein."}
+{"example_id": "custom-0147", "target_text": "Wenn ich eine Arbeits-Rechtsschutzversicherung habe, kann ich Rechtsschutz für die Durchsetzung des Mindestlohns in Anspruch nehmen."}
+{"example_id": "custom-0148", "target_text": "Wenn ich Mitglied in einer Gewerkschaft bin, kann ich gewerkschaftlichen Rechtsschutz für die Durchsetzung des Mindestlohns in Anspruch nehmen."}
+{"example_id": "custom-0149", "target_text": "Für den Anspruch auf Mindestlohn gilt die regelmäßige Verjährungsfrist von 3 Jahren."}
+{"example_id": "custom-0150", "target_text": "Das heißt, innerhalb von 3 Jahren kann ich meinen Anspruch geltend machen und gegebenenfalls Klage einreichen."}
+{"example_id": "custom-0151", "target_text": "Diese Zeit ist gesetzlich geschützt und kann nicht verkürzt werden."}
+{"example_id": "custom-0152", "target_text": "Wer kontrolliert, dass der Mindestlohn gezahlt wird?"}
+{"example_id": "custom-0153", "target_text": "Zuständig für die Kontrolle ist der Zoll, genauer gesagt die Finanzkontrolle Schwarzarbeit (FKS)."}
+{"example_id": "custom-0154", "target_text": "Der Zoll prüft die Einhaltung des allgemeinen Mindestlohns und der speziellen Branchen-Mindestlöhne."}
+{"example_id": "custom-0155", "target_text": "Der Zoll ist außerdem für die Kontrolle von Schwarzarbeit zuständig und prüft, ob der Arbeitgeber die Arbeit ordnungsgemäß bei der Sozialversicherung angemeldet hat."}
+{"example_id": "custom-0156", "target_text": "Wenn ich als Arbeitnehmer*in Sozialleistungen erhalte, dann prüft der Zoll, ob ich dies ordnungsgemäß dem Jobcenter, der Arbeitsagentur bzw. dem Sozialamt mitgeteilt habe."}
+{"example_id": "custom-0157", "target_text": "Der Zoll ist zuständig für die Verfolgung von Rechtsverstößen."}
+{"example_id": "custom-0158", "target_text": "Ein Verstoß gegen die Mitteilungspflicht stellt eine Ordnungswidrigkeit dar."}
+{"example_id": "custom-0159", "target_text": "Dies kann eine Geldbuße von bis zu 5.000 € nach sich ziehen."}
+{"example_id": "custom-0160", "target_text": "Wer absichtlich falsche oder unvollständige Angaben macht oder Änderungen nicht sofort mitteilt und dadurch Leistungen erhält, die ihm nicht zustehen, macht sich wegen Betrug bzw. Erschleichen von Sozialleistungen strafbar."}
+{"example_id": "custom-0161", "target_text": "Das kann mit einer Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft werden."}
+{"example_id": "custom-0162", "target_text": "Ich kann mit dem Mindestlohn-Rechner des BMAS ausrechnen, wie hoch mein Stundenlohn ist."}
+{"example_id": "custom-0163", "target_text": "Wo können sich Arbeitgeber informieren?"}
+{"example_id": "custom-0164", "target_text": "Das Bundesministerium für Arbeit und Soziales (BMAS) informiert Arbeitgeber über ihre Rechten und Pflichten bezüglich des Mindestlohns, zum Beispiel Mindestarbeitsbedingungen, Branchenmindestlöhne und Dokumentationspflichten."}
+{"example_id": "custom-0165", "target_text": "Ausführlichere Informationen finden sich auf der Internetseite vom BMAS und in der Broschüre."}
+{"example_id": "custom-0166", "target_text": "Die Schwarzarbeit bezeichnet eine Arbeit, die nicht ordnungsgemäß angemeldet beziehungsweise versteuert wird."}
+{"example_id": "custom-0167", "target_text": "Zum Beispiel: Wenn der Lohn nicht versteuert wird, die Sozialabgaben nicht gezahlt werden oder die behördlichen Meldepflichten nicht erfüllt werden, dann leisten sowohl derjenige, der die Arbeit beauftragt, als auch derjenige, der die Arbeit ausführt, Schwarzarbeit."}
+{"example_id": "custom-0168", "target_text": "Schwarzarbeit ist verboten; es handelt sich um eine Ordnungswidrigkeit oder sogar eine Straftat."}
+{"example_id": "custom-0169", "target_text": "Zuständig für die Verfolgung von Schwarzarbeit ist der Zoll."}
+{"example_id": "custom-0170", "target_text": "Erste Informationen finde ich im Faltblatt „Der Zoll gegen Schwarzarbeit und illegale Beschäftigung“."}
+{"example_id": "custom-0171", "target_text": "Ausführliche Informationen finde ich auf der Internetseite vom Zoll (Deutsch, English)."}
+{"example_id": "custom-0172", "target_text": "Was genau ist Schwarzarbeit?"}
+{"example_id": "custom-0173", "target_text": "» Der Auftraggeber erfüllt seine sozialversicherungsrechtlichen Melde-, Beitrags- oder Aufzeichnungspflichten nicht."}
+{"example_id": "custom-0174", "target_text": "» Der Auftraggeber und/oder Auftragnehmer erfüllt seine steuerlichen Pflichten nicht."}
+{"example_id": "custom-0175", "target_text": "» Der Auftragnehmer erhält Sozialleistungen und erfüllt seine Mitteilungspflicht gegenüber dem Sozialleistungsträger nicht."}
+{"example_id": "custom-0176", "target_text": "» Der Auftragnehmer ist der erforderlichen gewerberechtlichen Anzeigepflicht nicht nachgekommen oder hat die erforderliche Reisegewerbekarte nicht erworben."}
+{"example_id": "custom-0177", "target_text": "» Der Auftragnehmer betreibt ein zulassungspflichtiges Handwerk als stehendes Gewerbe ohne Eintragung in die Handwerksrolle."}
+{"example_id": "custom-0178", "target_text": "Schwarzarbeit leisten auch Auftragnehmer und Auftraggeber, die eine Dienstleistung oder Werkleistung vortäuschen, um dadurch unrechtmäßig Sozialleistungen zu erhalten."}
+{"example_id": "custom-0179", "target_text": "» Beispiel für eine Dienstleistung: Ein Frisör führt den Auftrag „Haare schneiden“ aus."}
+{"example_id": "custom-0180", "target_text": "» Beispiel für eine Werkleistung: Ein Maler führt den Auftrag „Wand streichen“ aus."}
+{"example_id": "custom-0181", "target_text": "» Arbeiten als Nachbarschaftshilfe oder Selbsthilfe Hinweis: Eine kleine Entschädigung für den Aufwand ist erlaubt."}
+{"example_id": "custom-0182", "target_text": "» Der Auftraggeber beschäftigt unerlaubt eine*n Ausländer*in, zum Beispiel bei fehlender Aufenthaltserlaubnis."}
+{"example_id": "custom-0183", "target_text": "» Der Auftragnehmer ist ein*e Ausländer*in und übt die Erwerbstätigkeit ohne Erlaubnis aus, zum Beispiel bei fehlender Arbeitserlaubnis."}
+{"example_id": "custom-0184", "target_text": "» Der Auftraggeber beschäftigt Personen ohne die erforderliche Erlaubnis nach dem Arbeitnehmerüberlassungsgesetz bzw. nach dem Gesetz zur Sicherung von Arbeitnehmerrechten in der Fleischwirtschaft."}
+{"example_id": "custom-0185", "target_text": "» Der Auftraggeber beschäftigt Personen, ohne die Arbeitsbedingungen zu erfüllen, die das Mindestlohngesetz, das Arbeitnehmer-Entsendegesetz oder das Arbeitnehmerüberlassungsgesetz vorschreiben."}
+{"example_id": "custom-0186", "target_text": "» Der Auftraggeber beschäftigt Personen zu ausbeuterischen Arbeitsbedingungen."}
+{"example_id": "custom-0187", "target_text": "Sowohl dem Auftraggeber als auch dem Auftragnehmer drohen Geldbußen bis zu 500.000 € und Freiheitsstrafe bis zu 10 Jahren."}
+{"example_id": "custom-0188", "target_text": "Schwarzarbeit ist nicht versichert."}
+{"example_id": "custom-0189", "target_text": "Wenn es bei der Arbeit zu einem Unfall kommt, ist der Arbeitnehmer nicht durch die gesetzliche Unfallversicherung finanziell abgesichert."}
+{"example_id": "custom-0190", "target_text": "Der Zoll ist für die Kontrolle von Schwarzarbeit zuständig und prüft, ob der Arbeitgeber die Arbeit ordnungsgemäß bei der Sozialversicherung angemeldet hat."}
+{"example_id": "custom-0191", "target_text": "Der Zoll prüft außerdem die Einhaltung des allgemeinen Mindestlohns und der speziellen Branchen-Mindestlöhne."}
+{"example_id": "custom-0192", "target_text": "Sie sind erst kürzlich in Deutschland angekommen und leben jetzt in Münster."}
+{"example_id": "custom-0193", "target_text": "Das Gesundheitsamt möchte Ihnen nachfolgend wichtige Hinweise und Tipps für einen gesunden Start in einem neuen Land geben."}
+{"example_id": "custom-0194", "target_text": "Diese Broschüre gibt es in den Sprachen Deutsch, Arabisch, Englisch, Französisch, Kurdisch, Persisch (Farsi), Russisch und Türkisch."}
+{"example_id": "custom-0195", "target_text": "Über Hinweise zu notwendigen Änderungen oder Ergänzungen dieses Infoblattes freuen wir uns."}
+{"example_id": "custom-0196", "target_text": "Achten Sie auf einen Mindestabstand von 1,5 Metern zu anderen Personen."}
+{"example_id": "custom-0197", "target_text": "» Niesen oder husten Sie in die Armbeuge oder in ein Taschentuch – und entsorgen Sie das Taschentuch anschließend in einem Mülleimer."}
+{"example_id": "custom-0198", "target_text": "» Vermeiden Sie es, mit den Händen Mund, Augen oder Nase zu berühren."}
+{"example_id": "custom-0199", "target_text": "vor dem Anlegen und nach dem Ablegen der Mund-Nasen-Bedeckung."}
+{"example_id": "custom-0200", "target_text": "» dort, wo es vorgeschrieben ist, » generell, wenn Sie Krankheitszeichen haben und das Haus verlassen müssen, » wenn der Mindestabstand von 1,5 Metern nicht eingehalten werden kann."}
+{"example_id": "custom-0201", "target_text": "Wenn Sie sich krank fühlen und zum Doktor wollen, können Sie zu einer Praxis für Allgemeinmedizin oder Allgemeine Innere Medizin gehen (auch Hausarztpraxis genannt)."}
+{"example_id": "custom-0202", "target_text": "In Deutschland ist es nicht üblich, außerhalb eines Notfalls in ein Krankenhaus zu gehen."}
+{"example_id": "custom-0203", "target_text": "Sie können Ihre Arztpraxis frei wählen."}
+{"example_id": "custom-0204", "target_text": "Legen Sie bitte in der Praxis Ihre elektronische Gesundheitskarte vor."}
+{"example_id": "custom-0205", "target_text": "Wenn es medizinisch notwendig ist, werden Sie zu einem Spezialisten (= Facharzt/ Fachärztin) weitergeschickt („überwiesen“)."}
+{"example_id": "custom-0206", "target_text": "» die elektronische Gesundheitskarte von Ihrer Krankenkasse oder Sie bringen einen Nachweis über Ihren Krankenversicherungsschutz aus Ihrem Herkunftsland (EU) mit."}
+{"example_id": "custom-0207", "target_text": "» einen Dolmetscher/Übersetzer, wenn Sie noch nicht genug Deutsch sprechen."}
+{"example_id": "custom-0208", "target_text": "Alle nach dem Asylbewerberleistungsgesetz berechtigten Flüchtlinge erhalten die elektronische Gesundheitskarte der Techniker Krankenkasse (TK), die für die ersten 18 Monate des Aufenthaltes in Deutschland gültig ist."}
+{"example_id": "custom-0209", "target_text": "Nach 18 Monaten Aufenthalt im Bundesgebiet können Flüchtlinge eine „gesetzliche Krankenversicherung“ wählen."}
+{"example_id": "custom-0210", "target_text": "Von dieser Krankenkasse erhalten sie dann eine neue Gesundheitskarte/Versichertenkarte."}
+{"example_id": "custom-0211", "target_text": "Diese gilt nur für die Person, für die sie ausgestellt ist."}
+{"example_id": "custom-0212", "target_text": "Wenn Sie die Gesundheitskarte in der Arztpraxis vorlegen, rechnet der Arzt die Behandlung direkt mit der Krankenkasse ab."}
+{"example_id": "custom-0213", "target_text": "Das Sozialamt erstattet der Krankenkasse die entstehenden Kosten und bleibt damit letztlich der Kostenträger."}
+{"example_id": "custom-0214", "target_text": "Eine Arztpraxis hat feste Sprechzeiten, zu denen sie für Patientinnen und Patienten geöffnet ist."}
+{"example_id": "custom-0215", "target_text": "Vereinbaren Sie am besten einen Termin für Ihren Besuch beim Arzt oder bei der Ärztin, damit Sie nicht lange warten müssen."}
+{"example_id": "custom-0216", "target_text": "Sagen Sie den Termin rechtzeitig ab, wenn Sie doch nicht zum Doktor gehen können!"}
+{"example_id": "custom-0217", "target_text": "Hinweis: Kosten für eine Taxifahrt werden nur erstattet, wenn der Arzt/die Ärztin sie verordnet hat."}
+{"example_id": "custom-0218", "target_text": "Damit die Ärztin oder der Arzt Sie gut behandeln kann, braucht sie oder er Informationen » über frühere Krankheiten » über Ihre Medikation » über aktuelle Beschwerden."}
+{"example_id": "custom-0219", "target_text": "Bitte bringen Sie zu jedem Arztbesuch neben der Gesundheitskarte die Dokumente mit, die Auskunft über Ihre Gesundheit geben (z.B. Impfausweis, Dokumentationsbogen „Erstgespräch zur Erfassung der gesundheitlichen Situation“ mit der Sozialarbeiterin oder dem Sozialarbeiter aus der Flüchtlingsunterkunft, soweit vorhanden medizinische Berichte)."}
+{"example_id": "custom-0220", "target_text": "Wenn Sie selbst nicht so gut Deutsch sprechen, nehmen Sie jemanden mit, der oder die dolmetschen kann, zum Beispiel eine Mitbewohnerin oder einen Mitbewohner, ein Familienmitglied oder einen Freund oder eine Freundin."}
+{"example_id": "custom-0221", "target_text": "Nur in Ausnahmefällen können Dolmetscherkosten mit vorheriger Zustimmung vom Sozialamt übernommen werden."}
+{"example_id": "custom-0222", "target_text": "Damit Sie wirklich wieder gesund werden, nutzen Sie bitte die Kontrolltermine, die Ihnen der Arzt oder die Ärztin anbietet."}
+{"example_id": "custom-0223", "target_text": "Hinweis: Damit Sie alle wichtigen Dokumente stets bei sich haben, könnten Sie sie sicherheitshalber zusätzlich mit Ihrem Smartphone fotografieren!"}
+{"example_id": "custom-0224", "target_text": "Vielleicht bekommen Sie vom Arzt/von der Ärztin » ein Rezept für Medikamente oder für Heil- und Hilfsmittel » eine Einweisung ins Krankenhaus DAS REZEPT Wenn Sie Medikamente brauchen, bekommen Sie vom Arzt ein rosafarbenes Rezept, auf dem die Handelsnamen der Medikamente aufgeführt sind."}
+{"example_id": "custom-0225", "target_text": "Mit diesem Rezept können Sie die Medikamente in einer Apotheke abholen."}
+{"example_id": "custom-0226", "target_text": "Es gibt aber auch Befreiungen von der Zuzahlung (zum Beispiel für Kinder und Asylbewerber/-innen)."}
+{"example_id": "custom-0227", "target_text": "Hierzu berät Sie die Krankenkasse und stellt ggf. einen „Befreiungsausweis“ aus."}
+{"example_id": "custom-0228", "target_text": "Legen Sie diesen Ausweis in der Arztpraxis bzw. in der Apotheke vor."}
+{"example_id": "custom-0229", "target_text": "Am Abend, in der Nacht und am Wochenende haben nur bestimmte Apotheken geöffnet (Apotheken-Notdienst)."}
+{"example_id": "custom-0230", "target_text": "Es gibt auch Rezepte für Heil- und Hilfsmittel."}
+{"example_id": "custom-0231", "target_text": "Heilmittel sind z. B. Physiotherapie und Logopädie und Hilfsmittel sind z. B. Brillen und Gehhilfen."}
+{"example_id": "custom-0232", "target_text": "Auch hier müssen Sie eventuell etwas zuzahlen."}
+{"example_id": "custom-0233", "target_text": "Fragen zur möglichen Befreiung von Zuzahlungen klären Sie bitte mit Ihrer Krankenkasse."}
+{"example_id": "custom-0234", "target_text": "Das Rezept gilt nur für den Patienten oder die Patientin, für den/die es die Ärztin oder der Arzt ausgestellt hat."}
+{"example_id": "custom-0235", "target_text": "» Nehmen Sie das Medikament so lange und in der Dosierung wie die Ärztin/der Arzt es verschrieben hat."}
+{"example_id": "custom-0236", "target_text": "Auch wenn Sie sich schon wieder besser fühlen, kann die Krankheit sonst noch einmal schlimmer werden."}
+{"example_id": "custom-0237", "target_text": "» Medikamente für Erwachsene sind nicht für Kinder geeignet."}
+{"example_id": "custom-0238", "target_text": "» Bewahren Sie Medikamente so auf, dass Kinder sie nicht erreichen können."}
+{"example_id": "custom-0239", "target_text": "Wenn Ihr Arzt oder Ihre Ärztin eine Krankenhausbehandlung für erforderlich hält, werden Sie von ihm oder ihr eine „Krankenhauseinweisung“ bekommen."}
+{"example_id": "custom-0240", "target_text": "Medizinisch notwendige Krankenhausbehandlungen werden von Ihrer Krankenkasse bezahlt."}
+{"example_id": "custom-0241", "target_text": "Bei einer plötzlich erforderlichen Krankenhausbehandlung, z. B. bei einer beginnenden Geburt, können Sie direkt ins Krankenhaus gehen."}
+{"example_id": "custom-0242", "target_text": "Am Abend, in der Nacht und am Wochenende sind Arztpraxen geschlossen."}
+{"example_id": "custom-0243", "target_text": "Falls Ihre Deutschkenntnisse zum Telefonieren nicht ausreichen, bitten Sie jemanden um Hilfe."}
+{"example_id": "custom-0244", "target_text": "Telefon: 112 oder direkt zu einem Krankenhaus gehen."}
+{"example_id": "custom-0245", "target_text": "Der Rettungsdienst kann mit einem Krankenwagen innerhalb kürzester Zeit bei Ihnen sein."}
+{"example_id": "custom-0246", "target_text": "Flucht nach Erlebnissen wie Krieg oder Terror bedeutet für viele Menschen, dass ihre bisherige Welt und die ihrer Familie in die Brüche gegangen ist."}
+{"example_id": "custom-0247", "target_text": "Bei der seelischen Verarbeitung der Erlebnisse brauchen viele Kinder und Jugendliche professionelle Unterstützung."}
+{"example_id": "custom-0248", "target_text": "Schwangere können sich kostenlos bei einer Frauenärztin/einem Frauenarzt (= Gynäkologin/Gynäkologe) oder einer Hebamme untersuchen lassen."}
+{"example_id": "custom-0249", "target_text": "Nutzen Sie diese Vorsorgemöglichkeit auch schon am Anfang der Schwangerschaft."}
+{"example_id": "custom-0250", "target_text": "Nach der Geburt können Sie sich und Ihrem Baby von einer Hebamme helfen lassen und bei gesundheitlichen Problemen einen Kinderarzt oder eine Kinderärztin aufsuchen."}
+{"example_id": "custom-0251", "target_text": "Wenn Sie Leistungen vom Sozialamt oder Jobcenter beziehen, informieren Sie das Sozialamt bzw. Jobcenter bitte schnellstmöglich über die Geburt, damit auch für Ihr Kind die Kostenübernahme gesichert ist."}
+{"example_id": "custom-0252", "target_text": "Auf der Internetseite der Kassenärztlichen Vereinigung gibt es die Möglichkeit, eine passende Arztpraxis zu suchen."}
+{"example_id": "custom-0253", "target_text": "Die beste Ernährung für Ihr Baby ist die Muttermilch."}
+{"example_id": "custom-0254", "target_text": "Die Beratung ist kostenlos und kann auf Wunsch anonym erfolgen."}
+{"example_id": "custom-0255", "target_text": "Bei Bedarf können Sie sich von einer Sprach- und Kulturmittlerin dolmetschen und unterstützen lassen."}
+{"example_id": "custom-0256", "target_text": "kinder-und-jugendgesundheit/ beratungsstelle-fruehe-hilfen.html Damit Ihr Kind gesund aufwächst, sollte es regelmäßig untersucht werden – auch wenn es nicht krank ist."}
+{"example_id": "custom-0257", "target_text": "Die Untersuchungen und Impfungen sind kostenlos und werden im ersten Lebensjahr häufiger angeboten (U1-U5) und dann immer zum Geburtstag (U6-U9)."}
+{"example_id": "custom-0258", "target_text": "So wird bis zum Schulalter kontrolliert, ob sich die Knochen, die Muskeln, die Organe und die Fähigkeiten altersentsprechend entwickeln."}
+{"example_id": "custom-0259", "target_text": "Um bestimmte Krankheiten zu vermeiden, werden die Kinder auch kostenlos geimpft."}
+{"example_id": "custom-0260", "target_text": "Die durchgeführten Impfungen werden in einem Impfausweis dokumentiert."}
+{"example_id": "custom-0261", "target_text": "Dieser muss zu jedem Arztbesuch mitgebracht werden."}
+{"example_id": "custom-0262", "target_text": "Fragen Sie den Kinderarzt oder die Kinderärztin, sie beraten Sie gern über Untersuchungen und Impfungen."}
+{"example_id": "custom-0263", "target_text": "Es gibt Momente, da haben Eltern Zweifel, ob sich ihr Kind normal entwickelt – weil es zum Beispiel zu spät oder zu wenig spricht, sich anders als Gleichaltrige bewegt, nicht zuhört, unruhig ist, wenig spielt, kaum auf Ansprache oder Anlächeln reagiert oder auch dem Lerntempo im Kindergarten oder in der Schule nicht gewachsen ist."}
+{"example_id": "custom-0264", "target_text": "Man kann nach Fachrichtungen, Schwerpunkten, Erreichbarkeit und Barrierefreiheit suchen oder auch nach den Sprachen, die in der Praxis gesprochen werden."}
+{"example_id": "custom-0265", "target_text": "Es gibt im Internet einen umfangreichen Gesundheitswegweiser des Bundesministeriums für Gesundheit in Zusammenarbeit mit dem Ethno-Medizinischen Zentrum e. V. in 14 Sprachen: Arabisch, Deutsch, Englisch, Farsi/Persisch, Französisch, Italienisch, Kurdisch, Paschtu, Polnisch, Russisch, Bosnisch/ Serbisch/Kroatisch, Spanisch, Türkisch."}
+{"example_id": "custom-0266", "target_text": "Das Kommunale Integrationszentrum verwaltet zudem einen Pool an ehrenamtlichen Sprachmittlerinnen und Sprachmittlern, die bei niedrigschwelligen Beratungsgesprächen im Gesundheitsbereich mehrsprachige Unterstützung leisten."}
+{"example_id": "custom-0267", "target_text": "Die Beratungsstelle muss die Sprachmittlung anfordern."}

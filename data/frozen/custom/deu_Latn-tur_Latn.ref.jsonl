@@ -1,551 +1,267 @@
-{"example_id": "custom-0001", "target_text": "Çocuk parası, devlet tarafından çocuğun asgari geçimini sağlamak için gerekli olan meblağ tutarında ödenir."}
-{"example_id": "custom-0002", "target_text": "Asgari geçimin sağlanması için gerekli olan meblağ, çocuğun bakımı ve yetiştirilmesi veya eğitimi ile ilgili ihtiyaçlarını da kapsar."}
-{"example_id": "custom-0003", "target_text": "Bu ihtiyaçlar için gerekli olmadığı takdirde, çocuk parası aileye yardım etme amacı taşır."}
-{"example_id": "custom-0004", "target_text": "Çocuk parası alabilmek için Aile Kasasına başvurulur ve ödemeyi bu kurum yapar."}
-{"example_id": "custom-0005", "target_text": "Çocuğun asgari geçimi ebeveynlerin gelir vergisinden muaf tutulur."}
-{"example_id": "custom-0006", "target_text": "Çocuk parası bu bağlamda bir vergi avantajıdır."}
-{"example_id": "custom-0007", "target_text": "Vergi dairesi, gelir vergisi beyannamesi verildikten sonra sonradan avantajlılık incelemesi gerçekleştirir."}
-{"example_id": "custom-0008", "target_text": "Vergi avantajı çocuk parası ödemesi olarak veya çocuk indirimi ile mi yapılacağı hesaplanır."}
-{"example_id": "custom-0009", "target_text": "Bu sözlükte önemli terimler özet olarak açıklanmıştır."}
-{"example_id": "custom-0010", "target_text": "Sadece çocuk parası ve çocuk zammı ödeme tarihlerini mi öğrenmek istiyorsunuz?"}
-{"example_id": "custom-0011", "target_text": "Aile kasası bu numarayı hak sahibinden sorar, verilmediği takdirde gerekli durumda kendisi tespit eder."}
-{"example_id": "custom-0012", "target_text": "Avrupa Birliği/Avrupa Ekonomik Bölgesine üye devletler ve İsviçre vatandaşları Aşağıdaki koşullar İsviçre vatandaşları ve hukuki durumları Avrupa Birliği’nin Serbest Dolaşım Yasası’nca düzenlenmiş eden yabancı uyruklu vatandaşlar ve Avrupa Ekonomik Bölgesi (EWR) veya Avrupa Birliği (EU) üye ülkelerinin serbest dolaşım hakkına sahip olan vatandaşları çocuk parası alabilirler."}
-{"example_id": "custom-0013", "target_text": "1 Şubat 2020 tarihinde İngiltere AB'den ayrıldı."}
-{"example_id": "custom-0014", "target_text": "İsviçre yukarıda açıklanan gruplardan hiçbirine ait değildir fakat başvuru ve çocuk parası ödeme sürecinde dikkate alınır."}
-{"example_id": "custom-0015", "target_text": "Bu devletlerin vatandaşları ilgili devletler üstü ve uluslararası sözleşmeler bazında Almanya’da ilgili sözleşme kapsamında işçi olarak sayılır."}
-{"example_id": "custom-0016", "target_text": "Yerleşim izninin veya ikametgâh belgesinin bir kopyasını sunmanız halinde, ön yüzün sağ üst ve sağ alt tarafındaki ve arka yüzdeki numara kombinasyonları veri koruma nedenleriyle karartılabilir."}
-{"example_id": "custom-0017", "target_text": "Gerekli olmayan göz rengi veya boy uzunluğu bilgilerini de karalayabilirsiniz."}
-{"example_id": "custom-0018", "target_text": "Yurtdışında (özellikle AB'de) çalışanlar için özel düzenlemeler ve bildirim yükümlülükleri geçerlidir."}
-{"example_id": "custom-0019", "target_text": "Federal Çocuk Parası Yasası’na (BKGG) göre çocuk parası alma hakkı Yurtdışında ikamet eden ve Almanya’da mutlak gelir vergisine tabi tutulmayan kişi, Federal Çocuk Parası Yasası’na göre sosyal yardım olarak çocuk parası alabilir."}
-{"example_id": "custom-0020", "target_text": "Eğer anne ve babalardan birinin Gelir Vergisi Kanunu’na göre ve diğerinin Federal Çocuk Parası Yasası’na göre çocuk parası alma hakkı mevcut ise, bu durumda Gelir Vergisi Kanunu’na göre çocuk parası alma hakkına sahip olana öncelik tanınır."}
-{"example_id": "custom-0021", "target_text": "Çocuk parası, ikametgâhı veya mutat ikametgâhı Almanya'da veya Avrupa Ekonomik Bölgesi'ne üye bir ülkede veya İsviçre’de olan çocuklar için ödenir."}
-{"example_id": "custom-0022", "target_text": "Haneye bakım için aldığı çocuklar aynı kendi çocukları gibi aileye ait olmalıdır."}
-{"example_id": "custom-0023", "target_text": "Bakıcı ebeveynleri dışında öz anne ve babalarıyla artık bir himaye ve bakım ilişkisi olmamalıdır."}
-{"example_id": "custom-0024", "target_text": "Çocuğun sadece hafta içi günlük şekilde bakımı veya değişik günlerde bakan kişinin ve anne-babalarının yanında kalması, bu çocuğun haneye alındığına dair esas teşkil etmez."}
-{"example_id": "custom-0025", "target_text": "Bu durumda Federal Çocuk Parası Yasası’na göre çocuk parası ödenir."}
-{"example_id": "custom-0026", "target_text": "Kimlik belirleme vergi kimlik numarası ile gerçekleşir."}
-{"example_id": "custom-0027", "target_text": "Çocuk reşit olduktan sonra (18nci yaşını doldurduktan sonra) çocuk parası sadece belirli koşullarda 21nci veya 25nci yaşına kadar ödenir."}
-{"example_id": "custom-0028", "target_text": "İş Ajansı'nda iş arayan olarak kayıtlı çocuk dar kapsamlı işte çalışıyorsa çocuk parası almaya devam eder."}
-{"example_id": "custom-0029", "target_text": "Bir çocuk meslek eğitimine devam ettiği sürece 25nci yaşını dolduruncaya kadar çocuk parası ödenir."}
-{"example_id": "custom-0030", "target_text": "Eğitim kursları, belirli bir hedef mesleğe yönlendirmelidir ve arzu edilen mesleğin icrası için gerekli, faydalı ve uygun bilgilerin, becerilerin ve deneyimlerin kazanılmasını sağlamalıdır."}
-{"example_id": "custom-0031", "target_text": "Çocuğun eğitimi hastalık nedeniyle geçici olarak kesintiye uğramak zorunda kalırsa, hastalık altı aydan uzun sürmediği ve doktor hastalığın muhtemel bitiş tarihini belgelediği sürece çocuk parası genellikle ödenmeye devam eder."}
-{"example_id": "custom-0032", "target_text": "Annelik izni süreleri bittikten sonra meslek eğitimine çocuk bakımı için ara verileceğinde (örneğin ebeveynlik izni) Aile Kasası’na bu durumla ilgili derhal bilgi verilmelidir."}
-{"example_id": "custom-0033", "target_text": "Çocuk parası ödemesi genel eğitim veren okula giden çocuklarda en geç son sınıfı tamamladıktan sonra kesilir."}
-{"example_id": "custom-0034", "target_text": "İşletmede alınan meslek eğitimi veya üniversite eğitiminde çocuk parası ödemesi, çocuğa bitirme sınavı sonucunun resmi yazı ile bildirildiği ay kesilir."}
-{"example_id": "custom-0035", "target_text": "Çocuk parası ödemesi eğitim sözleşmesi daha uzun bir süre için yapılmış olması veya çocuğun mezuniyet sınavından sonra (meslek) yüksek okulunda kaydının devam etmesi halinde de kesilir."}
-{"example_id": "custom-0036", "target_text": "Çocuk, Almanya'daki bir iş bulma kurumunun mesleki rehberlik hizmetinde veya Temel Geçim Yardımı (Sosyal Kanun Kitabı’nın İkinci Kitabı [SGB II] uyarınca iş arayanlara yönelik temel geçim yardımı) sorumlu başka bir yardım kurumunda (örneğin bir iş bulma merkezinde) resmi olarak danışmanlık arayan veya bir eğitim yeri veya bir eğitim tedbiri için başvuran kişi olarak listelenmiştir."}
-{"example_id": "custom-0037", "target_text": "Çocuğa zaten meslek eğitim yeri için kabul cevabı gelmiştir, ancak meslek eğitimine gecikmeli olarak, örneğin işletmedeki eğitim yılının başında başlayacaktır."}
-{"example_id": "custom-0038", "target_text": "Bu durumda çocuğun, somut başvuru niyetinin olduğuna dair Aile Kasası'na yazılı bir açıklama göndermesi gerekir."}
-{"example_id": "custom-0039", "target_text": "Çocuğun niyet yazısı Aile Kasası'nın eline geçtiği andan itibaren çocuk parası alma hakkı doğar."}
-{"example_id": "custom-0040", "target_text": "Bu nedenle gönüllü hizmette bir yer alabilmek için verilen uğraşı meslek eğitim yeri arayan bir çocuğun göz önünde bulundurulmasını gerektirmemektedir (Bakınız 4.3)."}
-{"example_id": "custom-0041", "target_text": "Genel eğitim veren bir okula gitmek bu anlamda ilk eğitimin tamamlanmış olması anlamına gelmez."}
-{"example_id": "custom-0042", "target_text": "Hem bir meslek eğitimi hem de bir yüksek öğrenim düzenli bir mesleki eğitim kursunda (çıraklık yılları, sömestr, ara sınavlar) yapılmalıdır ve bunlar genellikle bir devlet sınavı veya devlet tarafından resmen tanınan bir sınav ile bitirilir."}
-{"example_id": "custom-0043", "target_text": "Bir çocuğa bir mesleği icra etme imkanını vermeleri halinde, yapılan ilk meslek eğitimi veya ilk yüksek öğrenim, esas itibariyle bitirilmiş sayılır."}
-{"example_id": "custom-0044", "target_text": "Burada eğitim konusu iş ilişkisinin temeli olmalıdır."}
-{"example_id": "custom-0045", "target_text": "Sosyal Yasa Dördüncü Kitabının Madde 8 ve 8a'da açıklanan dar kapsamlı işler (örneğin 603 Euro işleri)."}
-{"example_id": "custom-0046", "target_text": "Haftada 20 saati aşan ve sadece geçici olarak yapılan işler."}
-{"example_id": "custom-0047", "target_text": "Lütfen bu gibi durumlarda Aile Kasanız'a başvurun."}
-{"example_id": "custom-0048", "target_text": "Çocuğun engellilik durumu 25 yaşını doldurmadan önce başlamış olması gerekir ve bu belgelenmelidir."}
-{"example_id": "custom-0049", "target_text": "Zorunlu ihtiyaçlar genel ihtiyaç ve engelliliğe bağlı ek ihtiyaçtan oluşur."}
-{"example_id": "custom-0050", "target_text": "Engelliliğe bağlı ek ihtiyaç örneğin yurda yerleştirme masrafları, ödenen bakım parası miktarında bakım ihtiyacı, Sosyal Yasa Onikinci Bölümü gereğince yapılan ödemeler veya daha yüksek tutarlar ibraz edilmediğinde engelli insanlar için götürü meblağlardan oluşur."}
-{"example_id": "custom-0051", "target_text": "Gelir Vergisi Kanunu’nun 2. maddesinin 1. fıkrasına göre vergiye tabi bütün gelirler, özellikle kendi işinden veya bağımlı olarak çalışılan bir işten elde edilen gelirler ve sermaye gelirler."}
-{"example_id": "custom-0052", "target_text": "Tanıtım masrafları ve işletme masrafları çıkarıldıktan sonra vergiye tabi kazançlar „gelir“ olarak geçer."}
-{"example_id": "custom-0053", "target_text": "Örneğin Sosyal Yasa İkinci, Üçüncü, Dokuzuncu ve Onikinci Bölümü gereğince vergiden muaf bütün gelirler ile Ebeveyn Parası ve Ebeveyn İzni Yasası gereğince yapılan ödemeler, bakım sigortası ödemeleri (bakım parası), yarı veya tam yatılı yerleştirmelerde topluma kazandırma yardımı, yol masrafları için üçüncü şahıs tarafından yapılan ek ödemeler."}
-{"example_id": "custom-0054", "target_text": "Vergiden muaf gelirlerin toplamından yıllık 180 € miktarında götürü masraf çıkarılır."}
-{"example_id": "custom-0055", "target_text": "Çocuğun zorunlu ihtiyaçları kendi maddi imkanlarını aştığı takdirde ancak çocuk parası alma hakkı mevcuttur."}
-{"example_id": "custom-0056", "target_text": "Çocuk eğer anne baba ile birlikte ortak hanede yaşıyorsa anne baba, hak sahipliği tayini vasıtasıyla aralarında anlaşarak ortak hanelerinde yaşayan çocukları için kimin çocuk parasını alacağına karar verebilirler (hak sahibi)."}
-{"example_id": "custom-0057", "target_text": "Bunun için, dilekçe formunun sonunda bulunan bununla ilgili beyanname kullanılabilir."}
-{"example_id": "custom-0058", "target_text": "Ebeveynlerin anlaşamaması nedeniyle hak tayininin yapılamadığı durumlarda taraflar, Sulh Mahkemesinin Aile Mahkemesine öncelikli çocuk parası hak sahibi tayini yapılması için başvuruda bulunabilirler."}
-{"example_id": "custom-0059", "target_text": "Çocuk parasının ödenmesinde haklı çıkarı olan herkes bu başvuruyu yapabilir."}
-{"example_id": "custom-0060", "target_text": "Eğer hak sahibinin veya başka bir kişinin bir çocuk için anılan ödemelerden birini alma hakkı bulunuyorsa, bu durumda Alman çocuk parası alma hakkı ortadan kalkar."}
-{"example_id": "custom-0061", "target_text": "Çocuk parası için daima yazılı olarak başvurulması gerekir."}
-{"example_id": "custom-0062", "target_text": "Bunun için bir çocuk parası başvuru formu bulunmaktadır."}
-{"example_id": "custom-0063", "target_text": "Her çocuk için, çocuk parası başvurusu yapılırken \"Çocuk eki\" doldurulmalıdır."}
-{"example_id": "custom-0064", "target_text": "Başvuru formunu buradan online olarak doldurabilirsiniz."}
-{"example_id": "custom-0065", "target_text": "BundID tarafından kimlik tespiti yapıldıktan sona girilen verileriniz nihayet elektronik olarak ve şifrelenmiş biçimde aile yardımları ofisine aktarılacaktır."}
-{"example_id": "custom-0066", "target_text": "Aile Kasası, başvuru sürecinde sizi nasıl destekler?"}
-{"example_id": "custom-0067", "target_text": "Başka kişi veya kurum hak sahibi olmaz."}
-{"example_id": "custom-0068", "target_text": "Hangi Aile Kasası yetkilidir?"}
-{"example_id": "custom-0069", "target_text": "Sizin için yetkili Aile Kasası, yetkili olduğu bölgede oturduğunuz veya olağan ikametgahınızın bulunduğu yerden sorumlu olan Aile Kasası'dır."}
-{"example_id": "custom-0070", "target_text": "Dilekçedeki belirli beyanları kanıtlamak zorundasınız."}
-{"example_id": "custom-0071", "target_text": "Böylece çocuk parasının fazladan ödenmesi önlenir."}
-{"example_id": "custom-0072", "target_text": "Hasta veya engelli bir çocuk için çocuk yardımının kanıtı olduğu durumlar dışında aynı şey, ilke olarak sağlıkla ilgili bilgiler için de geçerlidir."}
-{"example_id": "custom-0073", "target_text": "Aile Kasası profili kullanarak Aile Kasası ile kalıcı bir dijital iletişim kanalı oluşturabilirsiniz."}
-{"example_id": "custom-0074", "target_text": "Tarafınızdan ibraz edilen kağıt belgelerin elektronik ortama aktarılır."}
-{"example_id": "custom-0075", "target_text": "Çocuk parası için talepte bulunduysanız, Gelir Vergisi Kanunu’nun (EStG) 68. maddesinin 1. fıkrasına göre bildirim yükümlülüğünüz bulunur (aynı zamanda: İşbirliği yükümlülüğü)."}
-{"example_id": "custom-0076", "target_text": "Bu tür değişiklikleri diğer resmi makamlara (örneğin belediyeye, nüfus dairesine veya vergi dairesine), İş Ajansı’nın başka bir servisine veya işvereninizin ya da işveren kurumunuzun yapılan bildirimler yeterli değildir."}
-{"example_id": "custom-0077", "target_text": "Değişiklikleri çocuk parası dilekçenizle ilgili bir kararın henüz verilmemiş olması halinde de bildirmek zorundasınız."}
-{"example_id": "custom-0078", "target_text": "Aile Kasası profilindeki posta kutusuyla, Aile Kasası ile kolay ve güvenli bir şekilde dijital iletişim kurabilirsiniz."}
-{"example_id": "custom-0079", "target_text": "Bu formu online olarak www.familienkasse.de sayfasından indirip yazdırabilirsiniz."}
-{"example_id": "custom-0080", "target_text": "Hangi değişiklikleri Aile Kasasına bildirmek zorundasınız?"}
-{"example_id": "custom-0081", "target_text": "Ayrıca para cezasına çarptırılır veya hakkınızda cezai takibat başlatılır."}
-{"example_id": "custom-0082", "target_text": "Karar içinde çocuk parası ödemesi ile ilgili önemli bilgiler bulunur."}
-{"example_id": "custom-0083", "target_text": "Eğer Aile Kasanız’ın kararını kabul etmiyorsanız karara itiraz (Gelir Vergisi Kanununa göre ödenen çocuk parası durumunda) veya protesto (Federal Çocuk Parası Yasası’na göre çocuk parası durumunda) edebilirsiniz."}
-{"example_id": "custom-0084", "target_text": "Aile Kasasının kararına nasıl itiraz edebilirim? – En İyisi Dijital Olarak!!"}
-{"example_id": "custom-0085", "target_text": "VEYA eServices “Einspruch einlegen“ ve “Widerspruch einlegen“ hizmetlerimizi kullanın."}
-{"example_id": "custom-0086", "target_text": "Aile Kasasının bu kararına karşı itiraz ederek Maliye Mahkemesinde dava açabilirsiniz."}
-{"example_id": "custom-0087", "target_text": "Haksız yere çocuk parası aldığınız takdirde, buna sebep olup olmadığınıza bakılmaksızın geri ödemek zorundasınız."}
-{"example_id": "custom-0088", "target_text": "Bu demektir ki, haksız yere ödenen çocuk parası geri ödeninceye kadar almakta olduğunuz çocuk parasını kesinti yapılarak (en fazla yarısı kesilir) alacaksınız."}
-{"example_id": "custom-0089", "target_text": "İtiraz etmenize rağmen toplam geri ödeme tutarını önce ödemeniz gerekir."}
-{"example_id": "custom-0090", "target_text": "Ayrıca çocuk parasının uygun miktarda ödenip ödenmediği de inceler."}
-{"example_id": "custom-0091", "target_text": "Çocuk parası hakkının incelemesinde size gerektiği zamanda bir soru kağıdı gönderilir veya bir talep yazısı ile hangi bilgilerin veya kanıtlayıcı belgelerin gerekli olduğu bildirilir."}
-{"example_id": "custom-0092", "target_text": "Bir değişikliğin çocuk parası alma hakkınıza etkisi olup olmadığını tam bilmiyorsanız, lütfen Aile Kasanız’a danışınız."}
-{"example_id": "custom-0093", "target_text": "Ödeme tarihi çocuk parası numarasının (son rakam) son rakamına göredir."}
-{"example_id": "custom-0094", "target_text": "Çocuk parası hak sahibinin banka hesabına havale edilir."}
-{"example_id": "custom-0095", "target_text": "Çocuk parası hak sahibi, çocuk parası başvurusunda bu banka hesabını bildirmelidir."}
-{"example_id": "custom-0096", "target_text": "Hak sahibi çocuğunun geçimini sağlamadığı takdirde, Aile Kasası bu çocuğa düşen çocuk parasını istek üzerine çocuğun gerçek anlamda geçimini sağlayan kişiye veya bir resmi daireye ödeyebilir."}
-{"example_id": "custom-0097", "target_text": "Bu işlem bölünme olarak tanımlanır."}
-{"example_id": "custom-0098", "target_text": "Eğer hak sahibinin ödediği nafaka miktarı çocuğun payına düşen çocuk parası miktarının altında kalıyorsa, çocuk parası bölünebilir."}
-{"example_id": "custom-0099", "target_text": "Bu durum hesabı hacizden koruma olarak tanımlanır."}
-{"example_id": "custom-0100", "target_text": "Lütfen bu gibi durumlarda Aile Kasanız'a başvurun."}
-{"example_id": "custom-0101", "target_text": "Bu bağlamda işlemler için gerekli olan kişisel verileriniz Federal İş Ajansı’nın Aile Kasası tarafından elektronik ortamda kaydedilir, mekanik işlenir ve üçüncü şahısların erişiminden korunur."}
-{"example_id": "custom-0102", "target_text": "Çocuk parası dosyaları genellikle çocuk parası ödemesi sona erdikten sonra 6 yıl boyunca saklanır."}
-{"example_id": "custom-0103", "target_text": "Çocuğun yaşam için ne kadar paraya ihtiyaç duyduğu."}
-{"example_id": "custom-0104", "target_text": "Çocuk parası alma hakkını engelleyen işte çalışma Eğer çocuk haftada 20 saatten fazla çalışıyorsa ve bu nedenle çocuk parası alamıyorsa."}
-{"example_id": "custom-0105", "target_text": "Çocuk parası alma hakkını engellemeyen işte çalışma Eğer çocuk çalışırsa ve aynı zamanda çocuk parası da alırsa."}
-{"example_id": "custom-0106", "target_text": "Engellilik resmi daire veya doktor tarafından belgelenir."}
-{"example_id": "custom-0107", "target_text": "Çocuğun geçimini ebeveynler değil de başka bir kişi veya sosyal yardım kurumu sağladığında bunların çocuk parasını almak için haklı çıkarı bulunur ve çocuk parasını alabilir."}
-{"example_id": "custom-0108", "target_text": "İleride meslekte çalışmasını sağlamak için çocuğu mesleğe hazırlayan eğitim."}
-{"example_id": "custom-0109", "target_text": "BundID size online müracaatlarınızı (Örn. Bir online dekont ile) tespit etmenizi ve bunları imzalama olanağı sunmaktadır."}
-{"example_id": "custom-0110", "target_text": "Kendi kazandığı paranın devlete vergi olarak ödeyeceği matrah."}
-{"example_id": "custom-0111", "target_text": "Bu gelirler örneğin çalışma ücreti, faiz geliri, kendi işletmesinden elde edilen kar veya kira geliri gibi gelirlerdir."}
-{"example_id": "custom-0112", "target_text": "Aile Kasasının verdiği kararı kabul etmediğinizde itiraz etme olanağınız bulunur."}
-{"example_id": "custom-0113", "target_text": "Bunu sadece ebeveynlik zamanında çok fazla geliri olmayanlar alabilir."}
-{"example_id": "custom-0114", "target_text": "Çocuk doğumundan sonra ebeveynlerin gönüllü bir şekilde çalışmaya gitmediği bir dönem, zira ağırlıklı olarak çocukla ilgilenmelerinden dolayı maaş elde edemezler."}
-{"example_id": "custom-0115", "target_text": "Para kazanarak yapılan iş."}
-{"example_id": "custom-0116", "target_text": "Avrupa Birliği (AB) ve Avrupa Ticaret Birliği (EFTA) tarafından üye ülkelerinin kendi aralarında serbest ticaret yapmasını düzenleyen anlaşma."}
-{"example_id": "custom-0117", "target_text": "Buna geçim, bakı ve eğitim masrafları dahildir."}
-{"example_id": "custom-0118", "target_text": "Federal İş Ajansı’nın çevrimiçi hesabındaki Aile Kasası profiliniz, Aile Kasası’na dijital erişiminizi sağlar."}
-{"example_id": "custom-0119", "target_text": "Aile Kasasının bir kişinin çocuk parası alıp almayacağına dair verdiği karar."}
-{"example_id": "custom-0120", "target_text": "serbest dolaşım hakkına sahip yabancı uyruklu vatandaşlar Almanya'da çalışma ve yaşama izni bulunan AB üyesi ülke vatandaşları."}
-{"example_id": "custom-0121", "target_text": "Ayda 603 €‘dan fazla kazanç elde edilmeyen bir iş."}
-{"example_id": "custom-0122", "target_text": "Birlik vatandaşlarının genel serbest dolaşımını düzenleyen kanun AB üyesi ülke vatandaşlarının Almanya'da çalışma ve yaşamasına izin veren kanun."}
-{"example_id": "custom-0123", "target_text": "Kesintisiz olarak altı aydan fazla bir yerde yaşama."}
-{"example_id": "custom-0124", "target_text": "Çocuklu memurların aldığı para, örneğin aile zammı, çocuk yükseltme meblağı."}
-{"example_id": "custom-0125", "target_text": "Bu durumda kararı hakim verecektir."}
-{"example_id": "custom-0126", "target_text": "Borcunuz olsa dahi daima banka hesabında (aylık) bir asgari tutarın kalmasını sağlar."}
-{"example_id": "custom-0127", "target_text": "Örneğin çocuk evden taşındığında veya eğitimine devam etmediğinde."}
-{"example_id": "custom-0128", "target_text": "Eğer iki kişi (örneğin baba ve anne) çocuk parası alabilir olduğunda kimin alacağını düzenleyen kural vardır."}
-{"example_id": "custom-0129", "target_text": "Çocuk parasını almayan kişi önceliği olmayan hak sahibi olarak tanımlanır."}
-{"example_id": "custom-0130", "target_text": "kamu hizmeti aynı zamanda: Devlet hizmeti."}
-{"example_id": "custom-0131", "target_text": "Borcunu ödemediği için kişinin çocuk parasının alınması."}
-{"example_id": "custom-0132", "target_text": "Aile Kasasının çocuk parasını geri ödemeniz gerektiğini açıklayan yazı."}
-{"example_id": "custom-0133", "target_text": "Örneğin çocuk parası, ebeveyn parası, sosyal para gibi devletten alınan vergye tabi olmayan paralar."}
-{"example_id": "custom-0134", "target_text": "Federal Merkezi Vergi Dairesinden (BZSt) bu numara Almanya’da herkese doğumdan sonra otomatik olarak verilmektedir."}
-{"example_id": "custom-0135", "target_text": "Bu numarayla Aile Kasası daima tam olarak hangi şahsın hangi çocuklar için çocuk parasını aldığını bilir hiç kimse karıştırılmaz."}
-{"example_id": "custom-0136", "target_text": "Yüksek okul veya üniversiteye gitme."}
-{"example_id": "custom-0137", "target_text": "Fazla ödenen çocuk parası."}
-{"example_id": "custom-0138", "target_text": "kısıtlamasız gelir vergisi ödeme yükümlülüğü Kazandığı her gelirden devlete bir bölümünü ödeme yükümlülüğü."}
-{"example_id": "custom-0139", "target_text": "Birlikte yaşadığı insanı bakmak veya kendi kendine bakabilmesi için başka bir kişiye para verme gibi yükümlülükler."}
-{"example_id": "custom-0140", "target_text": "Örneğin ebeveynler çocukları için bunu yapar."}
-{"example_id": "custom-0141", "target_text": "Çocuk 18 yaşına girdiğinde reşit olur."}
-{"example_id": "custom-0142", "target_text": "Eğer iki kişi çocuk parası alabilir olduğunda kimin alacağını kanun belirler."}
-{"example_id": "custom-0143", "target_text": "Bu genellikle baba veya annedir, bazen de büyük anne veya babadır."}
-{"example_id": "custom-0144", "target_text": "Boşanmış ebeveynlerde çocuğun bazen babada bazen de annede kalmasını düzenleyen model."}
-{"example_id": "custom-0145", "target_text": "Almanya'da gönüllü olarak ve para kazanmadan yurtdışında herkese yardım etmeye yönelik bir işte çalışma."}
-{"example_id": "custom-0146", "target_text": "Bu durumda beyanınız yazılır, kayda alınır ve sadece imzalamanız gerekir."}
-{"example_id": "custom-0147", "target_text": "Çocuk zammı (KiZ) Federal hükümetin az geliri olan ebeveynler için verdiği sosyal hizmettir."}
-{"example_id": "custom-0148", "target_text": "Bu azami tutara, çocuklar için çocuk başına aylık 25 Euro tutarında acil ek ödeme dahildir."}
-{"example_id": "custom-0149", "target_text": "Çocuk zammı, çocuk parası ile birlikte ödenir."}
-{"example_id": "custom-0150", "target_text": "Çocuk desteği, aileler için bir yardımdır."}
-{"example_id": "custom-0151", "target_text": "Çocuk zammını, kendisine yetecek kadar para kazanan fakat ailesine yetmeyecek veya ucu ucuna yetecek kadar kazancı olan ebeveynler alabilir."}
-{"example_id": "custom-0152", "target_text": "Barınma masrafları özellikle yüksek olduğunda veya evde birden fazla çocuk yaşadığında orta gelir gruplarına gelinceye dek azaltılmış çocuk zammı yapılabilir."}
-{"example_id": "custom-0153", "target_text": "KiZ, 1 Ocak 2025'ten itibaren çocuk başına aylık 297 Euro'ya kadar çıkmaktadır."}
-{"example_id": "custom-0154", "target_text": "Geliriniz ve mal varlığınız, ayrıca çocuğunuzun geliri, çocuk zammından kısmi olarak düşülür ve çocuk zammının miktarını azaltır."}
-{"example_id": "custom-0155", "target_text": "Çocuk zammı 6 ay için verilir."}
-{"example_id": "custom-0156", "target_text": "Ayrıca kreşler için ödenen ücretten muaf tutulabilirsiniz."}
-{"example_id": "custom-0157", "target_text": "Çocuğunuz bir üniversiteye başlarsa, 1.000 Euro tutarında bir öğrenim başlangıç yardımı talep edebilir."}
-{"example_id": "custom-0158", "target_text": "www.familienkasse.de veya www.kinderzuschlag.de Bu internet adresinde çocuk zammı alıp alamayacağınızı kontrol edebileceğiniz “Çocuk Zammı Kılavuzu”na da ulaşabilirsiniz."}
-{"example_id": "custom-0159", "target_text": "Cevabını bulamadığınız başka sorularınız olması halinde, arzu ettiğiniz bilgiyi aile kasanız size memnuniyetle verecektir."}
-{"example_id": "custom-0160", "target_text": "Telefonla bilgi almak istediğinizde lütfen çocuk parası numaranızı daima hazır bulundurunuz!"}
-{"example_id": "custom-0161", "target_text": "Aylık geliriniz (örneğin çalışmalarınız için aldığınız brüt maaş, işsizlik parası, hastalık parası) taban sınırına ulaşmışsa çocuk zammını alabilirsiniz."}
-{"example_id": "custom-0162", "target_text": "Bu taban sınır çift ebeveynler için 900 Euro, tek ebeveynler içinse 600 Euro'dur."}
-{"example_id": "custom-0163", "target_text": "Konut parası, çocuk parası ve çocuk zammı bu hesapta dikkate alınmaz."}
-{"example_id": "custom-0164", "target_text": "Başvuru tarihinden önceki son altı ayın gelir durumu dikkate alınarak asgari gelir sınırıyla ilgili karar verilir ve gelirin ortalama miktarı belirlenir (hesaplama dönemi)."}
-{"example_id": "custom-0165", "target_text": "Eğer siz ve eşiniz/partneriniz hesaplama dönemi içinde yalnızca Temel Geçim Yardımı (Sosyal Kanun Kitabı’nın İkinci Kitabı [SGB II] uyarınca iş arayanlara yönelik temel geçim yardımı), sosyal yardım veya sığınmacılar için verilen yardımlar aldıysanız ve başka bir gelir elde etmediyseniz, çocuk desteğinden yararlanamazsınız."}
-{"example_id": "custom-0166", "target_text": "Geliriniz, çocuk parası, güncel barınma yardımı, çocuk zammıyla Sosyal Güvenlik Kanunu İkinci Kitabı (SGB II) doğrultusunda tüm ailenin ihtiyaçları sağlanabiliyorsa genellikle çocuk zammı alabilirsiniz."}
-{"example_id": "custom-0167", "target_text": "Bunun dışında SGB II’ye göre yardım için iş bulma merkezlerine başvurabilirsiniz."}
-{"example_id": "custom-0168", "target_text": "Ailenizin ihtiyaçlarını karşılayabileceğiniz bir geliriniz olsa bile, yine de bazı durumlarda azaltılmış çocuk zammı alabilirsiniz."}
-{"example_id": "custom-0169", "target_text": "Aile Kasanızdan daha fazla bilgi alabilirsiniz."}
-{"example_id": "custom-0170", "target_text": "Kira bedellerinin belirlenmesinde, konutun kiralanmış olması durumunda başvuru ayındaki koşullar geçerlidir."}
-{"example_id": "custom-0171", "target_text": "Temel kira, yan giderler ve ısınma masrafları dikkate alınır."}
-{"example_id": "custom-0172", "target_text": "Kendi mülkünüz varsa, onay tarihinden önceki takvim yılındaki aylık masraflardan ortalama bir değer hesaplanır."}
-{"example_id": "custom-0173", "target_text": "Sosyal Yasa II hükümlerine göre Çocuk parası hakedişi ebeveynlerin temel ihtiyaçları olan ebeveyn 506 Euro Eşi 506 Euro + Sosyal Yasa II hükümlerine göre çocukların temel ihtiyaçları Çocuk, 16 yaşında 471 Euro Çocuk, 11 yaşında 390 Euro + Konut maliyeti 900 Euro = Toplam ihtiyaç 2.773 Euro Ebeveynlerin aylık brüt gelirleri 2.700 Euro."}
-{"example_id": "custom-0174", "target_text": "Ayrıca iki çocuk için ayda toplam 518 Euro çocuk parası ve 450 Euro tutarında barınma yardımı alıyorlar."}
-{"example_id": "custom-0175", "target_text": "Böylece ailenin ayda ellerine 2.568 Euro geçiyor (1.600 Euro + 518 Euro çocuk parası ve 450 Euro barınma yardımı)."}
-{"example_id": "custom-0176", "target_text": "594 Euro tutarında çocuk zammı ile ailenin toplam geliri 3.162 Euro oluyor (2.568 Euro + 594 Euro) ve ihtiyaçlarını 2.773 Euro ile karşılayabiliyorlar."}
-{"example_id": "custom-0177", "target_text": "Bunun sonucunda SGB II’ye göre yardım hükmü yoktur, bu da SGB II’ye göre bir yardıma muhtaçlık olmadığını gösterir."}
-{"example_id": "custom-0178", "target_text": "Aile, çocuk zammı talebinde bulunabilir."}
-{"example_id": "custom-0179", "target_text": "Örnek 2: Aile, ihtiyaçlarını çocuk zammı ile sağlayamayabilir Örnek 1'deki gibi, ancak ebeveynlerin brüt geliri 1.300 Euro'dur."}
-{"example_id": "custom-0180", "target_text": "Ailenin aylık geliri çocuk parası (518 Euro) ve konut parası (800 Euro) ile birlikte sadece 2.018 Euro'dur."}
-{"example_id": "custom-0181", "target_text": "Çocuk zammı ödense bile toplam gelir (2.018 Euro + 594 Euro = 2.612 Euro), aylık 2.773 Euro'luk toplam ihtiyacı karşılamaya yetmezdi."}
-{"example_id": "custom-0182", "target_text": "Bu aile, çocuk zammı ve konut parası talep etmek yerine Jobcenter'de Sosyal Yasa II kapsamındaki ödemeleri talep etmelidir."}
-{"example_id": "custom-0183", "target_text": "SGB II’ye göre herhangi bir yardım almıyorsanız ve henüz başvuruda da bulunmadıysanız bunun yerine bir çocuk zammı alabilirsiniz."}
-{"example_id": "custom-0184", "target_text": "Çocuk zammını genişletilmiş erişim ile almanız için işten sağlanan gelir, çocuk zammı ve varsa barınma yardımı toplamının, ailenizin ihtiyaçlarını sağlamak için gereken tutardan en fazla 100 Euro eksik olması koşulu vardır."}
-{"example_id": "custom-0185", "target_text": "Örnek: Çocuk zammı için genişletilmiş erişim 1.3’teki örnek 1 gibi, ebeveynlerin brüt geliri ancak 1.800 Euro’dur."}
-{"example_id": "custom-0186", "target_text": "Ailenin aylık geliri çocuk parası (518 Euro) ve barınma yardımı (600 Euro) ile birlikte sadece 2.148 Euro'dur."}
-{"example_id": "custom-0187", "target_text": "Çocuk zammı ödense bile toplam gelir (2.148 Euro + 594 Euro = 2.742 Euro), aylık 2.773 Euro'luk toplam ihtiyacı karşılamaya yetmezdi."}
-{"example_id": "custom-0188", "target_text": "Ancak burada, ailenin ihtiyaçlarını karşılamak ve SGB II’ye göre yardıma muhtaçlık durumuna girmemek için sadece 31 Euro eksik olduğu için aile, genişletilmiş erişim yoluyla çocuk zammına başvurabilir."}
-{"example_id": "custom-0189", "target_text": "Eğer Sosyal Güvenlik Yasası II (SGB II) yardımı almak istemiyorsanız ve çocuk zammını genişletilmiş erişim üzerinden almak için dilekçe verdiğinizde, örneğin radyo televizyon katkı payından muaf tutulma gibi bazı avantajlar elde etme hakkınız bulunmaz."}
-{"example_id": "custom-0190", "target_text": "Aile Kasanız genişletilmiş erişim konusunda size memnuniyetle yardımcı olacaktır."}
-{"example_id": "custom-0191", "target_text": "Gelir ve mal varlığı çocuk zammını nasıl etkiler?"}
-{"example_id": "custom-0192", "target_text": "Geliriniz ve mal varlığınız ve çocuğunuzun geliri, çocuk zammında farklı oranda düşülür ve çocuk zammının miktarı azalır."}
-{"example_id": "custom-0193", "target_text": "Tam oran çocuk zammından düşülmez yalnızca %45’i düşülür."}
-{"example_id": "custom-0194", "target_text": "Örnek: Çocuk zammından nafaka ücretinin düşürülmesi Çocuk ayda 300 Euro nafaka alıyor."}
-{"example_id": "custom-0195", "target_text": "Bunun yüzde 45'i, yani 135 Euro, 297 Euro olan çocuk zammı hesaplaması için değerlendirmeye alınır."}
-{"example_id": "custom-0196", "target_text": "Bu durumda en fazla 162 Euro çocuk zammı ödenir."}
-{"example_id": "custom-0197", "target_text": "Çocuğun gelirine; işten gelen gelir, diğer ebeveynin söz konusu çocuk için nafaka ödemelerinin yanı sıra Nafaka Avans Yasası’na göre yardımlar da dahildir."}
-{"example_id": "custom-0198", "target_text": "Ailedeki diğer çocuklar göz önünde tutulmaz ve ebeveynlerin gelirlerine dahil edilmez."}
-{"example_id": "custom-0199", "target_text": "Aylık kira bedeli 900 Euro tutmaktadır."}
-{"example_id": "custom-0200", "target_text": "Annenin aylık brüt kazancı 750 Euro."}
-{"example_id": "custom-0201", "target_text": "Dikkate alınması gereken gelir 330 Euro'dur."}
-{"example_id": "custom-0202", "target_text": "Ayrıca aylık 500 Euro tutarında bir barınma yardımı alırlar."}
-{"example_id": "custom-0203", "target_text": "Dikkate alınması gereken ebeveyn gelir tutarı 1.915 Euro, (Baba 1.585 Euro, Anne 330 Euro) ihtiyaçlarını karşılamak için gerekli 1.570 Euro tutarından daha fazla."}
-{"example_id": "custom-0204", "target_text": "Sosyal Yasa II'ye göre ebeveynlerin temel ihtiyacı Anne 506 Euro Baba 506 Euro + Ebeveynleri konut masrafının payı 900 Euro kiranın %62'ü 558 Euro = Ebeveynleri toplam ihtiyacı 1.570 Euro 345 Euro tutarındaki artan miktar bu nedenle üç çocuk için çocuk zammından düşülmelidir."}
-{"example_id": "custom-0205", "target_text": "Gelir, çalışılan işten elde edildiği için yalnızca %45 düşülür."}
-{"example_id": "custom-0206", "target_text": "Aylık kira bedeli 800 Euro."}
-{"example_id": "custom-0207", "target_text": "Babanın aylık brüt kazancı 3.300 Euro."}
-{"example_id": "custom-0208", "target_text": "Dikkate alınması gereken gelir 2.100 Euro'dur."}
-{"example_id": "custom-0209", "target_text": "Sosyal Yasa II'ye göre ebeveynlerin temel ihtiyacı Anne 506 Euro Baba 506 Euro + Ebeveynleri konut masrafının payı 800 Euro kiranın %83'ü 664 Euro = Ebeveynleri toplam ihtiyacı 1.676 Euro 424 Euro tutarındaki artan miktar, bu nedenle çocuk zammından düşülmelidir."}
-{"example_id": "custom-0210", "target_text": "Bu, 190,80 Euro’nun (424 Euro’nun %45’i) 297 Euro tutarındaki çocuk zammından düşülmesi ve aileye 106 Euro'ya yuvarlanan tutarında çocuk zammı ödenmesi anlamına gelir."}
-{"example_id": "custom-0211", "target_text": "Dikkate alınacak mal varlığı aylık çocuk zammı tutarından daha düşükse bu tutar çocuk zammının ilk ödendiği ay düşülür."}
-{"example_id": "custom-0212", "target_text": "Sonraki aydan itibaren bu mal varlığı harcandı diye kabul edilerek çocuk zammı mal varlığı değerlendirmeye alınmadan ödenecektir."}
-{"example_id": "custom-0213", "target_text": "Dikkate alınacak mal varlığı aylık çocuk zammı tutarından daha yüksekse, çocuk zammı hakkı iptal edilir."}
-{"example_id": "custom-0214", "target_text": "Mal varlığı harcandığı zaman tekrar çocuk zammı başvurusu yapılabilir."}
-{"example_id": "custom-0215", "target_text": "Gelir ve mal varlığı olarak neler dikkate alınır?"}
-{"example_id": "custom-0216", "target_text": "Çocuk zammı hesaplanırken gelir olarak dikkat edilmesi gereken hususlar SGB II'ye göre belirlenir."}
-{"example_id": "custom-0217", "target_text": "Hesaplamadan çeşitli muafiyet ödemeleri de çıkarılır."}
-{"example_id": "custom-0218", "target_text": "Çocuk zammı hesaplanırken “dikkate alınması gereken gelir” SGB II’ye göre tüm kalem ve muafiyet ödemelerinin çıkarılmasından sonra daimi gelir anlamına gelir."}
-{"example_id": "custom-0219", "target_text": "Çocuk parası, barınma yardımı, çocuk zammı ve SGB II’ye göre yardımlar çocuk zammının hesaplanmasında dikkate alınmaz."}
-{"example_id": "custom-0220", "target_text": "Gelir, esas itibariyle para ve parasal değer olarak elde edilen bütün gelirlerdir."}
-{"example_id": "custom-0221", "target_text": "Ebeveyn parası (Basis-Elterngeld) alma hakkı bulunanlar için 300 Euro’ya aylık kadar ebeveyn parası muaf meblağı, veya çocuğun doğumundan önce çalışmış olan ve ebeveyn parası (ElterngeldPlus) almak 150 Euro aylık ebeveyn parası muafiyet miktarı."}
-{"example_id": "custom-0222", "target_text": "Değerlendirilebilen tüm mal ve eşyalar mal varlığı olarak dikkate alınır."}
-{"example_id": "custom-0223", "target_text": "Bunlar öncelikle nakit para, örneğin değerli hisse senetleri gibi tasarruf mevduatları ve yapı mevduat ve tasarruf hesapları ile konut ve diğer taşınmazlardır."}
-{"example_id": "custom-0224", "target_text": "Mal varlıkları hakkında bilgi vermeniz yalnızca mal varlığınızın önemli olması halinde gereklidir."}
-{"example_id": "custom-0225", "target_text": "Çocuk zammı 6 ay için onaylanır (tahsis dönemi)."}
-{"example_id": "custom-0226", "target_text": "Tahsis dönemi çocuk zammı başvurusunda bulunduğunuz ayda başlar."}
-{"example_id": "custom-0227", "target_text": "Çocuk zammı dilekçesi 15 Ocak 2026’de verilir."}
-{"example_id": "custom-0228", "target_text": "Çocuk zammı Ocak 2026 - Haziran 2026 dönemi için onaylanır."}
-{"example_id": "custom-0229", "target_text": "Tahsis döneminde meydana gelen değişikliklerin bildirilmesi Onay döneminde, gelirinizde veya barınma masraflarınızda bir değişiklik olursa bu durum çocuk zammında bir değişiklik yaratmayacağı için Aile Kasanıza bildirmeniz gerekmez."}
-{"example_id": "custom-0230", "target_text": "Ancak hanenize veya hanenizden birisi taşınır veya yeni bir çocuk doğarsa verilmiş olan onaya bir etkisi olacaktır."}
-{"example_id": "custom-0231", "target_text": "Finansal şartlarınız artık çocuk zammı ailenizin ihtiyaçlarını sağlamak için yetmeyecek kadar kötüleştiyse SGB II’ye Jobcenter’a göre tamamlayıcı yardımlara başvurmak mümkündür."}
-{"example_id": "custom-0232", "target_text": "Çocuk zammı kime ödenir?"}
-{"example_id": "custom-0233", "target_text": "Aynı çocuk için sadece bir kişi çocuk zammı alabilir."}
-{"example_id": "custom-0234", "target_text": "Bu meblağ, çocuk yardımı alan ebeveyne ödenir."}
-{"example_id": "custom-0235", "target_text": "Çocuk zammını alabilmek için ne yapmak gerekir?"}
-{"example_id": "custom-0236", "target_text": "Çocuk desteğine genellikle yazılı olarak başvurulmalıdır."}
-{"example_id": "custom-0237", "target_text": "Çocuk desteği başvurusunu, www.kiz-digital.de adresinden çevrimiçi olarak da yapabilirsiniz."}
-{"example_id": "custom-0238", "target_text": "Eğer bir Bund-ID'ye sahipseniz, çevrimiçi başvuruyu yazdırmanıza gerek yoktur; başvurunuzu imzasız olarak doğrudan Aile Kasası'na iletebilirsiniz."}
-{"example_id": "custom-0239", "target_text": "Bund-ID, tüm çevrimiçi başvurularınız için kimlik doğrulaması yapabileceğiniz merkezi bir hesap sunar (örneğin, çevrimiçi kimlik kartı ile)."}
-{"example_id": "custom-0240", "target_text": "Çevrimiçi başvuru formunu, kişisel bilgilerinizi girerek önceden doldurabilirsiniz."}
-{"example_id": "custom-0241", "target_text": "Bu, zaman kazandırır, güvenlidir ve yazım hatalarından kaçınmanızı sağlar."}
-{"example_id": "custom-0242", "target_text": "Bund-ID ile kimlik doğrulaması yapmadan başvuru yapıyorsanız, başvuruyu yazdırıp imzalamanız ve Aile Kasası'na teslim etmeniz gerekmektedir."}
-{"example_id": "custom-0243", "target_text": "Dilekçenizi mümkün olduğu kadar erken verin, zira dilekçe verilmeden önceki aylar için çocuk zammı alamazsınız."}
-{"example_id": "custom-0244", "target_text": "Çocuk zammı bağlandıktan sonra bu zammın devamı için, her tahsis dönemi sonunda yeni bir dilekçe verilmelidir."}
-{"example_id": "custom-0245", "target_text": "Tüm beyanlar, kural olarak uygun belgelerle kanıtlanmalıdır."}
-{"example_id": "custom-0246", "target_text": "Tam olarak hangi belgelerin gerekli olduğunu çocuk zammı dilekçe formunda belirtilmiştir."}
-{"example_id": "custom-0247", "target_text": "Bir önceki dilekçenizde belirttiğiniz koşullarda önemli bir değişiklik olmadığında tam bir dilekçe yerine kısa bir dilekçe verme olanağınız da bulunur."}
-{"example_id": "custom-0248", "target_text": "Kısa dilekçe verdiğinizde çocuk zammı, önceden verilen mevcut bilgiler ışığında hesaplanır ve durumunuzu ispat etmek için herhangi bir evrak vermeniz gerekmez."}
-{"example_id": "custom-0249", "target_text": "Dosyanız, Federal Çalışma Ajansı Aile Kasaları tarafından elektronik ortamda saklanır."}
-{"example_id": "custom-0250", "target_text": "Tarafınızdan ibraz edilen kağıt belgelerin elektronik ortama aktarıldıktan kısa bir süre sonra imha edileceğini lütfen dikkate alınız."}
-{"example_id": "custom-0251", "target_text": "Bu sebepten dolayı mümkün olduğu kadar gerekli kanıtların/belgelerin orijinal belgelerini değil, fotokopilerini ibraz ediniz."}
-{"example_id": "custom-0252", "target_text": "Aile Kasanıza ne bildirmeniz gerekir?"}
-{"example_id": "custom-0253", "target_text": "Çocuk zammı talep etmişseniz veya alıyorsanız, Federal İş Ajansı Aile Kasasına ödemelere etkisi olabilecek bütün değişiklikleri derhal bildirmek zorundasınız."}
-{"example_id": "custom-0254", "target_text": "Değişiklikleri başka bir makama veya başka bir kuruma bildirmeniz yeterli değildir."}
-{"example_id": "custom-0255", "target_text": "Kişisel durumunuzda (adres, banka bilgileri) bir değişiklik olursa, lütfen Aile Kasanıza da haber verin."}
-{"example_id": "custom-0256", "target_text": "Değişikliklerinizi Aile Kasasına doğrudan çevrimiçi olarak adresinden \"Aile Kasasına Bildirim\" işlevi aracılığıyla bildirebilirsiniz."}
-{"example_id": "custom-0257", "target_text": "İlgili, kanıtları da online olarak yükleyip aktarabilirsiniz."}
-{"example_id": "custom-0258", "target_text": "Meydana gelen değişklikleri geç bildirir veya hiç bildirmezseniz, haksız olarak almış olduğunuz çok parası zammını geriye ödemek mecburiyetindesiniz."}
-{"example_id": "custom-0259", "target_text": "Ayrıca bir para cezası ve ceza takibatına uğrayacağınızı da göz önünde bulundurmalısınız."}
-{"example_id": "custom-0260", "target_text": "Bir değişikliğin çocuk zammını etkileyip etkilemeyeceğini tam olarak bilmiyorsanız lütfen aile kasanıza sorunuz."}
-{"example_id": "custom-0261", "target_text": "Eğer çocuk desteği alıyorsanız, çocuklarınız için eğitim ve katılım yardımları alabilirsiniz."}
-{"example_id": "custom-0262", "target_text": "Bu ödemeler için ilgili yerel şubede başvuruda bulunmak gerekir."}
-{"example_id": "custom-0263", "target_text": "Eğitim ve sosyal katılım yardımları ile ilgili ayrıntılı bilgileri yetkili mercilerden edinebilirsiniz."}
-{"example_id": "custom-0264", "target_text": "030 221 911 003 telefon numarası altında Vatandaş telefonuna \"Eğitim paketi\" konusunda Pazartesi dem perşembeye kadar saat 8:00 ile 17:00 ve Cuma günler saat 8.00 ile 12:00 arasında ulaşılabilmektedir."}
-{"example_id": "custom-0265", "target_text": "Çocuk yardımı alıyorsanız, KiTa (kreş) ücretlerinden muafiyet talep edebilirsiniz."}
-{"example_id": "custom-0266", "target_text": "Muafiyet ile ilgili bilgileri ilgili çocuk hizmetleri dairesinden alabilirsiniz."}
-{"example_id": "custom-0267", "target_text": "Başvuru için belirlenen kısa süreli son başvuru tarihine dikkat ediniz."}
-{"example_id": "custom-0268", "target_text": "Aile Kasası’na yaptığınız tüm başvurular, sosyal sır ve veri koruma yasalarına tabidir."}
-{"example_id": "custom-0269", "target_text": "Bu, diğer kuruluşlara verilerinizin yalnızca bu kuruluşların görevlerini yerine getirmeleri için gerekli olduğunda ve yasal olarak mümkün olduğunda aktarılacağı anlamına gelir."}
-{"example_id": "custom-0270", "target_text": "İşleme için gerekli olan kişisel verileriniz, Aile Kasası tarafından elektronik ortamda saklanır, işlenir ve üçüncü şahısların erişimine karşı korunur."}
-{"example_id": "custom-0271", "target_text": "Özellikle, başvuru belgelerinizde özel kişisel veri kategorilerini (Avrupa Birliği Veri Koruma Yönetmeliği (DSGVO) 9. Maddesi) gizli tutmaya dikkat edin."}
-{"example_id": "custom-0272", "target_text": "Belgelerde yer alan etnik köken, siyasi görüşler, dini ve felsefi inançlar, sendika üyeliği, sağlık durumu veya cinsellik gibi özel türde kişisel veriler gizlenmelidir."}
-{"example_id": "custom-0273", "target_text": "Çocuk yardımı başvurusu için, hamile bir kadının beklenen doğum tarihi gibi bilgiler gereklidir."}
-{"example_id": "custom-0274", "target_text": "Ancak, bu belgelerdeki diğer sağlık verileri gizlenebilir."}
-{"example_id": "custom-0275", "target_text": "Özel ihtiyaçları olan beslenme için ek ihtiyaçların dikkate alınması amacıyla, muayene eden doktordan gizlilik yükümlülüğüne tabi verilerin toplanması gereklidir."}
-{"example_id": "custom-0276", "target_text": "Gizlilik yükümlülüğünden muafiyet beyanını vermeniz isteğe bağlıdır."}
-{"example_id": "custom-0277", "target_text": "Hesap özetlerinde görevlerin yerine getirilmesi için gerekli olmayan belirli işlemlerin gizlenmesine de dikkat edilmelidir."}
-{"example_id": "custom-0278", "target_text": "Gelirler, hesap özetlerinde karalanamaz."}
-{"example_id": "custom-0279", "target_text": "Çünkü Aile Kasası, para girişlerini inceleyerek bunların gelir olarak ödenen yardımları azaltıp azaltmadığını kontrol etmelidir."}
-{"example_id": "custom-0280", "target_text": "Harcama kayıtlarında ise, işlem tarihi veya tutar da gizlenemez."}
-{"example_id": "custom-0281", "target_text": "Ancak, temel işlem geçerli kaldığı sürece alıcı ve işlem metninin belirli kısımları gizlenebilir."}
-{"example_id": "custom-0282", "target_text": "Aile Kasası tarafından verilerinizin işlenmesi ve DSGVO'nın 13 ila 22. maddeleri çerçevesinde haklarınız hakkında daha fazla bilgiye ulaşmak için www.arbeitsagentur.de/datenschutz-familienkasse adresini ziyaret edebilirsiniz."}
-{"example_id": "custom-0283", "target_text": "Burada ayrıca veri koruma sorumlusunun iletişim bilgilerini de bulabilirsiniz."}
-{"example_id": "custom-0284", "target_text": "Çocuk yardımıyla ilgili belgeler, genellikle çocuk yardımı ödemesinin sona ermesinden sonra altı yıl süreyle saklanmaktadır."}
-{"example_id": "custom-0285", "target_text": "Bu para, çocukların bakımı, yetiştirilmesi ve öğrenim görmeleri konusunda ebeveynlere yardımcı olmaktadır."}
-{"example_id": "custom-0286", "target_text": "Familien-kasse der Bundesagentur für Arbeit (Fe-deral İş Ajansı Aile Kasası) bu konuda yetkili kurumdur."}
-{"example_id": "custom-0287", "target_text": "İlk bilgileri ve örnekleri Almanya Eğitim, Aile, Yaşlılar, Kadınlar ve Gençlik Federal Bakanlığı‘nın web sitesinde bulabilirim (BMBFSFJ)."}
-{"example_id": "custom-0288", "target_text": "Ayrıntılı bilgiye Familienkasse (Aile Kasası) üzerindeki bilgi formundan ulaşabilirim."}
-{"example_id": "custom-0289", "target_text": "Çocuk parası talep edebilir miyim?"}
-{"example_id": "custom-0290", "target_text": "» Çocuğum 18 yaşından küçük ve Alman-ya’da yaşıyor."}
-{"example_id": "custom-0291", "target_text": "Arbeitsagentur’a (İş Bulma Kurumu) veya Jobcenter’a (İş Merkezi) kayıtlı."}
-{"example_id": "custom-0292", "target_text": "Çocuğum 18 yaşında veya daha büyük-se, çocuk parası için kendisi başvurabilir."}
-{"example_id": "custom-0293", "target_text": "Ben veya çocuklarım Almanya’da yaşamıyorsak, belirli koşullar altında çocuk parası almam da mümkündür."}
-{"example_id": "custom-0294", "target_text": "Almanya vatandaşı değilsem çocuk parası için başvurabilir miyim?"}
-{"example_id": "custom-0295", "target_text": "Eğer yukarıdaki şartları karşılıyorsam, evet başvurabilirim."}
-{"example_id": "custom-0296", "target_text": "Ne kadar para alacağım?"}
-{"example_id": "custom-0297", "target_text": "1 Ocak 2026 tarihinden itibaren çocuk parası her çocuk için 259 Avro olacaktır."}
-{"example_id": "custom-0298", "target_text": "Uyarı: Vatandaşlık yardımı alıyorsam, çocuk parasının tamamı dikkate alınır (Bürgergeld)."}
-{"example_id": "custom-0299", "target_text": "Yani iş merkezinden daha az para alacağım (Jobcenter)."}
-{"example_id": "custom-0300", "target_text": "Parayı almak ne kadar sürüyor?"}
-{"example_id": "custom-0301", "target_text": "Para ayda bir kez ödenmektedir."}
-{"example_id": "custom-0302", "target_text": "Ne zaman başvuru yapabilirim?"}
-{"example_id": "custom-0303", "target_text": "Bu, çocuğun doğumundan hemen sonra mümkün olduğunca erken yapılmalıdır."}
-{"example_id": "custom-0304", "target_text": "Çocuğumun mesleki durumunda bir değişiklik olduğunda ise mümkün olan en kısa sürede gerçekleştirilmelidir."}
-{"example_id": "custom-0305", "target_text": "Başvurunun zamanında yapılması önemlidir."}
-{"example_id": "custom-0306", "target_text": "Çocuk parası geriye dönük olarak 6 aya kadar ödenebilir."}
-{"example_id": "custom-0307", "target_text": "Ön koşul, çocuk parası alma hakkımın olması ancak bu paranın henüz ödenmemiş olmasıdır."}
-{"example_id": "custom-0308", "target_text": "Örnek ola-rak, eğer bir başvuru yapmamış olsaydım durum bu şekilde olacaktı."}
-{"example_id": "custom-0309", "target_text": "Doldurduğum başvuruyu aile yardımları ofisine göndermem gerekiyor (Familienkasse)."}
-{"example_id": "custom-0310", "target_text": "Bir değişiklik olması durumunda ne yapmalıyım?"}
-{"example_id": "custom-0311", "target_text": "Ayrıntılı bilgiyi çocuk parası broşüründe (KG2) bulabilirim."}
-{"example_id": "custom-0312", "target_text": "Bundesagentur’un (Federal İş Ajansı) çocuk parası ana sayfasında nasıl başvurulacağı hakkında bilgi bulabilirim."}
-{"example_id": "custom-0313", "target_text": "Buradan Familienkasse’ye ait (Aile Kasası) tüm bilgilendirme sayfalarını, formları ve başvuruları indirebilirsiniz."}
-{"example_id": "custom-0314", "target_text": "Ek çocuk ödemesi, düşük gelirli ailelere yönelik maddi yardımdır."}
-{"example_id": "custom-0315", "target_text": "Çocuk ek ödemesine başvurabilir miyim?"}
-{"example_id": "custom-0316", "target_text": "» Evde benimle yaşayan 25 yaş altı, evlenmemiş bir çocuğum varsa."}
-{"example_id": "custom-0317", "target_text": "» Çocuğum için çocuk parası alıyorsam."}
-{"example_id": "custom-0318", "target_text": "Alman vatandaşı olmasam da çocuk parasına başvurabilir miyim?"}
-{"example_id": "custom-0319", "target_text": "Eğer çocuk parası alıyorsam ve yu-karıdaki şartları karşılıyorsam, evet."}
-{"example_id": "custom-0320", "target_text": "Her çocuk için aylık maksimum 297 €."}
-{"example_id": "custom-0321", "target_text": "Alacağım paranın miktarı gelirime bağlıdır."}
-{"example_id": "custom-0322", "target_text": "Tam tutar, aile kasası tarafından bildirilecektir."}
-{"example_id": "custom-0323", "target_text": "Maddi yardım 6 ay boyunca ödenecektir."}
-{"example_id": "custom-0324", "target_text": "Başlangıçta başvuru işlemlerinin tamamlanması biraz zamam alabilir."}
-{"example_id": "custom-0325", "target_text": "Para ayda bir kez verilir, çocuk parasıyla aynı günde."}
-{"example_id": "custom-0326", "target_text": "» Çocuğuna tek başına bakan kişi olarak ayda 1.800 Euro kazanıyorum."}
-{"example_id": "custom-0327", "target_text": "Sonrasında 2. ayda 3.600 Euro’luk en alt gelir sınıra ulaştım."}
-{"example_id": "custom-0328", "target_text": "» Çift olarak ayda brüt 1.800 Euro kazanıyoruz."}
-{"example_id": "custom-0329", "target_text": "Sonrasında 3. Ayda 5.400 Euro’luk en alt gelir sınırına ulaştık."}
-{"example_id": "custom-0330", "target_text": "Dolayısıyla 3. ayda ek çocuk ödemesine başvurabilirim."}
-{"example_id": "custom-0331", "target_text": "Ek çocuk ödemesi, başvuru ayından itibaren verilir, geriye dönük değildir."}
-{"example_id": "custom-0332", "target_text": "Hangi belgelere ihtiyacım var?"}
-{"example_id": "custom-0333", "target_text": "Bu örneğin aşağıdaki değişikliklerle ilgilidir: Adres, banka hesabı, medeni durum, hane içindeki çocuklar."}
-{"example_id": "custom-0334", "target_text": "Detaylı bilgileri ek çocuk ödemesi bilgi kılavuzunda bulabilirim (KiZ 2)."}
-{"example_id": "custom-0335", "target_text": "Başvuru bilgilerini, Bundesagentur für Arbeit (Federal İş Ajansı) ek çocuk ödemesi ana sayfasında bulabilirim."}
-{"example_id": "custom-0336", "target_text": "Eğitim ve katılım için sağlanan faydalar hakkında bilgi Eğitim ve katılım için sağlanan yardımlar, düşük gelirli ailelerden gelen çocuklar, gençler ve genç yetişkinler için mali bir destektir."}
-{"example_id": "custom-0337", "target_text": "Bu destek “Eğitim ve Katılım Paketi” olarak da adlandırılmaktadır."}
-{"example_id": "custom-0338", "target_text": "Ödenen para, okul ve boş zaman faaliyetlerine iştirak etmeye katkı sağlar."}
-{"example_id": "custom-0339", "target_text": "Sorumlu kurum, Jobcenter veya il ya da ilçe yönetimidir."}
-{"example_id": "custom-0340", "target_text": "Eğitim ve katılım için yardım başvurusunda bulunabilir miyim?"}
-{"example_id": "custom-0341", "target_text": "Alman vatandaşı olmadığım halde eğitim ve katılım yardımı için başvurabilir miyim?"}
-{"example_id": "custom-0342", "target_text": "Eğer ben veya çocuğum yukarıdaki şart-ları karşılıyorsak, evet."}
-{"example_id": "custom-0343", "target_text": "» Örnek: Okul çantası, spor için gerekli malzemeler, kalemler, dolma kalemler, el işi malzemeleri, hesap makinesi ve eğitim yazılımı » Uyarı: Bu miktar her yıl artırılmaktadır."}
-{"example_id": "custom-0344", "target_text": "» Uyarı: Okul kitapları sabit ücretten daha pahalıysa, söz konusu masrafların karşılanması için Jobcentre’a başvurabili-rim."}
-{"example_id": "custom-0345", "target_text": "Daha sonra bunun için belge (fatura) sunmam gerekecektir."}
-{"example_id": "custom-0346", "target_text": "Başvurunun işleme alınması birkaç hafta sürebilir."}
-{"example_id": "custom-0347", "target_text": "Uyarı: Gerçek masraflar için ödeme, an-cak belgeler eksiksiz olarak teslim edildikten sonra yapılabilir."}
-{"example_id": "custom-0348", "target_text": "Eğitim ya da katılım için çok az param olduğunda, mümkün olan en kısa sürede."}
-{"example_id": "custom-0349", "target_text": "Jobcenter veya Sozialamt’dan (Sosyal Yardım Dairesi) yardım alıyorsam veya çocuk yardımı veya konut yardımı alıyorsam, hemen."}
-{"example_id": "custom-0350", "target_text": "» Bazı eğitim ve katılım yardımları için Jobcenter üzerinden ayrı bir başvuru yapmam gereklidir."}
-{"example_id": "custom-0351", "target_text": "Okuldaki ve boş zamanlardaki bazı teklifler için masraflara ait belgeyi ibraz etmem yeterlidir."}
-{"example_id": "custom-0352", "target_text": "Be-nim için bilgi alabileceğim en iyi yer Job-center’dır."}
-{"example_id": "custom-0353", "target_text": "» Uyarı: Okul kitapları sabit ücretten daha pahalıysa, gerçek masrafların karşılanması için Jobcenter üzerinden söz konusu zor durum için başvuru yapabilirim."}
-{"example_id": "custom-0354", "target_text": "Başvuruyu Jobcenter’a teslim etmem ya da posta yoluyla göndermem gereklidir."}
-{"example_id": "custom-0355", "target_text": "» İş bulma merkezimde çevrimiçi olarak bilgi ve form bulabilirim (Jobcenter)."}
-{"example_id": "custom-0356", "target_text": "» Doldurulmuş başvuruyu Jobcenter’a göndermem gerekiyor."}
-{"example_id": "custom-0357", "target_text": "» Eğitim ve katılım yardımları için başvurumu il veya ilçe yönetimime sunuyorum."}
-{"example_id": "custom-0358", "target_text": "» İnternet üzerinden ilgili il veya ilçe idaresinde bilgi ve formları bulabilirim."}
-{"example_id": "custom-0359", "target_text": "» Şehrimde veya belediyemde eğitim ve katılım için yardım başvurusunda bulunuyorum."}
-{"example_id": "custom-0360", "target_text": "Jobcenter’a başvurmak için hangi belgelere ihtiyacım var?"}
-{"example_id": "custom-0361", "target_text": "Yerel iş bulma merkezimdeki tüm başvuru formlarını internette bulabiliyorum (Jobcenter)."}
-{"example_id": "custom-0362", "target_text": "Çocuğum okula gidiyorsa ve 15 yaşından küçükse, başka bir destekleyici belgeye gerek yoktur."}
-{"example_id": "custom-0363", "target_text": "» Okul malzemeleri sabit ödemeden daha pahalıysa, o zaman gerçek masrafların karşılanması için başvurabilirim."}
-{"example_id": "custom-0364", "target_text": "Uyarı: Tüm fatura ve makbuzları muhafaza etmeliyim, çünkü yetkililer parayı çocuğum için doğru şekilde kullanıp kullanmadığımı kontrol edebilirler."}
-{"example_id": "custom-0365", "target_text": "Tüm başvuru formlarını internette yerel veya ilçe belediyemde bulabilirim."}
-{"example_id": "custom-0366", "target_text": "Adres, banka bilgileri, dernek üyeliği vb."}
-{"example_id": "custom-0367", "target_text": "Federal Çalışma ve Sosyal İşler Bakanlığı‘nın (BMAS) “Bildungspaket” web sitesinde ayrıntılı bilgi bulabilirim."}
-{"example_id": "custom-0368", "target_text": "https://www.bmwsb.bund.de/DE/ wohnen/wohngeld/wohngeld-plus /wohngeld-plus_node Konut yardımı hakkında bilgi Kira yardımı, düşük gelirli kişiler için mali bir destektir."}
-{"example_id": "custom-0369", "target_text": "Bu para barınma masraf-larının karşılanmasına yardımcı olur."}
-{"example_id": "custom-0370", "target_text": "Bu yardımdan Stadt (İl) veya Gemeinde (Belediye) Wohngeldbehörde (Kira Yardımı İdaresi) sorumludur."}
-{"example_id": "custom-0371", "target_text": "İlk bilgileri ve örnekleri, Federal Konut, Şehircilik ve İnşaat Bakanlığı‘nın (BMWSB) internet sitesinde buluyorum."}
-{"example_id": "custom-0372", "target_text": "Kira yardımı talep edebilir miyim?"}
-{"example_id": "custom-0373", "target_text": "» Kendi paramı kazanıyorum."}
-{"example_id": "custom-0374", "target_text": "» Hiç para alamıyorum (Bürgergeld)."}
-{"example_id": "custom-0375", "target_text": "» Sosyal yardım kurumundan sosyal yardım almıyorum."}
-{"example_id": "custom-0376", "target_text": "» Eğer bir AB ülkesi vatandaşı isem, bu sorun teşkil etmez."}
-{"example_id": "custom-0377", "target_text": "» Eğer bir AB ülkesi vatandaşı değilsem, geçerli bir oturma izni ibraz etmeliyim."}
-{"example_id": "custom-0378", "target_text": "makamları, bir AB ülkesi vatandaşı olmayan kişinin kira yardımı alması durumunda oturum iznini geri almaktadır."}
-{"example_id": "custom-0379", "target_text": "Bu nedenle, yabancılar dairesiyle bu konuyu önceden konuşmakta fayda vardır."}
-{"example_id": "custom-0380", "target_text": "Wohngeldbehörde (Kira Yardımı İdaresi) bana tam miktarı bildirecektir."}
-{"example_id": "custom-0381", "target_text": "Destek, genellikle 12 ay için onaylanmaktadır."}
-{"example_id": "custom-0382", "target_text": "Tüm belgeleri teslim ettikten sonra, başvurunun işleme alınması 6 hafta daha sürebilir."}
-{"example_id": "custom-0383", "target_text": "Ödeme aylık olarak yapılmaktadır."}
-{"example_id": "custom-0384", "target_text": "Para ay başında gelmektedir."}
-{"example_id": "custom-0385", "target_text": "İşe sahip olduğumda, mümkün olduğunca çabuk."}
-{"example_id": "custom-0386", "target_text": "Kira yardımı sadece başvuru gününden itibaren verilir, geriye dönük olarak verilmez."}
-{"example_id": "custom-0387", "target_text": "Doldurduğum başvuruyu Wohngeldbehörde’ye (Kira Yardımı İdaresi) teslim etmeliyim."}
-{"example_id": "custom-0388", "target_text": "Kira yardımını etkileyen tüm değişiklikleri doğrudan Wohngeldbehörde’ye (Kira Yardımı İdaresi) bildirmek zorundayım."}
-{"example_id": "custom-0389", "target_text": "Adres, banka bilgileri, gelir (maaş, ücret)."}
-{"example_id": "custom-0390", "target_text": "BMWSB’nin basit konut yardımı hesa-playıcısını kullanarak kira yardımı miktarına ilişkin bir ilk tahmin elde edebilirim."}
-{"example_id": "custom-0391", "target_text": "Itibariyle kira parası alma hakkım olup olmadığını ve ne kadar olduğunu öğrenmek için ayrıntılı NRW kira parası hesaplayıcısını kullanabilirim."}
-{"example_id": "custom-0392", "target_text": "Uyarı: NRW kira yardımı hesaplayıcısı ile, hesaplamadan sonra verilerimle doğrudan çevrimiçi başvuruyu gönderebi-lirim."}
-{"example_id": "custom-0393", "target_text": "Federal Konut, Kentsel Gelişim ve İnşaat Bakanlığı‘nın (BMWSB) web sitesinde ayrıntılı bilgi bulabilirim."}
-{"example_id": "custom-0394", "target_text": "Kuzey Ren-Vestfalya Eyaleti Bölgesel Kimlik, Topluluklar ve Yerel Yönetimler, İnşaat ve Dijitalleşme Bakanlığı‘nın (MHKBD NRW) web sitesinde bilgi ve başvuru formlarını bulabilirim."}
-{"example_id": "custom-0395", "target_text": "Kira yardımı ile ilgili sıkça sorulan soruların cevapları."}
-{"example_id": "custom-0396", "target_text": "Arbeitsrecht/Mindestlohn/uebersetzungenmindestlohn-broschuere.html Asgari ücret hakkında bilgi Asgari maaş, iş için kazanılması geçen en düşük maaştır."}
-{"example_id": "custom-0397", "target_text": "Asgari maaş yasal olarak düzenlenmiştir."}
-{"example_id": "custom-0398", "target_text": "Temel olarak her çalışan, iş bedelinin (maaşının) en az asgari maaş kadar olması hakkına sahiptir."}
-{"example_id": "custom-0399", "target_text": "Dolayısıyla asgari maaş bir alt maaş sınırıdır."}
-{"example_id": "custom-0400", "target_text": "Genel yasal asgari maaşlarda oldukça az istisna durum söz konusudur."}
-{"example_id": "custom-0401", "target_text": "Federal Çalışma ve Sosyal İşler Bakanlığı‘nın (BMAS) internet sitesinde ilk bilgileri ve örnekleri bulabilirim."}
-{"example_id": "custom-0402", "target_text": "BMAS broşüründe ayrıntılı bilgi bulabilirim."}
-{"example_id": "custom-0403", "target_text": "Genel asgari ücret ne kadar?"}
-{"example_id": "custom-0404", "target_text": "Genel asgari ücret saat başına brüt 13,90 Avro‘dur (1 Ocak 2026‘ten itibaren)."}
-{"example_id": "custom-0405", "target_text": "Yasal asgari ücret, gelecek yıllarda kademeli olarak daha da artırılacaktır."}
-{"example_id": "custom-0406", "target_text": "1 Ocak 2027 tarihinde asgari ücret saat başına 14,60 Avro‘ya yükselecektir."}
-{"example_id": "custom-0407", "target_text": "Sektörel asgari ücret ne kadardır?"}
-{"example_id": "custom-0408", "target_text": "Asgari ücret hakkım var mı?"}
-{"example_id": "custom-0409", "target_text": "» Çalışan bir kişiyim."}
-{"example_id": "custom-0410", "target_text": "» En az 18 yaşındayım."}
-{"example_id": "custom-0411", "target_text": "» 18 yaşından küçüğüm."}
-{"example_id": "custom-0412", "target_text": "» Mesleki eğitimimi tamamladım."}
-{"example_id": "custom-0413", "target_text": "» İstisna 2: Mesleği veya yükseköğrenimi seçmemde bana yardımcı olacak veya yükseköğrenimimim parçası olarak maksimum 3 ay süresince isteğe bağlı bir staj söz konusudur."}
-{"example_id": "custom-0414", "target_text": "Bilgi: Asgari ücretin yanı sıra başka asgari çalışma koşulları vardır."}
-{"example_id": "custom-0415", "target_text": "Bunları Zoll internet sitesinden öğrenebilirim."}
-{"example_id": "custom-0416", "target_text": "Alman vatandaşı değilsem asgari ücretten faydalanabilir miyim?"}
-{"example_id": "custom-0417", "target_text": "Asgari ücret, Almanya’da çalışan tüm çalışanlar için geçerlidir."}
-{"example_id": "custom-0418", "target_text": "Asgari ücret ayrıca, yurt dışında yaşıyorsam ve Almanya’da sınırlar arası çalışıyorsam da geçerlidir."}
-{"example_id": "custom-0419", "target_text": "Asgari ücret toplam çalışma saatinden bağımsız olarak, yardımcı işler ve küçük işler için de geçerlidir."}
-{"example_id": "custom-0420", "target_text": "Bilgi: İşveren, küçük işlerin çalışma saatlerini kayıt altına almalı ve gümrük dairesi tarafından kontrolde sunulabilmesi için kayıtları iki yıl boyunca saklamalıdır."}
-{"example_id": "custom-0421", "target_text": "Asgari ücret kimler için geçerli değildir?"}
-{"example_id": "custom-0422", "target_text": "Bilgi: Uzun süredir işsiz olan kişiler, en az bir senedir işsiz olarak kayıtlı kişilerdir."}
-{"example_id": "custom-0423", "target_text": "Asgari ücret alma hakkım yasalar çerçevesinde korunmaktadır."}
-{"example_id": "custom-0424", "target_text": "Diğer bir deyişle feragat söz konusu değildir ve işverenimle yaptığım diğer anlaşmalar geçerli değildir."}
-{"example_id": "custom-0425", "target_text": "Asgari ücret koşullarını sağlıyorsam ama işverenim daha düşük bir ücret ödüyorsa işverenimi, asgari ücret ödemek zorunda olduğuna dair uyarıda bulunabilirim."}
-{"example_id": "custom-0426", "target_text": "Asgari ücret yasası ihlalleri düzene aykırılık olarak değerlendirilir."}
-{"example_id": "custom-0427", "target_text": "Bunun için işveren 500.000 Euro’ya kadar para cezasına çarptırılabilir."}
-{"example_id": "custom-0428", "target_text": "İşverenim buna rağmen asgari ücret ödemiyorsa haklarımı mahkemede arayabilirim ve iş mahkemesine bir maaş ödeme davası açabilirim."}
-{"example_id": "custom-0429", "target_text": "Bu davayı avukat olmadan da açabilirim."}
-{"example_id": "custom-0430", "target_text": "Avukattan hukuki danışmanlık ve destek almak çok faydalı olabilir."}
-{"example_id": "custom-0431", "target_text": "İş hukuku koruma sigortam varsa asgari ücret uygulaması için hukuki koruma talebinde bulunabilirim."}
-{"example_id": "custom-0432", "target_text": "Bir sendika üyesiysem asgari ücretin uygulanması için sendikayla ilgili hukuki koruma talebinde bulunabilirim."}
-{"example_id": "custom-0433", "target_text": "Asgari ücret hakkı için genel zaman aşımı süresi 3 yıldır."}
-{"example_id": "custom-0434", "target_text": "Diğer bir deyişle 3 yıl içerisinde hakkımı talep edebilir, gerektiğinde dava açabilirim."}
-{"example_id": "custom-0435", "target_text": "Bu süre yasalarla korunmaktadır ve kısaltılamaz."}
-{"example_id": "custom-0436", "target_text": "Asgari ücretin ödendiğini kim kontrol ediyor?"}
-{"example_id": "custom-0437", "target_text": "Kontrol konusunda gümrük birimi, daha doğrusu Finanzkontrolle Schwarzarbeit (FKS, Finans ve Kaçak İş Kontrol Dairesi) sorumludur."}
-{"example_id": "custom-0438", "target_text": "Gümrük birimi, genel olarak asgari ücrete ve branşa özgü asgari ücretlere uyulup uyulmadığını kontrol etmektedir."}
-{"example_id": "custom-0439", "target_text": "Gümrük birimi, ayrıca kaçak iş kontrolünden sorumlu olup işverenin işi uygun şekilde sosyal sigortaya bildirip bildirmediğini kontrol etmektedir."}
-{"example_id": "custom-0440", "target_text": "Çalışan olarak sosyal hizmet alıyorsam gümrük birimi, uygun şekilde iş kurumuna, iş ajansına veya sosyal yardım dairesine bildirim yapıp yapmadığımı kontrol etmektedir."}
-{"example_id": "custom-0441", "target_text": "Gümrük birimi, hak ihlallerinin takibinden sorumludur."}
-{"example_id": "custom-0442", "target_text": "Bildirim zorunluluğu ihlali, bir düzene aykırılık durumudur."}
-{"example_id": "custom-0443", "target_text": "Bu durum oluşursa 5.000 Euro’ya kadar para cezası ödenmelidir."}
-{"example_id": "custom-0444", "target_text": "İsteyerek yanlış veya eksik bilgi veren veya değişiklikleri hemen bildirmeyen ve hakkı olmadan yardım almaya devam eden kişiler, sosyal yardım sahtekârlığı veya dolandırıcılığından sorumlu olarak cezalandırılacaktır."}
-{"example_id": "custom-0445", "target_text": "Bu suç, beş yıla kadar hapis cezasına veya para cezasına çarptırılabilir."}
-{"example_id": "custom-0446", "target_text": "Saatlik ücretimi öğrenmek için BMAS’nin asgari ücret hesaplama aracını kullanabilirim."}
-{"example_id": "custom-0447", "target_text": "İşverenler nereden bilgi alabilir?"}
-{"example_id": "custom-0448", "target_text": "Alman Federal Çalışma ve Sosyal İşler Bakanlığı), örneğin asgari çalışma koşulları, branşlara özgü asgari maaşlar ve belgeleme zorunluluğu gibi asgari ücrete ilişkin hakları ve sorumlulukları hakkında işverenlere bilgi vermektedir."}
-{"example_id": "custom-0449", "target_text": "Detaylı bilgiler, BMAS internet sitesinde ve broşürde bulunur."}
-{"example_id": "custom-0450", "target_text": "Kaçak çalışma kurallara uygun olarak kayıt olunmamış veya vergilendirilmemiş çalışmaya denir."}
-{"example_id": "custom-0451", "target_text": "Örneğin: Gelir vergilendirilmiyorsa, sosyal güvenlik kurumuna sigorta ödenmiyorsa veya resmi bildirim yükümlülüklerine uyulmuyorsa hem işi veren hem de işi yapan kaçak çalışıyor demektir."}
-{"example_id": "custom-0452", "target_text": "Kaçak çalışma yasaktır; bu, yasayı ihlal eden ve hatta suç sayılan bir eylemdir."}
-{"example_id": "custom-0453", "target_text": "Kaçak çalışmayı takip etmekle sorumlu olan kurum gümrüktür."}
-{"example_id": "custom-0454", "target_text": "Bu konuyla ilgili ön bilgileri „Kaçak çalışmaya ve illegal istihdama karşı gümrük“ broşüründe bulabilirim."}
-{"example_id": "custom-0455", "target_text": "Detaylı bilgileri gümrüğün web sitesinde bulabilirim (Almanca, İngilizce)."}
-{"example_id": "custom-0456", "target_text": "Kaçak çalışma tam olarak nedir?"}
-{"example_id": "custom-0457", "target_text": "» İşveren sosyal sigorta ile ilgili bildirim, ödeme veya kayıt yükümlülüklerini yerine getirmiyor."}
-{"example_id": "custom-0458", "target_text": "» İşveren ve/veya çalışan vergilerle ilgili yükümlülüklerini yerine getirmiyor."}
-{"example_id": "custom-0459", "target_text": "» Çalışan sosyal yardım alıyor ve sosyal yardım sağlayıcısına karşı bildirim yükümlülüklerini yerine getirmiyor."}
-{"example_id": "custom-0460", "target_text": "» Çalışan ticari yasalar uyarınca gerekli beyan yükümlülüğünü yerine getirmiyor veya gerekli seyyar ticaret kartını almamış."}
-{"example_id": "custom-0461", "target_text": "» Çalışan sabit bir yerde ticaret olarak izin gerektiren bir zanaatı zanaatkarlar siciline kayıt olmadan yapıyor."}
-{"example_id": "custom-0462", "target_text": "Aynı zamanda yasadışı bir şekilde sosyal yardım almak için bir hizmet veya iş konusunda sahtecilik yapan işveren ve çalışan da kaçak çalışıyor sayılır."}
-{"example_id": "custom-0463", "target_text": "» Bir hizmet örneği: Bir kuaför „Saç kesme“ faaliyetinde bulunur."}
-{"example_id": "custom-0464", "target_text": "» Bir iş örneği: Bir boyacı „Duvarı boyama“ faaliyetinde bulunur."}
-{"example_id": "custom-0465", "target_text": "» İmece usulü veya kendi kendine yardım amacıyla çalışma Not: Emek için küçük bir karşılık verilmesine izin verilir."}
-{"example_id": "custom-0466", "target_text": "» İşveren bir yabancıyı izinsiz, örneğin oturum izni yokken, çalıştırıyor."}
-{"example_id": "custom-0467", "target_text": "» Çalışan bir yabancı ve faaliyetlerini izinsiz gerçekleştiriyor, örneğin çalışma izni yok."}
-{"example_id": "custom-0468", "target_text": "» İşveren, Çalışma Yasası ve Et Endüstrisindeki Çalışan Haklarının Korunması Yasası uyarınca gerekli izinleri almadan işçi çalıştırıyor."}
-{"example_id": "custom-0469", "target_text": "» İşveren, Asgari Ücret Yasası, Yurtdışına Gönderilen Çalışanlar Yasası veya Çalışma Yasası uyarınca gerekli çalışma koşullarını sağlamadan işçi çalıştırıyor."}
-{"example_id": "custom-0470", "target_text": "» İşveren sömürücü koşullar altında işçi çalıştırıyor."}
-{"example_id": "custom-0471", "target_text": "İşveren de çalışan da 500.000 euro‘ya varan para cezasına ve 10 yıla kadar hapis cezasına çarptırılabilir."}
-{"example_id": "custom-0472", "target_text": "Kaçak çalışma sigortalı değildir."}
-{"example_id": "custom-0473", "target_text": "İşte bir kaza meydana geldiğinde çalışan yasal kaza sigortasından finansal olarak yararlanamaz."}
-{"example_id": "custom-0474", "target_text": "Gümrük, kaçak çalışmanın kontrolünden sorumludur ve işverenin çalışanı sosyal sigortaya yasalara uygun bir şekilde kaydedip kaydetmediğini kontrol eder."}
-{"example_id": "custom-0475", "target_text": "Gümrük ayrıca genel asgari ücrete ve özel sektör asgari ücretlerine uygunluğu da kontrol eder."}
-{"example_id": "custom-0476", "target_text": "https://www.stadt-muenster.de/gesundheit/wegweiser.html Almanya’ya bundan kısa bir süre önce geldiniz ve şimdi Münster’de yaşamaktasınız."}
-{"example_id": "custom-0477", "target_text": "Sağlık Dairesi yeni bir ülkede sağlıklı bir başlangıç yapmanız için aşağıdaki önemli bilgilendirmeleri ve önerileri dikkatinize sunar."}
-{"example_id": "custom-0478", "target_text": "Bu broşür Almanca, Arapça, İngilizce, Fransızca, Kürtçe, Farsça, Rusça ve Türkçe dillerinde mevcuttur."}
-{"example_id": "custom-0479", "target_text": "Bu bilgilendirme dokümanı ile ilgili gerekli değişiklik veya tamamlayıcı bilgiler konusundaki önerileriniz bizi mutlu eder."}
-{"example_id": "custom-0480", "target_text": "Diğer kişilerle aranızda en az 1,5 metre mesafe olmasına dikkat edin."}
-{"example_id": "custom-0481", "target_text": "» Dirseğinizin iç kısmına ya da bir mendile hapşırın veya öksürün – Ve sonrasında mendili bir çöp kutusuna atın."}
-{"example_id": "custom-0482", "target_text": "» Ellerinizle ağzınıza, gözlerinize veya burnunuza temas etmekten kaçının."}
-{"example_id": "custom-0483", "target_text": "ağız burun maskesi takmadan önce ve çıkardıktan sonra."}
-{"example_id": "custom-0484", "target_text": "» takılması zorunlu olan yerlerde, » genel olarak, hastalık belirtiniz varsa ve evden çıkmak zorunda iseniz, » 1,5 metrelik asgari mesafenin korunamayacağı durumlarda."}
-{"example_id": "custom-0485", "target_text": "Kendinizi hasta hissediyor ve doktora gitmek istiyorsanız, bir pratisyen hekim veya genel dâhiliye muayenehanesine gidebilirsiniz (aile doktoru muayenehanesi olarak da bilinir)."}
-{"example_id": "custom-0486", "target_text": "Almanya’da acil durum dışında hastaneye gitmek alışılmış bir durum değildir."}
-{"example_id": "custom-0487", "target_text": "Gideceğiniz doktor muayenehanesini istediğiniz gibi seçebilirsiniz."}
-{"example_id": "custom-0488", "target_text": "Muayenehanede lütfen elektronik sağlık kartınızı ibraz edin."}
-{"example_id": "custom-0489", "target_text": "Eğer tıbbi açıdan gerekiyorsa, bir uzmana (=uzman hekim) yönlendirilirsiniz (“sevk edilirsiniz”)."}
-{"example_id": "custom-0490", "target_text": "» Sağlık sigortanız tarafından verilmiş olan elektronik sağlık kartınız veya geldiğiniz ülkede (AB) sağlık sigortanız olduğuna dair bir kanıt."}
-{"example_id": "custom-0491", "target_text": "» Henüz yeterli Almanca konuşamıyorsanız bir tercüman."}
-{"example_id": "custom-0492", "target_text": "Mülteciler İçin Sosyal Yardım Yasası’na göre hak sahibi olan tüm mültecilere Techniker Krankenkasse (TK) sağlık sigortası tarafından Almanya’daki ikametlerinin ilk 18 ayı için geçerli olan bir elektronik sağlık kartı verilir."}
-{"example_id": "custom-0493", "target_text": "Mülteciler Federal Bölge’de 18 aylık ikametten sonra “yasal bir sağlık sigortası” seçebilirler."}
-{"example_id": "custom-0494", "target_text": "Daha sonra bu sağlık sigortası tarafından size yeni bir sağlık kartı/ sağlık sigortası kartı verilir."}
-{"example_id": "custom-0495", "target_text": "Bu kart sadece adına düzenlenen kişi için geçerlidir."}
-{"example_id": "custom-0496", "target_text": "Bu kartı doktorun muayenehanesinde ibraz ettiğinizde, doktor muayene ücretini doğrudan sigorta şirketine fatura eder."}
-{"example_id": "custom-0497", "target_text": "Sosyal daire (Sozialamt) sigorta şirketine doğan masrafları öder ve sonuçta masrafların tek üstlenicisi olur."}
-{"example_id": "custom-0498", "target_text": "Doktor muayehanelerinin hastalar için açık olduğu belli saatler vardır."}
-{"example_id": "custom-0499", "target_text": "Doktora gittiğinizde fazla beklemek zorunda kalmamak için en iyisi randevu alın."}
-{"example_id": "custom-0500", "target_text": "Eğer herhangi bir nedenle randevuya gidemeyecekseniz randevunuzu bir an önce iptal edin!"}
-{"example_id": "custom-0501", "target_text": "Not: Taksi ücreti yalnızca doktorun taksiyle gelmenizi istemiş olması durumunda ödenir."}
-{"example_id": "custom-0502", "target_text": "Doktorun size iyi bir tedavi uygulayabilmesi için » Daha önceki hastalıklarınız » Kullandığınız ilaçlar » Mevcut şikâyetleriniz konusunda bilgi sahibi olması gerekir."}
-{"example_id": "custom-0503", "target_text": "Lütfen her doktor ziyaretinizde yanınıza sağlık kartınızın yanı sıra sağlığınızla ilgili bilgileri içeren belgeleri de (örn. aşı kâğıdı, mülteci yurdunun sosyal görevlisi ile “sağlık durumu tespiti için yapılan ilk görüşmeye” dair belge formu, varsa tıbbi raporlar) getirin."}
-{"example_id": "custom-0504", "target_text": "Eğer Almancanız pek iyi değilse yanınıza örneğin ev arkadaşınız, bir aile bireyiniz veya bir arkadaşınız gibi, tercümanlık yapacak birini alın."}
-{"example_id": "custom-0505", "target_text": "Tercüman ücretleri yalnızca istisnai durumlarda önceden onay alınmak kaydı ile sosyal daire tarafından ödenir."}
-{"example_id": "custom-0506", "target_text": "Sağlığınıza gerçekten tekrar kavuşmak için lütfen doktorunuzun size verdiği kontrol randevularından yararlanın."}
-{"example_id": "custom-0507", "target_text": "Not: Tüm önemli dokümanlarınızın her ihtimale karşı daima yanınızda olmasını sağlamak için ayrıca akıllı telefonunuzla bunların fotoğraflarını çekebilirsiniz!"}
-{"example_id": "custom-0508", "target_text": "» Size ilaç veya kürler ve yardımcı gereçler için bir reçete verebilir » Sizi hastaneye sevk edebilir REÇETE İlaca ihtiyacınız olduğunda doktor size üzerinde ilaçların ticari adlarının bulunduğu pembe renkli bir reçete verir."}
-{"example_id": "custom-0509", "target_text": "Bu reçete ile ilaçlarınızı eczaneden alabilirsiniz."}
-{"example_id": "custom-0510", "target_text": "Ancak bu ek ödemelerle ilgili muafiyetler de söz konusudur (örneğin çocuklar ve sığınmacılar için)."}
-{"example_id": "custom-0511", "target_text": "Sağlık sigortası bu konuda size danışmanlık yapar ve duruma göre bir “muafiyet kimliği” düzenler."}
-{"example_id": "custom-0512", "target_text": "Bu kimliği doktor muayenehanesinde ve eczanede ibraz edin."}
-{"example_id": "custom-0513", "target_text": "Akşamları, geceleri ve hafta sonları sadece belli eczaneler açıktır (nöbetçi eczane)."}
-{"example_id": "custom-0514", "target_text": "Kürler ve yardımcı gereçler için de reçeteler vardır."}
-{"example_id": "custom-0515", "target_text": "Kürler, örn. fizyoterapi ve logopedi (dil ve konuşma terapisi), yardımcı gereçler ise örn. gözlük ve yürüme yardımcılarıdır."}
-{"example_id": "custom-0516", "target_text": "Bunlar için de bir miktar ek ödeme yapmanız gerekebilir."}
-{"example_id": "custom-0517", "target_text": "Ek ödemelerle ilgili olası muafiyet konusundaki sorularınızı lütfen sağlık sigortanızla açıklığa kavuşturun."}
-{"example_id": "custom-0518", "target_text": "Reçete yalnızca doktorun yazdığı hasta için geçerlidir."}
-{"example_id": "custom-0519", "target_text": "» İlacı doktorun belirlediği sürede ve dozda kullanın."}
-{"example_id": "custom-0520", "target_text": "Kendinizi artık daha iyi hissetseniz bile hastalık tekrar kötüleyebilir."}
-{"example_id": "custom-0521", "target_text": "» Yetişkinler için olan ilaçlar çocuklara uygun değildir."}
-{"example_id": "custom-0522", "target_text": "» İlaçları çocukların ulaşamayacağı şekilde saklayın."}
-{"example_id": "custom-0523", "target_text": "Doktorunuz hastanede tedavinize gerek duyarsa, size bir “hastane sevk kâğıdı” yazar."}
-{"example_id": "custom-0524", "target_text": "Tıbben gerekli olan hastane tedavileri sağlık sigortanız tarafından karşılanır."}
-{"example_id": "custom-0525", "target_text": "Aniden gerekli olabilecek hastane tedavilerinde, örneğin bir doğumun başlaması gibi, doğrudan hastaneye gidebilirsiniz."}
-{"example_id": "custom-0526", "target_text": "Doktor muayenehaneleri akşamları, geceleri ve hafta sonları kapalıdır."}
-{"example_id": "custom-0527", "target_text": "Almanca bilginiz telefonla görüşmek için yeterli değilse birisinden yardım isteyin."}
-{"example_id": "custom-0528", "target_text": "Telefon: 112 ya da doğrudan hastaneye gidebilirsiniz."}
-{"example_id": "custom-0529", "target_text": "Ambülans hizmetleri en kısa zamanda bir ambulansla yanınızda olacaktır."}
-{"example_id": "custom-0530", "target_text": "Savaş veya terör gibi olaylardan sonra iltica etmek birçok kişi için kendilerinin ve ailelerinin o güne kadarki dünyalarının parçalanması anlamına gelir."}
-{"example_id": "custom-0531", "target_text": "Birçok çocuk ve gencin yaşadıkları ile başa çıkmak için profesyonel yardıma ihtiyacı vardır."}
-{"example_id": "custom-0532", "target_text": "Hamileler ücretsiz olarak bir kadın doğum doktoruna (jinekolog) ya da bir ebeye muayene olabilirler."}
-{"example_id": "custom-0533", "target_text": "Bu önleyici sağlık hizmetlerinden hamileliğinizin başlangıcında da yararlanmalısınız."}
-{"example_id": "custom-0534", "target_text": "Doğumdan sonra kendiniz ve bebeğiniz için bir ebeden yardım alabilir ve sağlık sorunları olduğunda bir çocuk doktoruna başvurabilirsiniz."}
-{"example_id": "custom-0535", "target_text": "Sosyal daireden veya iş kurumundan (Jobcenter) ödenek alıyorsanız çocuğun masraflarının üstlenilmesi için doğumu en kısa sürede bu kurumlara bildirin."}
-{"example_id": "custom-0536", "target_text": "Sağlık Sigortası Doktorları Birliği’nin (Kassenärztliche Vereinigung) İnternet sayfasından uygun bir doktor muayenehanesi bulabilirsiniz."}
-{"example_id": "custom-0537", "target_text": "Bebeğiniz için en iyi besin anne sütüdür."}
-{"example_id": "custom-0538", "target_text": "Danışmanlık hizmeti ücretsizdir ve isteğe göre anonim olarak da gerçekleşebilir."}
-{"example_id": "custom-0539", "target_text": "İhtiyaç halinde bir dil veya kültür uzmanından tercümanlık hizmeti ve destek alabilirsiniz."}
-{"example_id": "custom-0540", "target_text": "Çocuğunuzun sağlıklı büyümesi için -hasta olmasa bile- düzenli olarak muayene edilmesi gerekir."}
-{"example_id": "custom-0541", "target_text": "Muayeneler ve aşılar ücretsiz olup bir yaşına kadar daha sık (U1-U5) sonrasında ise her doğum gününde (U6-U9) yapılır."}
-{"example_id": "custom-0542", "target_text": "Böylece okul yaşına gelene kadar kemiklerinin, kaslarının, organlarının ve becerilerinin yaşına uygun olarak gelişip gelişmediği kontrol edilir."}
-{"example_id": "custom-0543", "target_text": "Çocuklar ayrıca, belli hastalıkların önlenmesi için ücretsiz olarak aşılanır."}
-{"example_id": "custom-0544", "target_text": "Yapılan aşılar bir aşı karnesine işlenir."}
-{"example_id": "custom-0545", "target_text": "Karne her doktor muayenesine götürülmelidir."}
-{"example_id": "custom-0546", "target_text": "Çocuk doktoruna sorduğunuzda sizi muayeneler ve aşılar konusunda memnuniyetle bilgilendirecektir."}
-{"example_id": "custom-0547", "target_text": "Ebeveynlerin, eğer çocukları örneğin çok geç veya çok az konuşuyorsa, yaşıtlarından farklı hareket ediyorsa, dinlemiyorsa, huzursuzsa, az oynuyorsa, kendisine hitap edildiğinde veya gülümsendiğinde tepki vermiyorsa ya da yuvadaki veya okuldaki öğrenme hızına yetişemiyorsa çocuklarının normal geliştiğinden kuşku duydukları anlar vardır."}
-{"example_id": "custom-0548", "target_text": "Uzmanlık alanları, odak noktaları, erişilebilirlik ve muafiyet konularını ve muayenehanelerde konuşulan dilleri araştırabilirsiniz."}
-{"example_id": "custom-0549", "target_text": "İnternet’te Federal Sağlık Bakanlığı’nın Ethno-Medizinisches Zentrum e.V. ile işbirliği yaparak, Arapça, Almanca, İngilizce, Farsça, Fransızca, İtalyanca, Kürtçe, Peştuca, Polonyaca, Rusça, Boşnakça, Sırpça/Hırvatça, İspanyolca ve Türkçe olmak üzere, 14 dilde hazırladığı kapsamlı bir sağlık kılavuzu bulunmaktadır."}
-{"example_id": "custom-0550", "target_text": "sağlık konularındaki düşük profilli danışma görüşmelerinde çok dilli destek sağlayan gönüllü dil uzmanlarından oluşan bir havuzu yönetmektedir."}
-{"example_id": "custom-0551", "target_text": "Dil aracılığı talebi danışma merkezinden gelmelidir."}
+{"example_id": "custom-0001", "target_text": "Bu para, çocukların bakımı, yetiştirilmesi ve öğrenim görmeleri konusunda ebeveynlere yardımcı olmaktadır."}
+{"example_id": "custom-0002", "target_text": "Familien-kasse der Bundesagentur für Arbeit (Fe-deral İş Ajansı Aile Kasası) bu konuda yetkili kurumdur."}
+{"example_id": "custom-0003", "target_text": "İlk bilgileri ve örnekleri Almanya Eğitim, Aile, Yaşlılar, Kadınlar ve Gençlik Federal Bakanlığı‘nın web sitesinde bulabilirim (BMBFSFJ)."}
+{"example_id": "custom-0004", "target_text": "Ayrıntılı bilgiye Familienkasse (Aile Kasası) üzerindeki bilgi formundan ulaşabilirim."}
+{"example_id": "custom-0005", "target_text": "Çocuk parası talep edebilir miyim?"}
+{"example_id": "custom-0006", "target_text": "» Çocuğum 18 yaşından küçük ve Alman-ya’da yaşıyor."}
+{"example_id": "custom-0007", "target_text": "Arbeitsagentur’a (İş Bulma Kurumu) veya Jobcenter’a (İş Merkezi) kayıtlı."}
+{"example_id": "custom-0008", "target_text": "Çocuğum 18 yaşında veya daha büyük-se, çocuk parası için kendisi başvurabilir."}
+{"example_id": "custom-0009", "target_text": "Ben veya çocuklarım Almanya’da yaşamıyorsak, belirli koşullar altında çocuk parası almam da mümkündür."}
+{"example_id": "custom-0010", "target_text": "Almanya vatandaşı değilsem çocuk parası için başvurabilir miyim?"}
+{"example_id": "custom-0011", "target_text": "Eğer yukarıdaki şartları karşılıyorsam, evet başvurabilirim."}
+{"example_id": "custom-0012", "target_text": "Ne kadar para alacağım?"}
+{"example_id": "custom-0013", "target_text": "1 Ocak 2026 tarihinden itibaren çocuk parası her çocuk için 259 Avro olacaktır."}
+{"example_id": "custom-0014", "target_text": "Uyarı: Vatandaşlık yardımı alıyorsam, çocuk parasının tamamı dikkate alınır (Bürgergeld)."}
+{"example_id": "custom-0015", "target_text": "Yani iş merkezinden daha az para alacağım (Jobcenter)."}
+{"example_id": "custom-0016", "target_text": "Parayı almak ne kadar sürüyor?"}
+{"example_id": "custom-0017", "target_text": "Para ayda bir kez ödenmektedir."}
+{"example_id": "custom-0018", "target_text": "Ne zaman başvuru yapabilirim?"}
+{"example_id": "custom-0019", "target_text": "Bu, çocuğun doğumundan hemen sonra mümkün olduğunca erken yapılmalıdır."}
+{"example_id": "custom-0020", "target_text": "Çocuğumun mesleki durumunda bir değişiklik olduğunda ise mümkün olan en kısa sürede gerçekleştirilmelidir."}
+{"example_id": "custom-0021", "target_text": "Başvurunun zamanında yapılması önemlidir."}
+{"example_id": "custom-0022", "target_text": "Çocuk parası geriye dönük olarak 6 aya kadar ödenebilir."}
+{"example_id": "custom-0023", "target_text": "Ön koşul, çocuk parası alma hakkımın olması ancak bu paranın henüz ödenmemiş olmasıdır."}
+{"example_id": "custom-0024", "target_text": "Örnek ola-rak, eğer bir başvuru yapmamış olsaydım durum bu şekilde olacaktı."}
+{"example_id": "custom-0025", "target_text": "Doldurduğum başvuruyu aile yardımları ofisine göndermem gerekiyor (Familienkasse)."}
+{"example_id": "custom-0026", "target_text": "Bir değişiklik olması durumunda ne yapmalıyım?"}
+{"example_id": "custom-0027", "target_text": "Ayrıntılı bilgiyi çocuk parası broşüründe (KG2) bulabilirim."}
+{"example_id": "custom-0028", "target_text": "Bundesagentur’un (Federal İş Ajansı) çocuk parası ana sayfasında nasıl başvurulacağı hakkında bilgi bulabilirim."}
+{"example_id": "custom-0029", "target_text": "Buradan Familienkasse’ye ait (Aile Kasası) tüm bilgilendirme sayfalarını, formları ve başvuruları indirebilirsiniz."}
+{"example_id": "custom-0030", "target_text": "Ek çocuk ödemesi, düşük gelirli ailelere yönelik maddi yardımdır."}
+{"example_id": "custom-0031", "target_text": "Çocuk ek ödemesine başvurabilir miyim?"}
+{"example_id": "custom-0032", "target_text": "» Evde benimle yaşayan 25 yaş altı, evlenmemiş bir çocuğum varsa."}
+{"example_id": "custom-0033", "target_text": "» Çocuğum için çocuk parası alıyorsam."}
+{"example_id": "custom-0034", "target_text": "Alman vatandaşı olmasam da çocuk parasına başvurabilir miyim?"}
+{"example_id": "custom-0035", "target_text": "Eğer çocuk parası alıyorsam ve yu-karıdaki şartları karşılıyorsam, evet."}
+{"example_id": "custom-0036", "target_text": "Her çocuk için aylık maksimum 297 €."}
+{"example_id": "custom-0037", "target_text": "Alacağım paranın miktarı gelirime bağlıdır."}
+{"example_id": "custom-0038", "target_text": "Tam tutar, aile kasası tarafından bildirilecektir."}
+{"example_id": "custom-0039", "target_text": "Maddi yardım 6 ay boyunca ödenecektir."}
+{"example_id": "custom-0040", "target_text": "Başlangıçta başvuru işlemlerinin tamamlanması biraz zamam alabilir."}
+{"example_id": "custom-0041", "target_text": "Para ayda bir kez verilir, çocuk parasıyla aynı günde."}
+{"example_id": "custom-0042", "target_text": "» Çocuğuna tek başına bakan kişi olarak ayda 1.800 Euro kazanıyorum."}
+{"example_id": "custom-0043", "target_text": "Sonrasında 2. ayda 3.600 Euro’luk en alt gelir sınıra ulaştım."}
+{"example_id": "custom-0044", "target_text": "» Çift olarak ayda brüt 1.800 Euro kazanıyoruz."}
+{"example_id": "custom-0045", "target_text": "Sonrasında 3. Ayda 5.400 Euro’luk en alt gelir sınırına ulaştık."}
+{"example_id": "custom-0046", "target_text": "Dolayısıyla 3. ayda ek çocuk ödemesine başvurabilirim."}
+{"example_id": "custom-0047", "target_text": "Ek çocuk ödemesi, başvuru ayından itibaren verilir, geriye dönük değildir."}
+{"example_id": "custom-0048", "target_text": "Hangi belgelere ihtiyacım var?"}
+{"example_id": "custom-0049", "target_text": "Bu örneğin aşağıdaki değişikliklerle ilgilidir: Adres, banka hesabı, medeni durum, hane içindeki çocuklar."}
+{"example_id": "custom-0050", "target_text": "Detaylı bilgileri ek çocuk ödemesi bilgi kılavuzunda bulabilirim (KiZ 2)."}
+{"example_id": "custom-0051", "target_text": "Başvuru bilgilerini, Bundesagentur für Arbeit (Federal İş Ajansı) ek çocuk ödemesi ana sayfasında bulabilirim."}
+{"example_id": "custom-0052", "target_text": "Eğitim ve katılım için sağlanan faydalar hakkında bilgi Eğitim ve katılım için sağlanan yardımlar, düşük gelirli ailelerden gelen çocuklar, gençler ve genç yetişkinler için mali bir destektir."}
+{"example_id": "custom-0053", "target_text": "Bu destek “Eğitim ve Katılım Paketi” olarak da adlandırılmaktadır."}
+{"example_id": "custom-0054", "target_text": "Ödenen para, okul ve boş zaman faaliyetlerine iştirak etmeye katkı sağlar."}
+{"example_id": "custom-0055", "target_text": "Sorumlu kurum, Jobcenter veya il ya da ilçe yönetimidir."}
+{"example_id": "custom-0056", "target_text": "Eğitim ve katılım için yardım başvurusunda bulunabilir miyim?"}
+{"example_id": "custom-0057", "target_text": "Alman vatandaşı olmadığım halde eğitim ve katılım yardımı için başvurabilir miyim?"}
+{"example_id": "custom-0058", "target_text": "Eğer ben veya çocuğum yukarıdaki şart-ları karşılıyorsak, evet."}
+{"example_id": "custom-0059", "target_text": "» Örnek: Okul çantası, spor için gerekli malzemeler, kalemler, dolma kalemler, el işi malzemeleri, hesap makinesi ve eğitim yazılımı » Uyarı: Bu miktar her yıl artırılmaktadır."}
+{"example_id": "custom-0060", "target_text": "» Uyarı: Okul kitapları sabit ücretten daha pahalıysa, söz konusu masrafların karşılanması için Jobcentre’a başvurabili-rim."}
+{"example_id": "custom-0061", "target_text": "Daha sonra bunun için belge (fatura) sunmam gerekecektir."}
+{"example_id": "custom-0062", "target_text": "Başvurunun işleme alınması birkaç hafta sürebilir."}
+{"example_id": "custom-0063", "target_text": "Uyarı: Gerçek masraflar için ödeme, an-cak belgeler eksiksiz olarak teslim edildikten sonra yapılabilir."}
+{"example_id": "custom-0064", "target_text": "Eğitim ya da katılım için çok az param olduğunda, mümkün olan en kısa sürede."}
+{"example_id": "custom-0065", "target_text": "Jobcenter veya Sozialamt’dan (Sosyal Yardım Dairesi) yardım alıyorsam veya çocuk yardımı veya konut yardımı alıyorsam, hemen."}
+{"example_id": "custom-0066", "target_text": "» Bazı eğitim ve katılım yardımları için Jobcenter üzerinden ayrı bir başvuru yapmam gereklidir."}
+{"example_id": "custom-0067", "target_text": "Okuldaki ve boş zamanlardaki bazı teklifler için masraflara ait belgeyi ibraz etmem yeterlidir."}
+{"example_id": "custom-0068", "target_text": "Be-nim için bilgi alabileceğim en iyi yer Job-center’dır."}
+{"example_id": "custom-0069", "target_text": "» Uyarı: Okul kitapları sabit ücretten daha pahalıysa, gerçek masrafların karşılanması için Jobcenter üzerinden söz konusu zor durum için başvuru yapabilirim."}
+{"example_id": "custom-0070", "target_text": "Başvuruyu Jobcenter’a teslim etmem ya da posta yoluyla göndermem gereklidir."}
+{"example_id": "custom-0071", "target_text": "» İş bulma merkezimde çevrimiçi olarak bilgi ve form bulabilirim (Jobcenter)."}
+{"example_id": "custom-0072", "target_text": "» Doldurulmuş başvuruyu Jobcenter’a göndermem gerekiyor."}
+{"example_id": "custom-0073", "target_text": "» Eğitim ve katılım yardımları için başvurumu il veya ilçe yönetimime sunuyorum."}
+{"example_id": "custom-0074", "target_text": "» İnternet üzerinden ilgili il veya ilçe idaresinde bilgi ve formları bulabilirim."}
+{"example_id": "custom-0075", "target_text": "» Şehrimde veya belediyemde eğitim ve katılım için yardım başvurusunda bulunuyorum."}
+{"example_id": "custom-0076", "target_text": "Jobcenter’a başvurmak için hangi belgelere ihtiyacım var?"}
+{"example_id": "custom-0077", "target_text": "Yerel iş bulma merkezimdeki tüm başvuru formlarını internette bulabiliyorum (Jobcenter)."}
+{"example_id": "custom-0078", "target_text": "Çocuğum okula gidiyorsa ve 15 yaşından küçükse, başka bir destekleyici belgeye gerek yoktur."}
+{"example_id": "custom-0079", "target_text": "» Okul malzemeleri sabit ödemeden daha pahalıysa, o zaman gerçek masrafların karşılanması için başvurabilirim."}
+{"example_id": "custom-0080", "target_text": "Uyarı: Tüm fatura ve makbuzları muhafaza etmeliyim, çünkü yetkililer parayı çocuğum için doğru şekilde kullanıp kullanmadığımı kontrol edebilirler."}
+{"example_id": "custom-0081", "target_text": "Tüm başvuru formlarını internette yerel veya ilçe belediyemde bulabilirim."}
+{"example_id": "custom-0082", "target_text": "Adres, banka bilgileri, dernek üyeliği vb."}
+{"example_id": "custom-0083", "target_text": "Federal Çalışma ve Sosyal İşler Bakanlığı‘nın (BMAS) “Bildungspaket” web sitesinde ayrıntılı bilgi bulabilirim."}
+{"example_id": "custom-0084", "target_text": "https://www.bmwsb.bund.de/DE/ wohnen/wohngeld/wohngeld-plus /wohngeld-plus_node Konut yardımı hakkında bilgi Kira yardımı, düşük gelirli kişiler için mali bir destektir."}
+{"example_id": "custom-0085", "target_text": "Bu para barınma masraf-larının karşılanmasına yardımcı olur."}
+{"example_id": "custom-0086", "target_text": "Bu yardımdan Stadt (İl) veya Gemeinde (Belediye) Wohngeldbehörde (Kira Yardımı İdaresi) sorumludur."}
+{"example_id": "custom-0087", "target_text": "İlk bilgileri ve örnekleri, Federal Konut, Şehircilik ve İnşaat Bakanlığı‘nın (BMWSB) internet sitesinde buluyorum."}
+{"example_id": "custom-0088", "target_text": "Kira yardımı talep edebilir miyim?"}
+{"example_id": "custom-0089", "target_text": "» Kendi paramı kazanıyorum."}
+{"example_id": "custom-0090", "target_text": "» Hiç para alamıyorum (Bürgergeld)."}
+{"example_id": "custom-0091", "target_text": "» Sosyal yardım kurumundan sosyal yardım almıyorum."}
+{"example_id": "custom-0092", "target_text": "» Eğer bir AB ülkesi vatandaşı isem, bu sorun teşkil etmez."}
+{"example_id": "custom-0093", "target_text": "» Eğer bir AB ülkesi vatandaşı değilsem, geçerli bir oturma izni ibraz etmeliyim."}
+{"example_id": "custom-0094", "target_text": "makamları, bir AB ülkesi vatandaşı olmayan kişinin kira yardımı alması durumunda oturum iznini geri almaktadır."}
+{"example_id": "custom-0095", "target_text": "Bu nedenle, yabancılar dairesiyle bu konuyu önceden konuşmakta fayda vardır."}
+{"example_id": "custom-0096", "target_text": "Wohngeldbehörde (Kira Yardımı İdaresi) bana tam miktarı bildirecektir."}
+{"example_id": "custom-0097", "target_text": "Destek, genellikle 12 ay için onaylanmaktadır."}
+{"example_id": "custom-0098", "target_text": "Tüm belgeleri teslim ettikten sonra, başvurunun işleme alınması 6 hafta daha sürebilir."}
+{"example_id": "custom-0099", "target_text": "Ödeme aylık olarak yapılmaktadır."}
+{"example_id": "custom-0100", "target_text": "Para ay başında gelmektedir."}
+{"example_id": "custom-0101", "target_text": "İşe sahip olduğumda, mümkün olduğunca çabuk."}
+{"example_id": "custom-0102", "target_text": "Kira yardımı sadece başvuru gününden itibaren verilir, geriye dönük olarak verilmez."}
+{"example_id": "custom-0103", "target_text": "Doldurduğum başvuruyu Wohngeldbehörde’ye (Kira Yardımı İdaresi) teslim etmeliyim."}
+{"example_id": "custom-0104", "target_text": "Kira yardımını etkileyen tüm değişiklikleri doğrudan Wohngeldbehörde’ye (Kira Yardımı İdaresi) bildirmek zorundayım."}
+{"example_id": "custom-0105", "target_text": "Adres, banka bilgileri, gelir (maaş, ücret)."}
+{"example_id": "custom-0106", "target_text": "BMWSB’nin basit konut yardımı hesa-playıcısını kullanarak kira yardımı miktarına ilişkin bir ilk tahmin elde edebilirim."}
+{"example_id": "custom-0107", "target_text": "Itibariyle kira parası alma hakkım olup olmadığını ve ne kadar olduğunu öğrenmek için ayrıntılı NRW kira parası hesaplayıcısını kullanabilirim."}
+{"example_id": "custom-0108", "target_text": "Uyarı: NRW kira yardımı hesaplayıcısı ile, hesaplamadan sonra verilerimle doğrudan çevrimiçi başvuruyu gönderebi-lirim."}
+{"example_id": "custom-0109", "target_text": "Federal Konut, Kentsel Gelişim ve İnşaat Bakanlığı‘nın (BMWSB) web sitesinde ayrıntılı bilgi bulabilirim."}
+{"example_id": "custom-0110", "target_text": "Kuzey Ren-Vestfalya Eyaleti Bölgesel Kimlik, Topluluklar ve Yerel Yönetimler, İnşaat ve Dijitalleşme Bakanlığı‘nın (MHKBD NRW) web sitesinde bilgi ve başvuru formlarını bulabilirim."}
+{"example_id": "custom-0111", "target_text": "Kira yardımı ile ilgili sıkça sorulan soruların cevapları."}
+{"example_id": "custom-0112", "target_text": "Arbeitsrecht/Mindestlohn/uebersetzungenmindestlohn-broschuere.html Asgari ücret hakkında bilgi Asgari maaş, iş için kazanılması geçen en düşük maaştır."}
+{"example_id": "custom-0113", "target_text": "Asgari maaş yasal olarak düzenlenmiştir."}
+{"example_id": "custom-0114", "target_text": "Temel olarak her çalışan, iş bedelinin (maaşının) en az asgari maaş kadar olması hakkına sahiptir."}
+{"example_id": "custom-0115", "target_text": "Dolayısıyla asgari maaş bir alt maaş sınırıdır."}
+{"example_id": "custom-0116", "target_text": "Genel yasal asgari maaşlarda oldukça az istisna durum söz konusudur."}
+{"example_id": "custom-0117", "target_text": "Federal Çalışma ve Sosyal İşler Bakanlığı‘nın (BMAS) internet sitesinde ilk bilgileri ve örnekleri bulabilirim."}
+{"example_id": "custom-0118", "target_text": "BMAS broşüründe ayrıntılı bilgi bulabilirim."}
+{"example_id": "custom-0119", "target_text": "Genel asgari ücret ne kadar?"}
+{"example_id": "custom-0120", "target_text": "Genel asgari ücret saat başına brüt 13,90 Avro‘dur (1 Ocak 2026‘ten itibaren)."}
+{"example_id": "custom-0121", "target_text": "Yasal asgari ücret, gelecek yıllarda kademeli olarak daha da artırılacaktır."}
+{"example_id": "custom-0122", "target_text": "1 Ocak 2027 tarihinde asgari ücret saat başına 14,60 Avro‘ya yükselecektir."}
+{"example_id": "custom-0123", "target_text": "Sektörel asgari ücret ne kadardır?"}
+{"example_id": "custom-0124", "target_text": "Asgari ücret hakkım var mı?"}
+{"example_id": "custom-0125", "target_text": "» Çalışan bir kişiyim."}
+{"example_id": "custom-0126", "target_text": "» En az 18 yaşındayım."}
+{"example_id": "custom-0127", "target_text": "» 18 yaşından küçüğüm."}
+{"example_id": "custom-0128", "target_text": "» Mesleki eğitimimi tamamladım."}
+{"example_id": "custom-0129", "target_text": "» İstisna 2: Mesleği veya yükseköğrenimi seçmemde bana yardımcı olacak veya yükseköğrenimimim parçası olarak maksimum 3 ay süresince isteğe bağlı bir staj söz konusudur."}
+{"example_id": "custom-0130", "target_text": "Bilgi: Asgari ücretin yanı sıra başka asgari çalışma koşulları vardır."}
+{"example_id": "custom-0131", "target_text": "Bunları Zoll internet sitesinden öğrenebilirim."}
+{"example_id": "custom-0132", "target_text": "Alman vatandaşı değilsem asgari ücretten faydalanabilir miyim?"}
+{"example_id": "custom-0133", "target_text": "Asgari ücret, Almanya’da çalışan tüm çalışanlar için geçerlidir."}
+{"example_id": "custom-0134", "target_text": "Asgari ücret ayrıca, yurt dışında yaşıyorsam ve Almanya’da sınırlar arası çalışıyorsam da geçerlidir."}
+{"example_id": "custom-0135", "target_text": "Asgari ücret toplam çalışma saatinden bağımsız olarak, yardımcı işler ve küçük işler için de geçerlidir."}
+{"example_id": "custom-0136", "target_text": "Bilgi: İşveren, küçük işlerin çalışma saatlerini kayıt altına almalı ve gümrük dairesi tarafından kontrolde sunulabilmesi için kayıtları iki yıl boyunca saklamalıdır."}
+{"example_id": "custom-0137", "target_text": "Asgari ücret kimler için geçerli değildir?"}
+{"example_id": "custom-0138", "target_text": "Bilgi: Uzun süredir işsiz olan kişiler, en az bir senedir işsiz olarak kayıtlı kişilerdir."}
+{"example_id": "custom-0139", "target_text": "Asgari ücret alma hakkım yasalar çerçevesinde korunmaktadır."}
+{"example_id": "custom-0140", "target_text": "Diğer bir deyişle feragat söz konusu değildir ve işverenimle yaptığım diğer anlaşmalar geçerli değildir."}
+{"example_id": "custom-0141", "target_text": "Asgari ücret koşullarını sağlıyorsam ama işverenim daha düşük bir ücret ödüyorsa işverenimi, asgari ücret ödemek zorunda olduğuna dair uyarıda bulunabilirim."}
+{"example_id": "custom-0142", "target_text": "Asgari ücret yasası ihlalleri düzene aykırılık olarak değerlendirilir."}
+{"example_id": "custom-0143", "target_text": "Bunun için işveren 500.000 Euro’ya kadar para cezasına çarptırılabilir."}
+{"example_id": "custom-0144", "target_text": "İşverenim buna rağmen asgari ücret ödemiyorsa haklarımı mahkemede arayabilirim ve iş mahkemesine bir maaş ödeme davası açabilirim."}
+{"example_id": "custom-0145", "target_text": "Bu davayı avukat olmadan da açabilirim."}
+{"example_id": "custom-0146", "target_text": "Avukattan hukuki danışmanlık ve destek almak çok faydalı olabilir."}
+{"example_id": "custom-0147", "target_text": "İş hukuku koruma sigortam varsa asgari ücret uygulaması için hukuki koruma talebinde bulunabilirim."}
+{"example_id": "custom-0148", "target_text": "Bir sendika üyesiysem asgari ücretin uygulanması için sendikayla ilgili hukuki koruma talebinde bulunabilirim."}
+{"example_id": "custom-0149", "target_text": "Asgari ücret hakkı için genel zaman aşımı süresi 3 yıldır."}
+{"example_id": "custom-0150", "target_text": "Diğer bir deyişle 3 yıl içerisinde hakkımı talep edebilir, gerektiğinde dava açabilirim."}
+{"example_id": "custom-0151", "target_text": "Bu süre yasalarla korunmaktadır ve kısaltılamaz."}
+{"example_id": "custom-0152", "target_text": "Asgari ücretin ödendiğini kim kontrol ediyor?"}
+{"example_id": "custom-0153", "target_text": "Kontrol konusunda gümrük birimi, daha doğrusu Finanzkontrolle Schwarzarbeit (FKS, Finans ve Kaçak İş Kontrol Dairesi) sorumludur."}
+{"example_id": "custom-0154", "target_text": "Gümrük birimi, genel olarak asgari ücrete ve branşa özgü asgari ücretlere uyulup uyulmadığını kontrol etmektedir."}
+{"example_id": "custom-0155", "target_text": "Gümrük birimi, ayrıca kaçak iş kontrolünden sorumlu olup işverenin işi uygun şekilde sosyal sigortaya bildirip bildirmediğini kontrol etmektedir."}
+{"example_id": "custom-0156", "target_text": "Çalışan olarak sosyal hizmet alıyorsam gümrük birimi, uygun şekilde iş kurumuna, iş ajansına veya sosyal yardım dairesine bildirim yapıp yapmadığımı kontrol etmektedir."}
+{"example_id": "custom-0157", "target_text": "Gümrük birimi, hak ihlallerinin takibinden sorumludur."}
+{"example_id": "custom-0158", "target_text": "Bildirim zorunluluğu ihlali, bir düzene aykırılık durumudur."}
+{"example_id": "custom-0159", "target_text": "Bu durum oluşursa 5.000 Euro’ya kadar para cezası ödenmelidir."}
+{"example_id": "custom-0160", "target_text": "İsteyerek yanlış veya eksik bilgi veren veya değişiklikleri hemen bildirmeyen ve hakkı olmadan yardım almaya devam eden kişiler, sosyal yardım sahtekârlığı veya dolandırıcılığından sorumlu olarak cezalandırılacaktır."}
+{"example_id": "custom-0161", "target_text": "Bu suç, beş yıla kadar hapis cezasına veya para cezasına çarptırılabilir."}
+{"example_id": "custom-0162", "target_text": "Saatlik ücretimi öğrenmek için BMAS’nin asgari ücret hesaplama aracını kullanabilirim."}
+{"example_id": "custom-0163", "target_text": "İşverenler nereden bilgi alabilir?"}
+{"example_id": "custom-0164", "target_text": "Alman Federal Çalışma ve Sosyal İşler Bakanlığı), örneğin asgari çalışma koşulları, branşlara özgü asgari maaşlar ve belgeleme zorunluluğu gibi asgari ücrete ilişkin hakları ve sorumlulukları hakkında işverenlere bilgi vermektedir."}
+{"example_id": "custom-0165", "target_text": "Detaylı bilgiler, BMAS internet sitesinde ve broşürde bulunur."}
+{"example_id": "custom-0166", "target_text": "Kaçak çalışma kurallara uygun olarak kayıt olunmamış veya vergilendirilmemiş çalışmaya denir."}
+{"example_id": "custom-0167", "target_text": "Örneğin: Gelir vergilendirilmiyorsa, sosyal güvenlik kurumuna sigorta ödenmiyorsa veya resmi bildirim yükümlülüklerine uyulmuyorsa hem işi veren hem de işi yapan kaçak çalışıyor demektir."}
+{"example_id": "custom-0168", "target_text": "Kaçak çalışma yasaktır; bu, yasayı ihlal eden ve hatta suç sayılan bir eylemdir."}
+{"example_id": "custom-0169", "target_text": "Kaçak çalışmayı takip etmekle sorumlu olan kurum gümrüktür."}
+{"example_id": "custom-0170", "target_text": "Bu konuyla ilgili ön bilgileri „Kaçak çalışmaya ve illegal istihdama karşı gümrük“ broşüründe bulabilirim."}
+{"example_id": "custom-0171", "target_text": "Detaylı bilgileri gümrüğün web sitesinde bulabilirim (Almanca, İngilizce)."}
+{"example_id": "custom-0172", "target_text": "Kaçak çalışma tam olarak nedir?"}
+{"example_id": "custom-0173", "target_text": "» İşveren sosyal sigorta ile ilgili bildirim, ödeme veya kayıt yükümlülüklerini yerine getirmiyor."}
+{"example_id": "custom-0174", "target_text": "» İşveren ve/veya çalışan vergilerle ilgili yükümlülüklerini yerine getirmiyor."}
+{"example_id": "custom-0175", "target_text": "» Çalışan sosyal yardım alıyor ve sosyal yardım sağlayıcısına karşı bildirim yükümlülüklerini yerine getirmiyor."}
+{"example_id": "custom-0176", "target_text": "» Çalışan ticari yasalar uyarınca gerekli beyan yükümlülüğünü yerine getirmiyor veya gerekli seyyar ticaret kartını almamış."}
+{"example_id": "custom-0177", "target_text": "» Çalışan sabit bir yerde ticaret olarak izin gerektiren bir zanaatı zanaatkarlar siciline kayıt olmadan yapıyor."}
+{"example_id": "custom-0178", "target_text": "Aynı zamanda yasadışı bir şekilde sosyal yardım almak için bir hizmet veya iş konusunda sahtecilik yapan işveren ve çalışan da kaçak çalışıyor sayılır."}
+{"example_id": "custom-0179", "target_text": "» Bir hizmet örneği: Bir kuaför „Saç kesme“ faaliyetinde bulunur."}
+{"example_id": "custom-0180", "target_text": "» Bir iş örneği: Bir boyacı „Duvarı boyama“ faaliyetinde bulunur."}
+{"example_id": "custom-0181", "target_text": "» İmece usulü veya kendi kendine yardım amacıyla çalışma Not: Emek için küçük bir karşılık verilmesine izin verilir."}
+{"example_id": "custom-0182", "target_text": "» İşveren bir yabancıyı izinsiz, örneğin oturum izni yokken, çalıştırıyor."}
+{"example_id": "custom-0183", "target_text": "» Çalışan bir yabancı ve faaliyetlerini izinsiz gerçekleştiriyor, örneğin çalışma izni yok."}
+{"example_id": "custom-0184", "target_text": "» İşveren, Çalışma Yasası ve Et Endüstrisindeki Çalışan Haklarının Korunması Yasası uyarınca gerekli izinleri almadan işçi çalıştırıyor."}
+{"example_id": "custom-0185", "target_text": "» İşveren, Asgari Ücret Yasası, Yurtdışına Gönderilen Çalışanlar Yasası veya Çalışma Yasası uyarınca gerekli çalışma koşullarını sağlamadan işçi çalıştırıyor."}
+{"example_id": "custom-0186", "target_text": "» İşveren sömürücü koşullar altında işçi çalıştırıyor."}
+{"example_id": "custom-0187", "target_text": "İşveren de çalışan da 500.000 euro‘ya varan para cezasına ve 10 yıla kadar hapis cezasına çarptırılabilir."}
+{"example_id": "custom-0188", "target_text": "Kaçak çalışma sigortalı değildir."}
+{"example_id": "custom-0189", "target_text": "İşte bir kaza meydana geldiğinde çalışan yasal kaza sigortasından finansal olarak yararlanamaz."}
+{"example_id": "custom-0190", "target_text": "Gümrük, kaçak çalışmanın kontrolünden sorumludur ve işverenin çalışanı sosyal sigortaya yasalara uygun bir şekilde kaydedip kaydetmediğini kontrol eder."}
+{"example_id": "custom-0191", "target_text": "Gümrük ayrıca genel asgari ücrete ve özel sektör asgari ücretlerine uygunluğu da kontrol eder."}
+{"example_id": "custom-0192", "target_text": "https://www.stadt-muenster.de/gesundheit/wegweiser.html Almanya’ya bundan kısa bir süre önce geldiniz ve şimdi Münster’de yaşamaktasınız."}
+{"example_id": "custom-0193", "target_text": "Sağlık Dairesi yeni bir ülkede sağlıklı bir başlangıç yapmanız için aşağıdaki önemli bilgilendirmeleri ve önerileri dikkatinize sunar."}
+{"example_id": "custom-0194", "target_text": "Bu broşür Almanca, Arapça, İngilizce, Fransızca, Kürtçe, Farsça, Rusça ve Türkçe dillerinde mevcuttur."}
+{"example_id": "custom-0195", "target_text": "Bu bilgilendirme dokümanı ile ilgili gerekli değişiklik veya tamamlayıcı bilgiler konusundaki önerileriniz bizi mutlu eder."}
+{"example_id": "custom-0196", "target_text": "Diğer kişilerle aranızda en az 1,5 metre mesafe olmasına dikkat edin."}
+{"example_id": "custom-0197", "target_text": "» Dirseğinizin iç kısmına ya da bir mendile hapşırın veya öksürün – Ve sonrasında mendili bir çöp kutusuna atın."}
+{"example_id": "custom-0198", "target_text": "» Ellerinizle ağzınıza, gözlerinize veya burnunuza temas etmekten kaçının."}
+{"example_id": "custom-0199", "target_text": "ağız burun maskesi takmadan önce ve çıkardıktan sonra."}
+{"example_id": "custom-0200", "target_text": "» takılması zorunlu olan yerlerde, » genel olarak, hastalık belirtiniz varsa ve evden çıkmak zorunda iseniz, » 1,5 metrelik asgari mesafenin korunamayacağı durumlarda."}
+{"example_id": "custom-0201", "target_text": "Kendinizi hasta hissediyor ve doktora gitmek istiyorsanız, bir pratisyen hekim veya genel dâhiliye muayenehanesine gidebilirsiniz (aile doktoru muayenehanesi olarak da bilinir)."}
+{"example_id": "custom-0202", "target_text": "Almanya’da acil durum dışında hastaneye gitmek alışılmış bir durum değildir."}
+{"example_id": "custom-0203", "target_text": "Gideceğiniz doktor muayenehanesini istediğiniz gibi seçebilirsiniz."}
+{"example_id": "custom-0204", "target_text": "Muayenehanede lütfen elektronik sağlık kartınızı ibraz edin."}
+{"example_id": "custom-0205", "target_text": "Eğer tıbbi açıdan gerekiyorsa, bir uzmana (=uzman hekim) yönlendirilirsiniz (“sevk edilirsiniz”)."}
+{"example_id": "custom-0206", "target_text": "» Sağlık sigortanız tarafından verilmiş olan elektronik sağlık kartınız veya geldiğiniz ülkede (AB) sağlık sigortanız olduğuna dair bir kanıt."}
+{"example_id": "custom-0207", "target_text": "» Henüz yeterli Almanca konuşamıyorsanız bir tercüman."}
+{"example_id": "custom-0208", "target_text": "Mülteciler İçin Sosyal Yardım Yasası’na göre hak sahibi olan tüm mültecilere Techniker Krankenkasse (TK) sağlık sigortası tarafından Almanya’daki ikametlerinin ilk 18 ayı için geçerli olan bir elektronik sağlık kartı verilir."}
+{"example_id": "custom-0209", "target_text": "Mülteciler Federal Bölge’de 18 aylık ikametten sonra “yasal bir sağlık sigortası” seçebilirler."}
+{"example_id": "custom-0210", "target_text": "Daha sonra bu sağlık sigortası tarafından size yeni bir sağlık kartı/ sağlık sigortası kartı verilir."}
+{"example_id": "custom-0211", "target_text": "Bu kart sadece adına düzenlenen kişi için geçerlidir."}
+{"example_id": "custom-0212", "target_text": "Bu kartı doktorun muayenehanesinde ibraz ettiğinizde, doktor muayene ücretini doğrudan sigorta şirketine fatura eder."}
+{"example_id": "custom-0213", "target_text": "Sosyal daire (Sozialamt) sigorta şirketine doğan masrafları öder ve sonuçta masrafların tek üstlenicisi olur."}
+{"example_id": "custom-0214", "target_text": "Doktor muayehanelerinin hastalar için açık olduğu belli saatler vardır."}
+{"example_id": "custom-0215", "target_text": "Doktora gittiğinizde fazla beklemek zorunda kalmamak için en iyisi randevu alın."}
+{"example_id": "custom-0216", "target_text": "Eğer herhangi bir nedenle randevuya gidemeyecekseniz randevunuzu bir an önce iptal edin!"}
+{"example_id": "custom-0217", "target_text": "Not: Taksi ücreti yalnızca doktorun taksiyle gelmenizi istemiş olması durumunda ödenir."}
+{"example_id": "custom-0218", "target_text": "Doktorun size iyi bir tedavi uygulayabilmesi için » Daha önceki hastalıklarınız » Kullandığınız ilaçlar » Mevcut şikâyetleriniz konusunda bilgi sahibi olması gerekir."}
+{"example_id": "custom-0219", "target_text": "Lütfen her doktor ziyaretinizde yanınıza sağlık kartınızın yanı sıra sağlığınızla ilgili bilgileri içeren belgeleri de (örn. aşı kâğıdı, mülteci yurdunun sosyal görevlisi ile “sağlık durumu tespiti için yapılan ilk görüşmeye” dair belge formu, varsa tıbbi raporlar) getirin."}
+{"example_id": "custom-0220", "target_text": "Eğer Almancanız pek iyi değilse yanınıza örneğin ev arkadaşınız, bir aile bireyiniz veya bir arkadaşınız gibi, tercümanlık yapacak birini alın."}
+{"example_id": "custom-0221", "target_text": "Tercüman ücretleri yalnızca istisnai durumlarda önceden onay alınmak kaydı ile sosyal daire tarafından ödenir."}
+{"example_id": "custom-0222", "target_text": "Sağlığınıza gerçekten tekrar kavuşmak için lütfen doktorunuzun size verdiği kontrol randevularından yararlanın."}
+{"example_id": "custom-0223", "target_text": "Not: Tüm önemli dokümanlarınızın her ihtimale karşı daima yanınızda olmasını sağlamak için ayrıca akıllı telefonunuzla bunların fotoğraflarını çekebilirsiniz!"}
+{"example_id": "custom-0224", "target_text": "» Size ilaç veya kürler ve yardımcı gereçler için bir reçete verebilir » Sizi hastaneye sevk edebilir REÇETE İlaca ihtiyacınız olduğunda doktor size üzerinde ilaçların ticari adlarının bulunduğu pembe renkli bir reçete verir."}
+{"example_id": "custom-0225", "target_text": "Bu reçete ile ilaçlarınızı eczaneden alabilirsiniz."}
+{"example_id": "custom-0226", "target_text": "Ancak bu ek ödemelerle ilgili muafiyetler de söz konusudur (örneğin çocuklar ve sığınmacılar için)."}
+{"example_id": "custom-0227", "target_text": "Sağlık sigortası bu konuda size danışmanlık yapar ve duruma göre bir “muafiyet kimliği” düzenler."}
+{"example_id": "custom-0228", "target_text": "Bu kimliği doktor muayenehanesinde ve eczanede ibraz edin."}
+{"example_id": "custom-0229", "target_text": "Akşamları, geceleri ve hafta sonları sadece belli eczaneler açıktır (nöbetçi eczane)."}
+{"example_id": "custom-0230", "target_text": "Kürler ve yardımcı gereçler için de reçeteler vardır."}
+{"example_id": "custom-0231", "target_text": "Kürler, örn. fizyoterapi ve logopedi (dil ve konuşma terapisi), yardımcı gereçler ise örn. gözlük ve yürüme yardımcılarıdır."}
+{"example_id": "custom-0232", "target_text": "Bunlar için de bir miktar ek ödeme yapmanız gerekebilir."}
+{"example_id": "custom-0233", "target_text": "Ek ödemelerle ilgili olası muafiyet konusundaki sorularınızı lütfen sağlık sigortanızla açıklığa kavuşturun."}
+{"example_id": "custom-0234", "target_text": "Reçete yalnızca doktorun yazdığı hasta için geçerlidir."}
+{"example_id": "custom-0235", "target_text": "» İlacı doktorun belirlediği sürede ve dozda kullanın."}
+{"example_id": "custom-0236", "target_text": "Kendinizi artık daha iyi hissetseniz bile hastalık tekrar kötüleyebilir."}
+{"example_id": "custom-0237", "target_text": "» Yetişkinler için olan ilaçlar çocuklara uygun değildir."}
+{"example_id": "custom-0238", "target_text": "» İlaçları çocukların ulaşamayacağı şekilde saklayın."}
+{"example_id": "custom-0239", "target_text": "Doktorunuz hastanede tedavinize gerek duyarsa, size bir “hastane sevk kâğıdı” yazar."}
+{"example_id": "custom-0240", "target_text": "Tıbben gerekli olan hastane tedavileri sağlık sigortanız tarafından karşılanır."}
+{"example_id": "custom-0241", "target_text": "Aniden gerekli olabilecek hastane tedavilerinde, örneğin bir doğumun başlaması gibi, doğrudan hastaneye gidebilirsiniz."}
+{"example_id": "custom-0242", "target_text": "Doktor muayenehaneleri akşamları, geceleri ve hafta sonları kapalıdır."}
+{"example_id": "custom-0243", "target_text": "Almanca bilginiz telefonla görüşmek için yeterli değilse birisinden yardım isteyin."}
+{"example_id": "custom-0244", "target_text": "Telefon: 112 ya da doğrudan hastaneye gidebilirsiniz."}
+{"example_id": "custom-0245", "target_text": "Ambülans hizmetleri en kısa zamanda bir ambulansla yanınızda olacaktır."}
+{"example_id": "custom-0246", "target_text": "Savaş veya terör gibi olaylardan sonra iltica etmek birçok kişi için kendilerinin ve ailelerinin o güne kadarki dünyalarının parçalanması anlamına gelir."}
+{"example_id": "custom-0247", "target_text": "Birçok çocuk ve gencin yaşadıkları ile başa çıkmak için profesyonel yardıma ihtiyacı vardır."}
+{"example_id": "custom-0248", "target_text": "Hamileler ücretsiz olarak bir kadın doğum doktoruna (jinekolog) ya da bir ebeye muayene olabilirler."}
+{"example_id": "custom-0249", "target_text": "Bu önleyici sağlık hizmetlerinden hamileliğinizin başlangıcında da yararlanmalısınız."}
+{"example_id": "custom-0250", "target_text": "Doğumdan sonra kendiniz ve bebeğiniz için bir ebeden yardım alabilir ve sağlık sorunları olduğunda bir çocuk doktoruna başvurabilirsiniz."}
+{"example_id": "custom-0251", "target_text": "Sosyal daireden veya iş kurumundan (Jobcenter) ödenek alıyorsanız çocuğun masraflarının üstlenilmesi için doğumu en kısa sürede bu kurumlara bildirin."}
+{"example_id": "custom-0252", "target_text": "Sağlık Sigortası Doktorları Birliği’nin (Kassenärztliche Vereinigung) İnternet sayfasından uygun bir doktor muayenehanesi bulabilirsiniz."}
+{"example_id": "custom-0253", "target_text": "Bebeğiniz için en iyi besin anne sütüdür."}
+{"example_id": "custom-0254", "target_text": "Danışmanlık hizmeti ücretsizdir ve isteğe göre anonim olarak da gerçekleşebilir."}
+{"example_id": "custom-0255", "target_text": "İhtiyaç halinde bir dil veya kültür uzmanından tercümanlık hizmeti ve destek alabilirsiniz."}
+{"example_id": "custom-0256", "target_text": "Çocuğunuzun sağlıklı büyümesi için -hasta olmasa bile- düzenli olarak muayene edilmesi gerekir."}
+{"example_id": "custom-0257", "target_text": "Muayeneler ve aşılar ücretsiz olup bir yaşına kadar daha sık (U1-U5) sonrasında ise her doğum gününde (U6-U9) yapılır."}
+{"example_id": "custom-0258", "target_text": "Böylece okul yaşına gelene kadar kemiklerinin, kaslarının, organlarının ve becerilerinin yaşına uygun olarak gelişip gelişmediği kontrol edilir."}
+{"example_id": "custom-0259", "target_text": "Çocuklar ayrıca, belli hastalıkların önlenmesi için ücretsiz olarak aşılanır."}
+{"example_id": "custom-0260", "target_text": "Yapılan aşılar bir aşı karnesine işlenir."}
+{"example_id": "custom-0261", "target_text": "Karne her doktor muayenesine götürülmelidir."}
+{"example_id": "custom-0262", "target_text": "Çocuk doktoruna sorduğunuzda sizi muayeneler ve aşılar konusunda memnuniyetle bilgilendirecektir."}
+{"example_id": "custom-0263", "target_text": "Ebeveynlerin, eğer çocukları örneğin çok geç veya çok az konuşuyorsa, yaşıtlarından farklı hareket ediyorsa, dinlemiyorsa, huzursuzsa, az oynuyorsa, kendisine hitap edildiğinde veya gülümsendiğinde tepki vermiyorsa ya da yuvadaki veya okuldaki öğrenme hızına yetişemiyorsa çocuklarının normal geliştiğinden kuşku duydukları anlar vardır."}
+{"example_id": "custom-0264", "target_text": "Uzmanlık alanları, odak noktaları, erişilebilirlik ve muafiyet konularını ve muayenehanelerde konuşulan dilleri araştırabilirsiniz."}
+{"example_id": "custom-0265", "target_text": "İnternet’te Federal Sağlık Bakanlığı’nın Ethno-Medizinisches Zentrum e.V. ile işbirliği yaparak, Arapça, Almanca, İngilizce, Farsça, Fransızca, İtalyanca, Kürtçe, Peştuca, Polonyaca, Rusça, Boşnakça, Sırpça/Hırvatça, İspanyolca ve Türkçe olmak üzere, 14 dilde hazırladığı kapsamlı bir sağlık kılavuzu bulunmaktadır."}
+{"example_id": "custom-0266", "target_text": "sağlık konularındaki düşük profilli danışma görüşmelerinde çok dilli destek sağlayan gönüllü dil uzmanlarından oluşan bir havuzu yönetmektedir."}
+{"example_id": "custom-0267", "target_text": "Dil aracılığı talebi danışma merkezinden gelmelidir."}
