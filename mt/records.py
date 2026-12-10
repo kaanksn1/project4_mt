@@ -11,9 +11,11 @@ aynı şekilde kabul eder veya reddeder:
 from __future__ import annotations
 
 import json
+import os
 import platform
 import subprocess
 
+RESULT_TYPES = ("pretrained_inference", "fine_tuned", "from_scratch")
 ID_FIELD = "example_id"
 SOURCE_FIELD = "source_text"
 PREDICTION_FIELD = "prediction_text"
@@ -117,6 +119,40 @@ def git_state(files) -> dict:
         "git_dirty": None if status is None else bool(status),
         "code_blobs": {path: _git("hash-object", path) for path in (p.replace("\\", "/") for p in files)},
     }
+
+
+def check_paths(input_path: str, output_path: str, run_record: str) -> None:
+    """Çıktı veya koşu kaydı girdinin üzerine yazacaksa model yüklenmeden durur."""
+    src = os.path.realpath(input_path)
+    for name, path in (("--output", output_path), ("koşu kaydı", run_record)):
+        same = os.path.realpath(path) == src
+        if not same and os.path.exists(path) and os.path.exists(input_path):
+            same = os.path.samefile(path, input_path)
+        if same:
+            raise InputError(f"{name} girdiyle aynı dosyayı gösteriyor: {path} (girdi korunur, koşu yapılmadı)")
+
+
+def hardware(device: str | None = None) -> dict:
+    """Koşu kaydı için donanım: platform, CPU, torch'un gördüğü GPU ve CUDA/ROCm sürümü."""
+    info = {"platform": platform.platform(), "machine": platform.machine(),
+            "processor": platform.processor() or None, "device": device}
+    try:
+        import torch
+    except ImportError:
+        return info
+    info["torch_cuda"] = getattr(torch.version, "cuda", None)
+    info["torch_hip"] = getattr(torch.version, "hip", None)  # ROCm sürümü (ROCm wheel'inde dolu)
+    try:
+        info["gpu_count"] = torch.cuda.device_count() if torch.cuda.is_available() else 0
+        # gpu: koşunun KULLANDIĞI GPU; cihaz cpu ise GPU olsa bile None.
+        if info["gpu_count"] and device and str(device).startswith("cuda"):
+            idx = torch.device(device).index
+            info["gpu"] = torch.cuda.get_device_name(torch.cuda.current_device() if idx is None else idx)
+        else:
+            info["gpu"] = None
+    except Exception:  # noqa: BLE001 - kayıt için en iyi çaba
+        info["gpu"] = None
+    return info
 
 
 def versions() -> dict:

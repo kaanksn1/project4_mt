@@ -86,8 +86,11 @@ def validate_config(cfg) -> dict:
 def load_config(path: str) -> dict:
     import yaml
 
-    with open(path, "r", encoding="utf-8") as fh:
-        cfg = yaml.safe_load(fh)
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            cfg = yaml.safe_load(fh)
+    except FileNotFoundError:
+        raise ConfigError(f"Config dosyası bulunamadı: {path}") from None
     try:
         return validate_config(cfg)
     except ConfigError as exc:

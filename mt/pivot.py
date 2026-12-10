@@ -17,11 +17,12 @@ import datetime as _dt
 import hashlib
 import json
 import os
-import platform
 import subprocess
 import sys
 
 from mt import nllb
+from mt.records import RESULT_TYPES, InputError, check_paths, hardware
+from mt.records import versions as shared_versions
 
 PIVOT_LANG = "eng_Latn"
 # Ara çeviri alanının adı; Kişi 5 PR #2 incelemesinde onayladı. Tek yerde tutulur.
@@ -75,8 +76,12 @@ def parse_jsonl(raw: bytes) -> list[tuple[int, dict]]:
 
 
 def read_jsonl(path: str) -> list[tuple[int, dict]]:
-    with open(path, "rb") as fh:
-        return parse_jsonl(fh.read())
+    try:
+        with open(path, "rb") as fh:
+            raw = fh.read()
+    except FileNotFoundError:
+        raise PivotInputError(f"Girdi dosyası bulunamadı: {path}") from None
+    return parse_jsonl(raw)
 
 
 def dump_jsonl_line(obj: dict) -> str:
@@ -200,7 +205,7 @@ def _git(*args) -> str | None:
         return None
 
 
-CODE_FILES = ("mt/nllb.py", "mt/pivot.py")
+CODE_FILES = ("mt/nllb.py", "mt/pivot.py", "mt/records.py")
 
 
 def _git_state(config_path: str) -> dict:
@@ -219,13 +224,8 @@ def _git_state(config_path: str) -> dict:
 
 
 def _versions() -> dict:
-    out = {"python": platform.python_version()}
-    for name in ("torch", "transformers", "sentencepiece"):
-        try:
-            out[name] = __import__(name).__version__
-        except Exception:  # noqa: BLE001 - kayıt için en iyi çaba
-            out[name] = None
-    return out
+    # Direct ile aynı paket listesi (huggingface_hub dahil).
+    return shared_versions()
 
 
 def build_run_record(args, cfg, device, n_records, started, empties=(), load_info=None,
@@ -233,6 +233,7 @@ def build_run_record(args, cfg, device, n_records, started, empties=(), load_inf
     load_info = load_info or {}
     return {
         "route": "pivot",
+        "result_type": getattr(args, "result_type", "pretrained_inference"),
         "model": cfg["model"],
         "model_revision": cfg.get("revision"),
         "use_safetensors": cfg.get("use_safetensors"),
@@ -246,6 +247,7 @@ def build_run_record(args, cfg, device, n_records, started, empties=(), load_inf
         "intermediate_field": INTERMEDIATE_FIELD,
         "seed": cfg["seed"],
         "device": device,
+        "hardware": hardware(device),
         "started_at": started,
         "finished_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         "command": " ".join([os.path.basename(sys.executable), "-m", "mt.pivot", *sys.argv[1:]]),
@@ -269,10 +271,13 @@ def main(argv=None) -> int:
     ap.add_argument("--output", required=True, help="JSONL çıktı yolu (ör. runs/pivot/x.jsonl)")
     ap.add_argument("--src", required=True, help="NLLB kodu, ör. tur_Latn")
     ap.add_argument("--tgt", required=True, help="NLLB kodu, ör. deu_Latn")
+    ap.add_argument("--result-type", choices=RESULT_TYPES, default="pretrained_inference",
+                    help="koşu kaydındaki sonuç türü (varsayılan: pretrained_inference)")
     args = ap.parse_args(argv)
 
     started = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
     try:
+        check_paths(args.input, args.output, run_record_path(args.output))
         cfg = nllb.load_config(args.config)
         records = read_jsonl(args.input)
         # Model yüklenmeden önce ucuz kontroller
@@ -282,7 +287,7 @@ def main(argv=None) -> int:
         truncation: dict = {}
         rows = run_pivot(records, args.src, args.tgt, cfg, model=model, tokenizer=tokenizer,
                          truncation=truncation)
-    except (PivotInputError, nllb.LanguageCodeError, nllb.ConfigError) as exc:
+    except (PivotInputError, InputError, nllb.LanguageCodeError, nllb.ConfigError) as exc:
         print(f"[pivot] DURDUR: {exc}", file=sys.stderr)
         return 2
 
