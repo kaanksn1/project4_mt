@@ -3,9 +3,9 @@
 Person 3: the shared NLLB call and the direct route (source → target in one call). The team task note of 10 December defines this role. This report lists only my own work: PR #6 (branch `kisi3-direct`, merged 10 December) and the analysis on branch `kisi3-analiz`.
 
 It does not claim:
-- Samed's data (PRs #1, #4, #5, #7)
-- Adnan's pivot route (PRs #2, #10)
-- Serhan's evaluation, presentation and his fixes to my route (PRs #3, #8, #9)
+- Samed's data (PRs #1, #4, #5)
+- Adnan's pivot route and its analysis (PRs #2, #12)
+- Serhan's evaluation and presentation, the final clean-up of the public-service set, and his fixes to both routes (PRs #3, #7, #8, #9, #10)
 - Serdar's integration, official runs and scoring
 
 I did not run the official translation runs. Serdar ran them centrally on 10–11 December.
