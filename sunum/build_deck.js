@@ -1,4 +1,4 @@
-// Proje 4 sunumu — Kişi 5. 2 dakikalık konuşma, 5 slayt (ayrıntı raporda ve konuşma notlarında). Veriler gelince aynı komut sonuç slaytlarını doldurur.
+// Proje 4 sunumu — Kişi 5. 2 dakikalık konuşma, 5 slayt, İngilizce (ayrıntı raporda ve konuşma notlarında). Veriler gelince aynı komut sonuç slaytlarını doldurur.
 //
 //   NODE_PATH=<pptxgenjs'in node_modules klasörü> node sunum/build_deck.js
 //
@@ -34,7 +34,7 @@ const HEX = THEME.colors;
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE";  // 13.33 × 7.5 in
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.title = "Proje 4 — Almanca ↔ Türkçe: doğrudan çeviri ve İngilizce pivot";
+pres.title = "Project 4 — German ↔ Turkish: direct translation vs. English pivot";
 const C = pres.SchemeColor;
 const W = 13.333;
 const M = 0.6;  // kenar boşluğu
@@ -57,7 +57,7 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.85, fontSize: 30, bold: true,
       color: C.text1, valign: "middle", align: "left", margin: 0 }, text: "" } },
-    { text: { text: "Proje 4 · Almanca ↔ Türkçe · direct ve İngilizce pivot", options: {
+    { text: { text: "Project 4 · German ↔ Turkish · direct vs. English pivot", options: {
       x: M, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: C.accent4, margin: 0 } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
@@ -97,7 +97,7 @@ function pending(slide, label, { x, y, w, h }) {
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: C.background2 },
     line: { color: HEX.accent4, width: 1.25, dashType: "dash" }, objectName: nm("bekliyor") });
   txt(slide, [
-    { text: "Sonuç bekleniyor", options: { bold: true, fontSize: 18, color: C.accent4, breakLine: true } },
+    { text: "Results pending", options: { bold: true, fontSize: 18, color: C.accent4, breakLine: true } },
     { text: label, options: { fontSize: 13, color: C.accent4 } },
   ], { x: x + 0.3, y, w: w - 0.6, h, align: "center", valign: "middle" });
 }
@@ -118,24 +118,24 @@ function bullets(slide, items, o) {
 
 const DIRS = [["flores", "deu_Latn-tur_Latn"], ["flores", "tur_Latn-deu_Latn"],
               ["custom", "deu_Latn-tur_Latn"], ["custom", "tur_Latn-deu_Latn"]];
-const SET_NAME = { flores: "FLORES", custom: "Kamu seti" };
+const SET_NAME = { flores: "FLORES", custom: "Public" };
 const DIR_NAME = { "deu_Latn-tur_Latn": "DE→TR", "tur_Latn-deu_Latn": "TR→DE" };
 const label = (ds, d) => `${SET_NAME[ds]} ${DIR_NAME[d]}`;
-const fmt = (v, k = 1) => (v === null || v === undefined ? "—" : Number(v).toFixed(k).replace(".", ","));
+const fmt = (v, k = 1) => (v === null || v === undefined ? "—" : Number(v).toFixed(k));
 
-// ================================================================ 1. soru ve kurulum (kapak)
-pres.addSection({ title: "Soru" });
+// ================================================================ 1. question and setup (cover)
+pres.addSection({ title: "Question" });
 {
-  const s = pres.addSlide({ masterName: "KAPAK", sectionTitle: "Soru" });
-  s.addText("Doğrudan mı, İngilizce üzerinden mi?", { placeholder: "title" });
-  s.addText("NLLB-200 ile Almanca ↔ Türkçe çeviride iki rotanın karşılaştırılması", { placeholder: "body" });
-  const facts = [["600M", "NLLB-200, beam 4"], ["1.012", "FLORES cümlesi / yön"], ["264", "kamu metni / yön"], ["2", "yön: DE→TR, TR→DE"]];
+  const s = pres.addSlide({ masterName: "KAPAK", sectionTitle: "Question" });
+  s.addText("Direct, or via English?", { placeholder: "title" });
+  s.addText("Comparing two translation routes for German ↔ Turkish with NLLB-200", { placeholder: "body" });
+  const facts = [["600M", "NLLB-200, beam 4"], ["1,012", "FLORES sentences / dir."], ["264", "public-service texts / dir."], ["2", "directions: DE→TR, TR→DE"]];
   facts.forEach(([num, lab], i) => {
     const x = M + i * 2.25;
     txt(s, num, { x, y: 5.25, w: 2.1, h: 0.6, fontSize: 28, bold: true, fontFace: "Cambria", color: C.background1 });
-    txt(s, lab, { x, y: 5.85, w: 2.1, h: 0.35, fontSize: 12, color: C.background2 });
+    txt(s, lab, { x, y: 5.85, w: 2.15, h: 0.35, fontSize: 12, color: C.background2 });
   });
-  txt(s, "Proje 4 · Kaan · Samet · Kemal · Adnan · Serhan · 14 Aralık 2026", { x: M, y: 6.7, w: 9, h: 0.3, fontSize: 11, color: C.accent4 });
+  txt(s, "Project 4 · Kaan · Samet · Kemal · Adnan · Serhan · 14 December 2026", { x: M, y: 6.7, w: 9, h: 0.3, fontSize: 11, color: C.accent4 });
   const mx = 9.35, bw = 0.78, bh = 0.6;
   box(s, "DE", { x: mx, y: 2.6, w: bw, h: bh, fill: C.background1, color: C.text1, size: 18 });
   box(s, "TR", { x: mx + 2.0, y: 2.6, w: bw, h: bh, fill: C.background1, color: C.text1, size: 18 });
@@ -147,18 +147,19 @@ pres.addSection({ title: "Soru" });
   arrow(s, mx + 1.0 + bw + 0.03, 4.05, mx + 1.97, 4.05, HEX.accent2);
   txt(s, "direct", { x: mx + 2.9, y: 2.6, w: 0.8, h: bh, fontSize: 13, color: C.accent1, bold: true, valign: "middle" });
   txt(s, "pivot", { x: mx + 2.9, y: 3.75, w: 0.8, h: bh, fontSize: 13, color: C.accent2, bold: true, valign: "middle" });
-  s.addNotes("(~20 sn) Aynı modelle Almanca ile Türkçe arasında iki yol denedik: doğrudan çeviri ve İngilizce üzerinden pivot. " +
-    "Model NLLB-200 600M, ayarlar iki rotada aynı. İki veri seti var: genel alan FLORES ve Almanca özgün kamu bilgilendirme metinlerinden kurduğumuz 264 cümlelik set. İki yönü de ölçtük.");
+  s.addNotes("(~20 s) We translated between German and Turkish in two ways with the same model: directly, and through English as a pivot. " +
+    "The model is NLLB-200 600M, with identical settings on both routes. We used two test sets: general-domain FLORES, and a 264-sentence set we built " +
+    "from German-original public-service leaflets with their official Turkish translations. We measured both directions.");
 }
 
-// ================================================================ 2. nasıl ölçtük
-pres.addSection({ title: "Yöntem" });
+// ================================================================ 2. how we measured
+pres.addSection({ title: "Method" });
 {
-  const s = content("Üç katmanlı değerlendirme, plan çıktılardan önce", "Yöntem");
+  const s = content("Three layers of evaluation, planned before any output", "Method");
   const cols = [
-    ["Otomatik skor", "BLEU, chrF++ · tam setler · bootstrap %95 güven aralığı", C.accent1],
-    ["LLM hakemi", "3 hakem × 3 tur (kör, sıra ters, referanslı) · 200 madde / set × yön · konsey", C.text2],
-    ["Kör insan", "Bağımsız iki dilli değerlendirici · FLORES, 40 madde / yön · hakemle uyum: Cohen κ", C.accent2],
+    ["Automatic", "BLEU, chrF++ · full test sets · paired bootstrap, 95% CI", C.accent1],
+    ["LLM judges", "3 judges × 3 rounds (blind, order swapped, with reference) · 200 items per set × direction · council", C.text2],
+    ["Blind human", "Independent bilingual rater · FLORES, 40 items per direction · agreement with judges: Cohen's κ", C.accent2],
   ];
   const cw = (W - 2 * M - 0.6) / 3;
   cols.forEach(([h, body, color], i) => {
@@ -168,17 +169,18 @@ pres.addSection({ title: "Yöntem" });
     txt(s, body, { x: x + 0.3, y: 2.5, w: cw - 0.6, h: 1.45, fontSize: 18 });
   });
   card(s, { x: M, y: 4.45, w: W - 2 * M, h: 1.2, fill: C.accent5 });
-  txt(s, "Örnekleme planı, A/B eşlemesi ve kurallar model çıktısı görülmeden commit edildi. Değerlendirici ve hakemler rota adını hiç görmedi.",
+  txt(s, "The sampling plan, A/B mapping and decision rules were committed before we saw any model output. Raters and judges never saw route names.",
     { x: M + 0.3, y: 4.45, w: W - 2 * M - 0.6, h: 1.2, fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
-  s.addNotes("(~25 sn) Üç katmanda ölçtük. Otomatik skorlar tam setlerde, güven aralığıyla. LLM hakemleri her cümleyi üç kez görüyor: kör, sıra ters çevrilmiş ve referanslı; " +
-    "üç hakem oy birliği yapmazsa karar 'review'. Bir iki dilli değerlendirici FLORES'ten kör A/B formunu doldurdu, hakemlerle uyumu κ ile ölçtük. " +
-    "Planı çıktılardan önce kaydettik, sonucu görüp seçim yapmadık.");
+  s.addNotes("(~25 s) We evaluated on three layers. Automatic scores on the full sets, with confidence intervals. LLM judges see each item three times: " +
+    "blind, with the A/B order swapped, and with the reference; if the three judges do not agree, the item goes to review. " +
+    "A bilingual rater filled in a blind A/B form on FLORES, and we measured agreement with the judges using Cohen's kappa. " +
+    "Everything was pre-registered, so we could not pick results after seeing them.");
 }
 
-// ================================================================ 3. otomatik skorlar
-pres.addSection({ title: "Sonuçlar" });
+// ================================================================ 3. automatic scores
+pres.addSection({ title: "Results" });
 {
-  const s = content(DATA.scores_title || "Otomatik skorlar", "Sonuçlar");
+  const s = content(DATA.scores_title || "Automatic scores", "Results");
   const sc = DATA.scores;
   if (sc) {
     const labels = DIRS.map(([ds, d]) => label(ds, d));
@@ -196,62 +198,64 @@ pres.addSection({ title: "Sonuçlar" });
     chart("bleu", M, "BLEU");
     chart("chrf", M + 6.13, "chrF++");
     const ci = (r) => (r.bleu_ci ? `${label(r.set, r.direction)}: Δ ${fmt(r.bleu_delta)} [${fmt(r.bleu_ci[0])}, ${fmt(r.bleu_ci[1])}]` +
-      (r.bleu_ci[0] <= 0 && r.bleu_ci[1] >= 0 ? " — anlamlı değil" : "") : "");
-    txt(s, "BLEU farkı (pivot − direct), %95 GA:  " + sc.map(ci).filter(Boolean).join("  ·  "),
+      (r.bleu_ci[0] <= 0 && r.bleu_ci[1] >= 0 ? " — not significant" : "") : "");
+    txt(s, "BLEU difference (pivot − direct), 95% CI:  " + sc.map(ci).filter(Boolean).join("  ·  "),
       { x: M, y: 5.75, w: W - 2 * M, h: 0.7, fontSize: 13, color: C.accent4 });
   } else {
-    pending(s, "BLEU ve chrF++, 4 set × yön, direct ve pivot yan yana; pivot − direct farkı ve %95 güven aralığı",
+    pending(s, "BLEU and chrF++ for 4 set × direction combinations, direct vs. pivot; pivot − direct difference with 95% confidence interval",
       { x: M, y: 1.5, w: W - 2 * M, h: 4.6 });
-    txt(s, "Güven aralığı sıfırı içeren farklar \"anlamlı değil\" diye işaretlenecek.",
+    txt(s, "Differences whose confidence interval contains zero will be marked \"not significant\".",
       { x: M, y: 6.25, w: W - 2 * M, h: 0.4, fontSize: 13, color: C.accent4 });
   }
-  s.addNotes("(~25 sn) [Veri gelince doldur] Hangi set ve yönde hangi rota önde, fark güven aralığına göre anlamlı mı. " +
-    "Kamu seti DE→TR'de güven aralığı sıfırı içeriyorsa 'fark anlamlı değil' de. Üretim sınırına takılan iki çıktıyı (flores-devtest-0469, custom-0224) gerekirse an.");
+  s.addNotes("(~25 s) [Fill in when data arrives] Which route leads on which set and direction, and whether the gap is significant. " +
+    "If the confidence interval for the public-service set, German to Turkish, contains zero, say the difference is not significant. " +
+    "If needed, mention the two outputs that hit the generation limit (flores-devtest-0469, custom-0224).");
 }
 
-// ================================================================ 4. hakem ve insan
+// ================================================================ 4. judges and human
 {
-  const s = content(DATA.judge_title || "Hakemler ve insan ne diyor?", "Sonuçlar");
+  const s = content(DATA.judge_title || "What do the judges and the human say?", "Results");
   const jd = DATA.judge;
   if (jd) {
     const labels = DIRS.map(([ds, d]) => label(ds, d));
     const ser = (k) => DIRS.map(([ds, d]) => (jd.find((r) => r.set === ds && r.direction === d) || {})[k] ?? 0);
     s.addChart(pres.charts.BAR, [
       { name: "Direct", labels, values: ser("direct") }, { name: "Pivot", labels, values: ser("pivot") },
-      { name: "Berabere", labels, values: ser("tie") }, { name: "Review", labels, values: ser("review") },
+      { name: "Tie", labels, values: ser("tie") }, { name: "Review", labels, values: ser("review") },
     ], { x: M, y: 1.45, w: 7.6, h: 4.9, barDir: "bar", barGrouping: "percentStacked", valAxisLabelFormatCode: "0%",
       chartColors: [HEX.accent1, HEX.accent2, "9AA5B4", "D5DAE1"], showValue: true, dataLabelPosition: "ctr",
       dataLabelFontSize: 10, dataLabelColor: "FFFFFF", dataLabelFontFace: "+mn-lt",
-      showTitle: true, title: "LLM konseyi (200 madde / set × yön)", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
+      showTitle: true, title: "LLM council (200 items per set × direction)", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
       showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt",
       catAxisLabelColor: HEX.accent4, valAxisLabelColor: HEX.accent4, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
       valGridLine: { color: "E3E7EC", size: 0.5 }, catGridLine: { style: "none" } });
   } else {
-    pending(s, "LLM konseyi: direct · pivot · berabere · review, 4 set × yön", { x: M, y: 1.5, w: 7.6, h: 4.85 });
+    pending(s, "LLM council: direct · pivot · tie · review, 4 set × direction combinations", { x: M, y: 1.5, w: 7.6, h: 4.85 });
   }
   const kp = DATA.kappa || [{ direction: "deu_Latn-tur_Latn" }, { direction: "tur_Latn-deu_Latn" }];
   kp.slice(0, 2).forEach((r, i) => {
     const x = M + 7.9, y = 1.5 + i * 2.5, w = W - M - x;
     card(s, { x, y, w, h: 2.25, fill: r.kappa !== undefined ? C.accent5 : C.background2 });
-    txt(s, `İnsan – hakem uyumu · FLORES ${DIR_NAME[r.direction] || r.direction}`, { x: x + 0.3, y: y + 0.15, w: w - 0.6, h: 0.4, fontSize: 14, bold: true });
-    txt(s, r.kappa === undefined ? "κ bekliyor" : r.kappa === null ? "κ —" : `κ = ${fmt(r.kappa, 2)}`,
+    txt(s, `Human – judge agreement · FLORES ${DIR_NAME[r.direction] || r.direction}`, { x: x + 0.3, y: y + 0.15, w: w - 0.6, h: 0.4, fontSize: 14, bold: true });
+    txt(s, r.kappa === undefined ? "κ pending" : r.kappa === null ? "κ —" : `κ = ${fmt(r.kappa, 2)}`,
       { x: x + 0.3, y: y + 0.6, w: w - 0.6, h: 0.9, fontSize: r.kappa === undefined ? 28 : 40, bold: true, fontFace: "Cambria",
         color: r.kappa === undefined ? C.accent4 : C.accent1 });
-    txt(s, r.kappa === undefined ? "insan formu dönünce" : `${r.n} madde · kapsama ${fmt(100 * r.coverage, 0)}%`,
+    txt(s, r.kappa === undefined ? "when the human form is back" : `${r.n} items · coverage ${fmt(100 * r.coverage, 0)}%`,
       { x: x + 0.3, y: y + 1.55, w: w - 0.6, h: 0.45, fontSize: 13, color: C.accent4 });
   });
-  s.addNotes("(~25 sn) [Veri gelince doldur] Konsey hangi rotayı daha çok seçti; review oranı ne kadar. " +
-    "İnsan değerlendiriciyle hakem uyumu κ = … (0,41–0,60 orta, 0,61–0,80 iyi). Tek değerlendirici ve yön başına 40 madde olduğu için aralık geniş.");
+  s.addNotes("(~25 s) [Fill in when data arrives] Which route the council preferred and how many items went to review. " +
+    "Agreement between the human rater and the judges is kappa = … (0.41–0.60 moderate, 0.61–0.80 substantial). " +
+    "With one rater and 40 items per direction, the uncertainty is wide.");
 }
 
-// ================================================================ 5. hata örneği ve sonuç
-pres.addSection({ title: "Sonuç" });
+// ================================================================ 5. error example and conclusion
+pres.addSection({ title: "Conclusion" });
 {
   const ex = DATA.examples && DATA.examples[0];
-  const s = content(DATA.conclusion_title || "Anlam nerede kayboluyor ve ne öğrendik?", "Sonuç");
-  const rows = [["Kaynak", "source", C.background2], ["Direct", "direct", C.accent5], ["İngilizce ara", "pivot_en", C.accent6],
-                ["Pivot", "pivot", C.accent6], ["Referans", "reference", C.background2]];
-  txt(s, ex ? `${ex.example_id} · ${ex.where}` : "Hata örneği (gerçek örnek seçilecek)",
+  const s = content(DATA.conclusion_title || "Where meaning gets lost, and what we learned", "Conclusion");
+  const rows = [["Source", "source", C.background2], ["Direct", "direct", C.accent5], ["English pivot", "pivot_en", C.accent6],
+                ["Pivot", "pivot", C.accent6], ["Reference", "reference", C.background2]];
+  txt(s, ex ? `${ex.example_id} · ${ex.where}` : "Error example (a real one will be selected)",
     { x: M, y: 1.45, w: 7.6, h: 0.4, fontSize: 15, bold: true, color: ex ? C.accent1 : C.accent4 });
   rows.forEach(([k, f, fill], j) => {
     const y = 1.95 + j * 0.78;
@@ -262,17 +266,17 @@ pres.addSection({ title: "Sonuç" });
   });
   const x = M + 7.9, w = W - M - x;
   card(s, { x, y: 1.45, w, h: 4.9, fill: DATA.conclusions ? C.accent5 : C.background2 });
-  txt(s, "Sonuç", { x: x + 0.3, y: 1.6, w: w - 0.6, h: 0.45, fontSize: 18, bold: true });
+  txt(s, "Conclusion", { x: x + 0.3, y: 1.6, w: w - 0.6, h: 0.45, fontSize: 18, bold: true });
   if (DATA.conclusions) {
     bullets(s, DATA.conclusions.slice(0, 3), { x: x + 0.3, y: 2.15, w: w - 0.6, h: 4.0, fontSize: 15 });
   } else {
-    txt(s, "Veriler gelince 2–3 madde: hangi rota, hangi koşulda, ne kadar güvenle.",
+    txt(s, "2–3 points once the data is in: which route, under which conditions, with how much confidence.",
       { x: x + 0.3, y: 2.15, w: w - 0.6, h: 2.0, fontSize: 15, color: C.accent4 });
   }
-  txt(s, "Ara çeviriyi sakladığımız için pivot hatasının hangi adımda oluştuğu görülebiliyor. Kod, veri ve kayıtlar ekibin deposunda.",
+  txt(s, "Because we keep the English intermediate, we can see at which step a pivot error happens. Code, data and run records are in the team repository.",
     { x: M, y: 6.45, w: W - 2 * M, h: 0.4, fontSize: 12, color: C.accent4 });
-  s.addNotes("(~25 sn) [Veri gelince doldur] Örnekte anlamın hangi adımda değiştiğini göster (DE→EN mi, EN→TR mi). Sonra 2–3 cümlelik sonuç. " +
-    "Soru gelirse sınırlar: FLORES İngilizce kaynaklı (pivotu kayırabilir), tek model, küçük kamu seti, tek değerlendirici. Ayrıntılar raporda.");
+  s.addNotes("(~25 s) [Fill in when data arrives] Show at which step the meaning changes in the example (German to English, or English to Turkish). Then a 2–3 sentence conclusion. " +
+    "If asked about limitations: FLORES is English-original (may favour the pivot), one model only, a small public-service set, a single human rater. Details are in the report.");
 }
 
 // ---------------------------------------------------------------- yaz
