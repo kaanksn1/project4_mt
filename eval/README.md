@@ -131,6 +131,17 @@ Manifest: `eval/manifests/score.json` (her set için `input`, `reference`, `dire
 - 1.012 cümle × 1.000 bootstrap ≈ 0,5 sn.
 - Manifestte tam iki sistem olur. Her set için isteğe bağlı `result_type` (varsayılan `pretrained_inference`; LoRA denemesi için `fine_tuned`). `scores.json` komut, paket sürümleri, donanım ve git commit içerir.
 
+## Tek komutla (`run_all.sh`)
+
+```bash
+bash eval/run_all.sh hazirla                     # doğrula → skor → hata adayları → form → hakem işleri → Codex paketi
+bash eval/run_all.sh hakemler                    # Claude 12 işçi + Gemini 30 işçi, arka planda (≈ 30 / 65 dk)
+bash eval/run_all.sh form-topla doldurulmus.xlsx # insan kararları + hizalama sonucu
+bash eval/run_all.sh birlestir                   # claude/gemini/codex sonuçları + insan → κ, inceleme listesi
+```
+
+Var olan form ve hakem iş dosyaları yeniden üretilmez (sonuçlar onlara bağlı). Deneme: `LIMIT=1 bash eval/run_all.sh hakemler`.
+
 ## Koşu doğrulaması (`verify_runs.py`)
 
 Resmî sekiz koşu `runs/{direct,pivot}/{flores,custom}_{yön}.jsonl` yollarına konduktan sonra, değerlendirmeden önce:

@@ -7,6 +7,7 @@ kullanılmaz. Çıktı align_docs.py ile aynı CSV biçimindedir ve
 `human_form.py make --alignment-sample` ile forma ayrı sayfa olarak girer.
 
   python eval/alignment/sample_alignment.py
+  python eval/alignment/sample_alignment.py --collect doldurulmus_form.xlsx   # sonucu say
 """
 from __future__ import annotations
 
@@ -29,13 +30,50 @@ def allocate(sizes: dict, n: int) -> dict:
     return out
 
 
+SHEET = "Hizalama kontrolü"
+LABELS = {"evet": "Evet", "kısmen": "Kısmen", "kismen": "Kısmen", "hayır": "Hayır", "hayir": "Hayır"}
+
+
+def collect(form: str, sample_csv: str, out: str) -> int:
+    """Doldurulmuş formdaki hizalama sayfasını sayar; boş/geçersiz satır varsa durur."""
+    from openpyxl import load_workbook
+
+    expected = [r[0] for r in csv.reader(open(sample_csv, encoding="utf-8-sig"))][1:]
+    wb = load_workbook(form, read_only=True, data_only=True)
+    if SHEET not in wb.sheetnames:
+        print(f"[alignment] DURDUR: formda '{SHEET}' sayfası yok")
+        return 1
+    rows = [list(r) + [None] * 5 for r in wb[SHEET].iter_rows(min_row=2, values_only=True) if r and r[0]]
+    wb.close()
+    got = {str(r[0]).strip(): (LABELS.get(str(r[3] or "").strip().lower()), (r[4] or "")) for r in rows}
+    errors = [f"{eid}: eksik satır" for eid in expected if eid not in got]
+    errors += [f"{eid}: geçersiz/boş karar" for eid in expected if eid in got and not got[eid][0]]
+    if errors:
+        print("[alignment] DURDUR:\n  " + "\n  ".join(errors))
+        return 1
+    counts = {k: sum(got[e][0] == k for e in expected) for k in ("Evet", "Kısmen", "Hayır")}
+    lines = ["# Hizalama kalite kontrolü (kendi set, 20 çift)", "",
+             "| Evet | Kısmen | Hayır |", "|---|---|---|",
+             f"| {counts['Evet']} | {counts['Kısmen']} | {counts['Hayır']} |", "",
+             "| Kimlik | Karar | Not |", "|---|---|---|"]
+    lines += [f"| {e} | {got[e][0]} | {str(got[e][1]).replace('|', '/')} |" for e in expected]
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"[alignment] {counts} -> {out}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="data/frozen/custom/custom_deu_Latn-tur_Latn.jsonl")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20261211)
     ap.add_argument("--out", default="eval/alignment/alignment_check_sample.csv")
+    ap.add_argument("--collect", help="doldurulmuş form.xlsx: hizalama sayfasını say")
+    ap.add_argument("--report", default="eval/reports/human/alignment_result.md")
     args = ap.parse_args(argv)
+    if args.collect:
+        return collect(args.collect, args.out, args.report)
 
     rows = [json.loads(line) for line in open(args.data, encoding="utf-8")]
     by_doc = defaultdict(list)

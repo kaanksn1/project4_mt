@@ -135,6 +135,7 @@ Bakılacak türler: sayı ve tarih kaybı, hitap biçimi (Sie/du ↔ siz/sen; İ
 
 ## 7. Sınırlar
 
+- FLORES cümleleri özgün olarak İngilizcedir; Almanca ve Türkçe sürümler İngilizceden çevrilmiştir. Bu, İngilizce pivotu FLORES'te kayırabilir. Almanca özgün kendi set bu yüzden ayrıca raporlanır.
 - Tek model (600M, distilled); daha büyük NLLB ya da başka bir model aynı sonucu vermeyebilir.
 - Kendi set küçük (264) ve üç belgeden; alan dar, güven aralıkları geniş.
 - Tek insan değerlendirici, yalnızca FLORES'te ve yön başına 40 madde.
