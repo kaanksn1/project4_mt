@@ -1,0 +1,342 @@
+{
+  "created_at": "2026-12-11T00:51:01+00:00",
+  "manifest": "eval/manifests/score.json",
+  "manifest_sha256": "6f0e2497ce5b406dd3390ff39734464b75313a0d823e348fc217b6385ffd5dc6",
+  "systems": [
+    "direct",
+    "pivot"
+  ],
+  "n_boot": 1000,
+  "seed": 20261212,
+  "command": "python eval/score.py --manifest eval/manifests/score.json --out runs/eval/all",
+  "versions": {
+    "python": "3.12.3",
+    "sacrebleu": "2.6.0",
+    "numpy": "2.5.5"
+  },
+  "hardware": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+  "git_dirty": false,
+  "results": [
+    {
+      "dataset": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 1012,
+      "result_type": "pretrained_inference",
+      "files": {
+        "input": {
+          "path": "eval/manifests/../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+          "sha256": "7021bb1eb7aaea176c1bf40f57ec545f4b312f4d27719eef4a7af057de1b793b"
+        },
+        "reference": {
+          "path": "eval/manifests/../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",
+          "sha256": "f6f74175c05ca55b505bc2a9d621ca009a7f9b32a0723f9d23ce3eed1b1c455c"
+        },
+        "direct": {
+          "path": "eval/manifests/../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+          "sha256": "a339d7f6fba2b49aedf79ba6714f91eccac27bc5da188438db28d19e44a73aa0"
+        },
+        "pivot": {
+          "path": "eval/manifests/../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl",
+          "sha256": "e38501441ed8204c1ddd3520d3c83d1e9986ade4826cbff6282d097adb54d0e5"
+        }
+      },
+      "warnings": [],
+      "scores": {
+        "BLEU": {
+          "corpus": {
+            "direct": 16.631526792156155,
+            "pivot": 17.544003050460148
+          },
+          "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 16.631526792156155,
+            "b": 17.544003050460148,
+            "delta": 0.9124762583039931,
+            "delta_ci95": [
+              0.25979499218969,
+              1.5800234513159568
+            ],
+            "a_ci95": [
+              15.708208438208455,
+              17.62204296846478
+            ],
+            "b_ci95": [
+              16.50035364030453,
+              18.52378566353371
+            ],
+            "p_value": 0.002,
+            "n_boot": 1000
+          }
+        },
+        "chrF++": {
+          "corpus": {
+            "direct": 46.27722237173163,
+            "pivot": 46.98472576664647
+          },
+          "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 46.27722237173163,
+            "b": 46.98472576664647,
+            "delta": 0.7075033949148377,
+            "delta_ci95": [
+              0.16124536520707053,
+              1.226315361294287
+            ],
+            "a_ci95": [
+              45.515365733914685,
+              47.101886084073186
+            ],
+            "b_ci95": [
+              46.14785508971804,
+              47.796053018532085
+            ],
+            "p_value": 0.003,
+            "n_boot": 1000
+          }
+        }
+      }
+    },
+    {
+      "dataset": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 1012,
+      "result_type": "pretrained_inference",
+      "files": {
+        "input": {
+          "path": "eval/manifests/../../data/frozen/flores/tur_Latn-deu_Latn.input.jsonl",
+          "sha256": "362c14c5232325313c09254dc20cc5d85e73e24617c7c1f8f6ee5b803f3b6204"
+        },
+        "reference": {
+          "path": "eval/manifests/../../data/frozen/flores/tur_Latn-deu_Latn.ref.jsonl",
+          "sha256": "254b95857783e9eeff5d8922736fdee0c41dcf9efea7b59c78603dcf8f69f9cd"
+        },
+        "direct": {
+          "path": "eval/manifests/../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+          "sha256": "19f0b3995d400643caad73fc9ae28ea23c78d3c1fb3012f92888950b9840fb2e"
+        },
+        "pivot": {
+          "path": "eval/manifests/../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl",
+          "sha256": "62df9f8e9524123d4d6da5f2f42fb6f73f734331e10c9e01102ace8afdff1df6"
+        }
+      },
+      "warnings": [],
+      "scores": {
+        "BLEU": {
+          "corpus": {
+            "direct": 21.01646442953157,
+            "pivot": 22.71236223528747
+          },
+          "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 21.01646442953157,
+            "b": 22.71236223528747,
+            "delta": 1.695897805755898,
+            "delta_ci95": [
+              0.9363814489973619,
+              2.3935194589649496
+            ],
+            "a_ci95": [
+              20.10578332948161,
+              21.98837121722897
+            ],
+            "b_ci95": [
+              21.708880183839113,
+              23.703711981423368
+            ],
+            "p_value": 0.0,
+            "n_boot": 1000
+          }
+        },
+        "chrF++": {
+          "corpus": {
+            "direct": 47.99729799687354,
+            "pivot": 49.974845723188224
+          },
+          "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 47.99729799687354,
+            "b": 49.974845723188224,
+            "delta": 1.9775477263146826,
+            "delta_ci95": [
+              1.4338461090751604,
+              2.4941635704238414
+            ],
+            "a_ci95": [
+              47.312075187517614,
+              48.767785087074024
+            ],
+            "b_ci95": [
+              49.230667381242334,
+              50.7323002197581
+            ],
+            "p_value": 0.0,
+            "n_boot": 1000
+          }
+        }
+      }
+    },
+    {
+      "dataset": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 264,
+      "result_type": "pretrained_inference",
+      "files": {
+        "input": {
+          "path": "eval/manifests/../../data/frozen/custom/deu_Latn-tur_Latn.input.jsonl",
+          "sha256": "6027cf1bbbb9bbdda3bb1a0ef0bf7f4273477fe455e4529b29eee7bdccbd97fb"
+        },
+        "reference": {
+          "path": "eval/manifests/../../data/frozen/custom/deu_Latn-tur_Latn.ref.jsonl",
+          "sha256": "13fd3086481b442a4b2ae603c2cafcd4b6095a78863d9d1d68faa99b30bc1964"
+        },
+        "direct": {
+          "path": "eval/manifests/../../runs/direct/custom_deu_Latn-tur_Latn.jsonl",
+          "sha256": "db72afc02c0ef649bb8b2b8d9d51a883d602bb243d622f14be08182a91453d45"
+        },
+        "pivot": {
+          "path": "eval/manifests/../../runs/pivot/custom_deu_Latn-tur_Latn.jsonl",
+          "sha256": "a8c59f24e804894999e136ee2dcddd874af6fc079acca1633a6c4e56e4b5b717"
+        }
+      },
+      "warnings": [],
+      "scores": {
+        "BLEU": {
+          "corpus": {
+            "direct": 15.06582478929821,
+            "pivot": 16.114565983301222
+          },
+          "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 15.06582478929821,
+            "b": 16.114565983301222,
+            "delta": 1.0487411940030125,
+            "delta_ci95": [
+              -0.3568191091768297,
+              2.589078589765836
+            ],
+            "a_ci95": [
+              12.73943256382419,
+              17.4836332469587
+            ],
+            "b_ci95": [
+              13.81109971479169,
+              18.579460591832987
+            ],
+            "p_value": 0.077,
+            "n_boot": 1000
+          }
+        },
+        "chrF++": {
+          "corpus": {
+            "direct": 41.57314189462734,
+            "pivot": 43.135281292918044
+          },
+          "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 41.57314189462734,
+            "b": 43.135281292918044,
+            "delta": 1.5621393982907037,
+            "delta_ci95": [
+              0.2678698511372762,
+              2.793248837248691
+            ],
+            "a_ci95": [
+              39.82549210148202,
+              43.249462856376965
+            ],
+            "b_ci95": [
+              41.270364566079586,
+              45.02304254569216
+            ],
+            "p_value": 0.008,
+            "n_boot": 1000
+          }
+        }
+      }
+    },
+    {
+      "dataset": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 264,
+      "result_type": "pretrained_inference",
+      "files": {
+        "input": {
+          "path": "eval/manifests/../../data/frozen/custom/tur_Latn-deu_Latn.input.jsonl",
+          "sha256": "ef6433e5f80b342bc425e2435497649fd7ac7a89970c01d65da087d7daaa08d1"
+        },
+        "reference": {
+          "path": "eval/manifests/../../data/frozen/custom/tur_Latn-deu_Latn.ref.jsonl",
+          "sha256": "87fadeddda4b28fd2b5cbaf6bb106a033bd009cca9a8bbee2acaa2ffe93fa26c"
+        },
+        "direct": {
+          "path": "eval/manifests/../../runs/direct/custom_tur_Latn-deu_Latn.jsonl",
+          "sha256": "61f7cf150d7eaa62c16f41dfd154a2489446ac56a671e2d6b4c2fdc170609611"
+        },
+        "pivot": {
+          "path": "eval/manifests/../../runs/pivot/custom_tur_Latn-deu_Latn.jsonl",
+          "sha256": "ee155d51c11ad76b6cf400147e300170e5b87897ce34089befc1ec31532c1812"
+        }
+      },
+      "warnings": [],
+      "scores": {
+        "BLEU": {
+          "corpus": {
+            "direct": 23.456473913286658,
+            "pivot": 20.995702627506244
+          },
+          "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 23.456473913286658,
+            "b": 20.995702627506244,
+            "delta": -2.460771285780414,
+            "delta_ci95": [
+              -4.206854363036931,
+              -0.9117138566942671
+            ],
+            "a_ci95": [
+              20.777999047245228,
+              25.98378534069808
+            ],
+            "b_ci95": [
+              18.40097462182227,
+              23.59621705993293
+            ],
+            "p_value": 0.001,
+            "n_boot": 1000
+          }
+        },
+        "chrF++": {
+          "corpus": {
+            "direct": 49.490031552090436,
+            "pivot": 48.17082653831461
+          },
+          "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+          "paired_bootstrap": {
+            "a": 49.490031552090436,
+            "b": 48.17082653831461,
+            "delta": -1.3192050137758287,
+            "delta_ci95": [
+              -2.449044470448765,
+              -0.15792432433565248
+            ],
+            "a_ci95": [
+              47.62581921868759,
+              51.36345312447171
+            ],
+            "b_ci95": [
+              46.3686128422432,
+              50.0998472249298
+            ],
+            "p_value": 0.013,
+            "n_boot": 1000
+          }
+        }
+      }
+    }
+  ]
+}
