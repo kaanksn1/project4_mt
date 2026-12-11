@@ -59,6 +59,9 @@ def collect(form: str, sample_csv: str, out: str) -> int:
     lines += [f"| {e} | {got[e][0]} | {str(got[e][1]).replace('|', '/')} |" for e in expected]
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    Path(out).with_suffix(".json").write_text(json.dumps(
+        {"counts": counts, "items": {e: {"label": got[e][0], "note": str(got[e][1])} for e in expected}},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[alignment] {counts} -> {out}")
     return 0
 

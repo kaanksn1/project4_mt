@@ -138,6 +138,7 @@ bash eval/run_all.sh hazirla                     # doğrula → skor → hata ad
 bash eval/run_all.sh hakemler                    # Claude 12 işçi + Gemini 30 işçi, arka planda (≈ 30 / 65 dk)
 bash eval/run_all.sh form-topla doldurulmus.xlsx # insan kararları + hizalama sonucu
 bash eval/run_all.sh birlestir                   # claude/gemini/codex sonuçları + insan → κ, inceleme listesi
+bash eval/run_all.sh sunum                       # sunum/data.json, eval/reports/results_tables.md, sunum yeniden
 ```
 
 Var olan form ve hakem iş dosyaları yeniden üretilmez (sonuçlar onlara bağlı). Deneme: `LIMIT=1 bash eval/run_all.sh hakemler`.

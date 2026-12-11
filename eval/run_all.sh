@@ -5,6 +5,8 @@
 #   bash eval/run_all.sh hakemler   # Claude (12 işçi) ve Gemini (30 işçi) arka planda, iki set
 #   bash eval/run_all.sh form-topla doldurulmus.xlsx  # insan kararları + hizalama sonucu
 #   bash eval/run_all.sh birlestir  # hakem sonuçlarını birleştir (insan formu varsa --human ile)
+#   bash eval/run_all.sh sunum      # sunum/data.json + rapor tabloları + sunumu yeniden üret
+#                                   # (NODE_PATH = pptxgenjs'in node_modules klasörü; seçimler: sunum/selections.json)
 #
 # Hız denemesi (11 Ara): Claude 12 işçi ≈ 90 çağrı/dk, Gemini 30 işçi ≈ 38 çağrı/dk, hata yok.
 # Deneme için: LIMIT=2 bash eval/run_all.sh hakemler (yön başına ilk 2 madde).
@@ -118,10 +120,16 @@ form_topla() {
   $PY eval/alignment/sample_alignment.py --collect "$f" --report "$R/human/alignment_result.md"
 }
 
+sunum_uret() {
+  $PY sunum/build_data.py
+  node sunum/build_deck.js
+}
+
 case "${1:-}" in
   hazirla) hazirla ;;
   hakemler) hakemler ;;
   form-topla) form_topla "${2:-}" ;;
   birlestir) birlestir ;;
-  *) sed -n 2,10p "$0"; exit 2 ;;
+  sunum) sunum_uret ;;
+  *) sed -n 2,13p "$0"; exit 2 ;;
 esac
