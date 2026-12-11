@@ -131,6 +131,24 @@ Manifest: `eval/manifests/score.json` (her set için `input`, `reference`, `dire
 - 1.012 cümle × 1.000 bootstrap ≈ 0,5 sn.
 - Manifestte tam iki sistem olur. Her set için isteğe bağlı `result_type` (varsayılan `pretrained_inference`; LoRA denemesi için `fine_tuned`). `scores.json` komut, paket sürümleri, donanım ve git commit içerir.
 
+## Koşu doğrulaması (`verify_runs.py`)
+
+Resmî sekiz koşu `runs/{direct,pivot}/{flores,custom}_{yön}.jsonl` yollarına konduktan sonra, değerlendirmeden önce:
+
+```bash
+python eval/verify_runs.py --manifest eval/manifests/score.json --out eval/reports/runs_check.md
+```
+
+Kimlikler referansla birebir mi, kayıt sayısı, yinelenen/boş tahmin, pivotta `pivot_en_text`, koşu kaydındaki `input_sha256`/`output_sha256`, rota/diller, ortak decoding (`num_beams=4`, `do_sample=false`, `max_new_tokens=256`), `git_dirty`, sekiz koşuda aynı model/revision/commit ve üretim sınırına takılan kimlikler. Bir DURDUR varsa çıkış 1.
+
+## Hata analizi adayları (`examples.py`)
+
+```bash
+python eval/examples.py --manifest eval/manifests/score.json --out eval/reports/error_candidates
+```
+
+Her set × yön için kaynak, direct, İngilizce ara çeviri, pivot ve referansı yan yana koyar; cümle chrF++ farkı, sayı kaybı (pivotta hangi adımda kaybolduğu) ve üretim sınırı bayraklarıyla aday sıralar. Sunumdaki örnekler bunların içinden elle seçilip yorumlanır.
+
 ## Testler
 
 ```bash
