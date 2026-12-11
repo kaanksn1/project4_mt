@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-11T11:29:57+00:00",
+  "form_xlsx_sha256": "7ef5d3cff5e75469fa696e57310012cb8ca1e9c9f9c648908cc5ff264012ba67",
+  "mapping_sha256": "61ce5079362d1a5d9ee22006b09b996e810c17779a387e4f16560bfc2e7bf9b8",
+  "apps_script": "google_form.gs",
+  "apps_script_sha256": "116948e27108c63131cda601ac740e81ef9a45f4bb226676d6ee3bae73184917",
+  "pages": [
+    "Bölüm 1: Almanca → Türkçe",
+    "Bölüm 2: Türkçe → Almanca",
+    "Bölüm 3: Cümle eşleşmesi kontrolü",
+    "İsteğe bağlı: Almanca → Türkçe",
+    "İsteğe bağlı: Türkçe → Almanca"
+  ],
+  "questions": 100
+}

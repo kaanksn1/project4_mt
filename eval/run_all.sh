@@ -3,7 +3,8 @@
 #
 #   bash eval/run_all.sh hazirla    # doğrula → skor → hata adayları → insan formu → hakem işleri
 #   bash eval/run_all.sh hakemler   # Claude (12 işçi) ve Gemini (30 işçi) arka planda, iki set
-#   bash eval/run_all.sh form-topla doldurulmus.xlsx  # insan kararları + hizalama sonucu
+#   bash eval/run_all.sh gform      # formun Google Forms sürümü: Apps Script (google_form.gs)
+#   bash eval/run_all.sh form-topla yanitlar.csv      # Google Forms yanıt CSV'si (ya da doldurulmuş form.xlsx)
 #   bash eval/run_all.sh birlestir  # hakem sonuçlarını birleştir (insan formu varsa --human ile)
 #   bash eval/run_all.sh sunum      # sunum/data.json + rapor tabloları + sunumu yeniden üret
 #                                   # (NODE_PATH = pptxgenjs'in node_modules klasörü; seçimler: sunum/selections.json)
@@ -114,8 +115,26 @@ birlestir() {
   done
 }
 
+gform() {
+  $PY eval/gform.py build --form "$R/human/form/form.xlsx" --mapping "$R/human/form/mapping.json" \
+    --out "$R/human/form/google_form.gs"
+  cat <<EOF
+Google Forms'u kurmak için:
+  1) script.google.com → Yeni proje → $R/human/form/google_form.gs içeriğinin tamamını yapıştır
+  2) Üstte createForm seçili → Çalıştır → Google izinlerini onayla
+  3) Yürütme günlüğündeki DOLDURMA bağlantısını değerlendiriciye gönder (düzenleme bağlantısını değil)
+  4) Yanıt gelince: Formlar → Yanıtlar → ⋮ → Yanıtları indir (.csv) → bash eval/run_all.sh form-topla <csv>
+EOF
+}
+
 form_topla() {
-  f=${1:?doldurulmuş form.xlsx yolu gerekli}
+  f=${1:?Google Forms yanıt CSV dosyası ya da doldurulmuş form.xlsx yolu gerekli}
+  case "$f" in
+    *.csv|*.CSV)
+      $PY eval/gform.py convert --responses "$f" --form "$R/human/form/form.xlsx" \
+        --out "$R/human/form_doldurulmus.xlsx"
+      f="$R/human/form_doldurulmus.xlsx" ;;
+  esac
   $PY eval/human_form.py collect --mapping "$R/human/form/mapping.json" --form "$f" --out "$R/human/collected.jsonl"
   $PY eval/alignment/sample_alignment.py --collect "$f" --report "$R/human/alignment_result.md"
 }
@@ -128,8 +147,9 @@ sunum_uret() {
 case "${1:-}" in
   hazirla) hazirla ;;
   hakemler) hakemler ;;
+  gform) gform ;;
   form-topla) form_topla "${2:-}" ;;
   birlestir) birlestir ;;
   sunum) sunum_uret ;;
-  *) sed -n 2,13p "$0"; exit 2 ;;
+  *) sed -n 2,14p "$0"; exit 2 ;;
 esac

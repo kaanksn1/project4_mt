@@ -136,10 +136,13 @@ Manifest: `eval/manifests/score.json` (her set için `input`, `reference`, `dire
 ```bash
 bash eval/run_all.sh hazirla                     # doğrula → skor → hata adayları → form → hakem işleri → Codex paketi
 bash eval/run_all.sh hakemler                    # Claude 12 işçi + Gemini 30 işçi, arka planda (≈ 30 / 65 dk)
-bash eval/run_all.sh form-topla doldurulmus.xlsx # insan kararları + hizalama sonucu
+bash eval/run_all.sh gform                       # formun Google Forms sürümü (Apps Script: google_form.gs)
+bash eval/run_all.sh form-topla yanitlar.csv     # Google Forms yanıt CSV'si (ya da doldurulmuş form.xlsx)
 bash eval/run_all.sh birlestir                   # claude/gemini/codex sonuçları + insan → κ, inceleme listesi
 bash eval/run_all.sh sunum                       # sunum/data.json, eval/reports/results_tables.md, sunum yeniden
 ```
+
+Google Forms sürümü (`eval/gform.py`) form.xlsx'ten üretilir; kodlar, A/B metinleri ve zorunluluk mapping.json ile karşılaştırılır. Sıra: zorunlu bölümler, hizalama, sonra isteğe bağlı bölümler. Yanıt CSV'si form.xlsx'in bir kopyasına yazılır ve aynı toplama adımına girer.
 
 Var olan form ve hakem iş dosyaları yeniden üretilmez (sonuçlar onlara bağlı). Deneme: `LIMIT=1 bash eval/run_all.sh hakemler`.
 
