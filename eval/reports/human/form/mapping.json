@@ -1,0 +1,610 @@
+{
+  "form_version": 1,
+  "created_at": "2026-12-11T11:26:36+00:00",
+  "plan": "eval/plan/flores_plan.json",
+  "plan_sha256": "cded383652ac04bee8e4fbe2e44e2d82ba82e51b43c8012ed9b78baa95a5d876",
+  "files": {
+    "deu_Latn-tur_Latn": {
+      "input": {
+        "path": "eval/manifests/../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+        "sha256": "7021bb1eb7aaea176c1bf40f57ec545f4b312f4d27719eef4a7af057de1b793b"
+      },
+      "direct": {
+        "path": "eval/manifests/../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+        "sha256": "a339d7f6fba2b49aedf79ba6714f91eccac27bc5da188438db28d19e44a73aa0"
+      },
+      "pivot": {
+        "path": "eval/manifests/../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl",
+        "sha256": "e38501441ed8204c1ddd3520d3c83d1e9986ade4826cbff6282d097adb54d0e5"
+      }
+    },
+    "tur_Latn-deu_Latn": {
+      "input": {
+        "path": "eval/manifests/../../data/frozen/flores/tur_Latn-deu_Latn.input.jsonl",
+        "sha256": "362c14c5232325313c09254dc20cc5d85e73e24617c7c1f8f6ee5b803f3b6204"
+      },
+      "direct": {
+        "path": "eval/manifests/../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+        "sha256": "19f0b3995d400643caad73fc9ae28ea23c78d3c1fb3012f92888950b9840fb2e"
+      },
+      "pivot": {
+        "path": "eval/manifests/../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl",
+        "sha256": "62df9f8e9524123d4d6da5f2f42fb6f73f734331e10c9e01102ace8afdff1df6"
+      }
+    }
+  },
+  "directions": {
+    "deu_Latn-tur_Latn": [
+      {
+        "code": "1-01",
+        "example_id": "flores-devtest-0009",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-02",
+        "example_id": "flores-devtest-0575",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-03",
+        "example_id": "flores-devtest-0993",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-04",
+        "example_id": "flores-devtest-0446",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-05",
+        "example_id": "flores-devtest-0220",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-06",
+        "example_id": "flores-devtest-0509",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-07",
+        "example_id": "flores-devtest-0629",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-08",
+        "example_id": "flores-devtest-0987",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-09",
+        "example_id": "flores-devtest-0260",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-10",
+        "example_id": "flores-devtest-0811",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-11",
+        "example_id": "flores-devtest-0856",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-12",
+        "example_id": "flores-devtest-1009",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-13",
+        "example_id": "flores-devtest-0532",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-14",
+        "example_id": "flores-devtest-0778",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-15",
+        "example_id": "flores-devtest-0643",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-16",
+        "example_id": "flores-devtest-0873",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-17",
+        "example_id": "flores-devtest-0281",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-18",
+        "example_id": "flores-devtest-0523",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-19",
+        "example_id": "flores-devtest-0212",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-20",
+        "example_id": "flores-devtest-0320",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-21",
+        "example_id": "flores-devtest-0657",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-22",
+        "example_id": "flores-devtest-0047",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-23",
+        "example_id": "flores-devtest-0240",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-24",
+        "example_id": "flores-devtest-0928",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-25",
+        "example_id": "flores-devtest-0805",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-26",
+        "example_id": "flores-devtest-0904",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-27",
+        "example_id": "flores-devtest-0554",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-28",
+        "example_id": "flores-devtest-0975",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-29",
+        "example_id": "flores-devtest-0335",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "1-30",
+        "example_id": "flores-devtest-0185",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "1-31",
+        "example_id": "flores-devtest-0579",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "1-32",
+        "example_id": "flores-devtest-0394",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "1-33",
+        "example_id": "flores-devtest-0569",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "1-34",
+        "example_id": "flores-devtest-0252",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "1-35",
+        "example_id": "flores-devtest-0120",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "1-36",
+        "example_id": "flores-devtest-0134",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "1-37",
+        "example_id": "flores-devtest-0997",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "1-38",
+        "example_id": "flores-devtest-0183",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "1-39",
+        "example_id": "flores-devtest-0451",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "1-40",
+        "example_id": "flores-devtest-0353",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      }
+    ],
+    "tur_Latn-deu_Latn": [
+      {
+        "code": "2-01",
+        "example_id": "flores-devtest-0550",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-02",
+        "example_id": "flores-devtest-0234",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-03",
+        "example_id": "flores-devtest-0687",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-04",
+        "example_id": "flores-devtest-0135",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-05",
+        "example_id": "flores-devtest-0546",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-06",
+        "example_id": "flores-devtest-0588",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-07",
+        "example_id": "flores-devtest-0383",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-08",
+        "example_id": "flores-devtest-0015",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-09",
+        "example_id": "flores-devtest-0139",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-10",
+        "example_id": "flores-devtest-0488",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-11",
+        "example_id": "flores-devtest-0724",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-12",
+        "example_id": "flores-devtest-0368",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-13",
+        "example_id": "flores-devtest-0148",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-14",
+        "example_id": "flores-devtest-0073",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-15",
+        "example_id": "flores-devtest-0416",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-16",
+        "example_id": "flores-devtest-0994",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-17",
+        "example_id": "flores-devtest-0418",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-18",
+        "example_id": "flores-devtest-0730",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-19",
+        "example_id": "flores-devtest-0304",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-20",
+        "example_id": "flores-devtest-0089",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-21",
+        "example_id": "flores-devtest-0918",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-22",
+        "example_id": "flores-devtest-0786",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-23",
+        "example_id": "flores-devtest-0944",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-24",
+        "example_id": "flores-devtest-0072",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-25",
+        "example_id": "flores-devtest-0644",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-26",
+        "example_id": "flores-devtest-0763",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-27",
+        "example_id": "flores-devtest-0333",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-28",
+        "example_id": "flores-devtest-0077",
+        "A": "direct",
+        "B": "pivot",
+        "required": true
+      },
+      {
+        "code": "2-29",
+        "example_id": "flores-devtest-0578",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-30",
+        "example_id": "flores-devtest-0592",
+        "A": "pivot",
+        "B": "direct",
+        "required": true
+      },
+      {
+        "code": "2-31",
+        "example_id": "flores-devtest-0180",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "2-32",
+        "example_id": "flores-devtest-0480",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "2-33",
+        "example_id": "flores-devtest-0274",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "2-34",
+        "example_id": "flores-devtest-0801",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "2-35",
+        "example_id": "flores-devtest-0548",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "2-36",
+        "example_id": "flores-devtest-0472",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "2-37",
+        "example_id": "flores-devtest-0623",
+        "A": "pivot",
+        "B": "direct",
+        "required": false
+      },
+      {
+        "code": "2-38",
+        "example_id": "flores-devtest-0445",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "2-39",
+        "example_id": "flores-devtest-0642",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      },
+      {
+        "code": "2-40",
+        "example_id": "flores-devtest-0871",
+        "A": "direct",
+        "B": "pivot",
+        "required": false
+      }
+    ]
+  },
+  "skipped_identical": {
+    "deu_Latn-tur_Latn": [
+      "flores-devtest-0877"
+    ],
+    "tur_Latn-deu_Latn": [
+      "flores-devtest-0449"
+    ]
+  }
+}
