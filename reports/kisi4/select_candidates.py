@@ -92,6 +92,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True, help="CSV çıktı yolu (yalnızca aday satırlar)")
     ap.add_argument("--delta", type=float, default=-15.0, help="Δ chrF++ eşiği (pivot − direct)")
     args = ap.parse_args(argv)
+    sys.stderr.reconfigure(encoding="utf-8")
 
     from sacrebleu.metrics import CHRF
     chrf = CHRF(word_order=2)

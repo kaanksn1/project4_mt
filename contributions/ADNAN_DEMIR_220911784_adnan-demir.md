@@ -1,16 +1,16 @@
 # Adnan Demir — 220911784 — adnan-demir
 
 Person 4: the English pivot route (source → `eng_Latn` → target, two calls to the same model). The team task note of 10 December defines this role. This report lists only my own work:
-- [PR #2](https://github.com/kaanksn1/project4_mt/pull/2) (branch `kisi4-pivot`, merged into `main` by Kaan (`kaanksn1`) on 10 December)
+- [PR #2](https://github.com/kaanksn1/project4_mt/pull/2) (branch `kisi4-pivot`, merged into `main` by Serdar Kaan (Person 1, `kaanksn1`) on 10 December)
 - the analysis on branch `kisi4-analiz`
 
-Every claim below links to a commit, a PR or a PR comment.
+Claims about the pivot route and PR #2 link to a commit, a PR or a PR comment. Claims about the analysis refer to the files in `reports/kisi4/` on this branch.
 
 It does not claim:
 - Samed's data (PRs #1, #4, #5)
-- Kemal Arif's shared NLLB call, direct route, shared config and limit-case analysis (PR #6, PR #11). The current `mt/nllb.py`, `configs/nllb.yaml` and `requirements.txt` are his.
+- Kemal Arif's shared NLLB call, direct route, shared config and limit-case analysis (PR #6, PR #11). He wrote the shared `mt/nllb.py`, `configs/nllb.yaml` and `requirements.txt` (PR #6); Serhan later changed `mt/nllb.py` and `requirements.txt` in PR #9.
 - Serhan's evaluation work and his fixes, including the changes to my route in [PR #10](https://github.com/kaanksn1/project4_mt/pull/10) (see below) and PRs #3, #7, #8, #9
-- Person 1's integration, official runs and scoring (branch `kisi1-runs`, commit [`5b8eadc`](https://github.com/kaanksn1/project4_mt/commit/5b8eadc4ec304ccc868e3f5f933c5e84a0fd5d97))
+- The integration, official runs and scoring by Serdar Kaan (Person 1, `kaanksn1`) (branch `kisi1-runs`, commit [`5b8eadc`](https://github.com/kaanksn1/project4_mt/commit/5b8eadc4ec304ccc868e3f5f933c5e84a0fd5d97))
 
 I did not run the official translation runs.
 
@@ -80,10 +80,10 @@ Commit [`c8890d2`](https://github.com/kaanksn1/project4_mt/commit/c8890d2cbbf233
   - I applied the patch and checked truncation on the real model: `max_new_tokens=5` gives `truncated=[0, 1, 2]`, and 256 gives `[]`.
   - Where I wrote something differently from the patch, I said so in [my reply](https://github.com/kaanksn1/project4_mt/pull/2#issuecomment-7596175780). For example, the source of the "96" value is labelled as his suggestion.
 - **U+2028 / U+2029 in JSONL.**
-  - **Reading:** lines are split only on LF and CRLF, never with `str.splitlines()`, because `splitlines()` would cut a record at U+2028 ([`mt/pivot.py` L40–L50](https://github.com/kaanksn1/project4_mt/blob/c8890d2cbbf2338275652f209d6e011ac363c5b4/mt/pivot.py#L40-L50)).
+  - **Reading:** lines are split only on LF and CRLF, never with `str.splitlines()`, because `splitlines()` would cut a record at U+2028 ([`mt/pivot.py` L40–L57](https://github.com/kaanksn1/project4_mt/blob/c8890d2cbbf2338275652f209d6e011ac363c5b4/mt/pivot.py#L40-L57)).
   - **Writing:** output uses `ensure_ascii=False` but escapes these two characters ([L84–L86](https://github.com/kaanksn1/project4_mt/blob/c8890d2cbbf2338275652f209d6e011ac363c5b4/mt/pivot.py#L84-L86)).
   - Both are covered by tests (see above).
-- **Language pair not fixed in the record.** The official direction had not been recorded. So I ran the example in both directions and labelled it "German–Turkish (PR #4/#5/#6); no official direction record" ([`2c114ad`](https://github.com/kaanksn1/project4_mt/commit/2c114adc577acc59fdbbaa0663c1c592491480d7)).
+- **Language pair not fixed in the record.** The official direction had not been recorded. So I ran the example in both directions and labelled it, in Turkish, as German–Turkish based on PRs #4, #5 and #6, with no official direction record ([`2c114ad`](https://github.com/kaanksn1/project4_mt/commit/2c114adc577acc59fdbbaa0663c1c592491480d7)).
 
 ## Changes by others to my files
 
@@ -94,7 +94,7 @@ Commit [`c8890d2`](https://github.com/kaanksn1/project4_mt/commit/c8890d2cbbf233
   - 3 tests
 
   He reported 77 tests with 75 passing and 2 skipped ([comment](https://github.com/kaanksn1/project4_mt/pull/10#issuecomment-7601772380)). The translation flow did not change. This work is his.
-- **Kaan (`kaanksn1`):** He merged PR #10 into `kisi4-pivot` ([`9bc0d80`](https://github.com/kaanksn1/project4_mt/commit/9bc0d80bd7aa27eb9a5d6fcc7aaabd12f5d17c84)) and then PR #2 into `main` ([`fe7d3b2`](https://github.com/kaanksn1/project4_mt/commit/fe7d3b2ce2bd5ffb34ad29fe70c8c2872ad9f772)) on 10 December.
+- **Serdar Kaan (Person 1, `kaanksn1`):** He merged PR #10 into `kisi4-pivot` ([`9bc0d80`](https://github.com/kaanksn1/project4_mt/commit/9bc0d80bd7aa27eb9a5d6fcc7aaabd12f5d17c84)) and then PR #2 into `main` ([`fe7d3b2`](https://github.com/kaanksn1/project4_mt/commit/fe7d3b2ce2bd5ffb34ad29fe70c8c2872ad9f772)) on 10 December.
 
 ## Analysis of the official runs (`reports/kisi4/`, branch `kisi4-analiz`)
 
@@ -104,19 +104,18 @@ I only read the official outputs on `kisi1-runs` (commit `5b8eadc`). Nothing was
   - the pivot IDs equal the direct IDs and the input IDs, in the same order
   - every row has a non-empty `pivot_en_text`
   - the record fields (model, revision, weights sha256, decoding, seed, device, git commit, versions) are identical to direct's
-- **`pivot_hata_adaylari.md`:** 14 error candidates where pivot and direct differ in meaning. Each one shows the English intermediate and the step where the error starts; all are marked "not verified by a bilingual reviewer". It also reports a pattern: in FLORES DE→TR, the pivot output is much shorter than direct in 29 items, and the opposite happens in only 5. In 25 of the 29 the English intermediate is complete, so the content is lost in the EN→TR step. The selection script (`select_candidates.py`) and its full output are committed.
+- **`pivot_hata_adaylari.md`:** 14 error candidates where pivot and direct differ in meaning. Each one shows the English intermediate and the step where the error starts; all are marked "not verified by a bilingual reviewer". It also reports a pattern: in FLORES DE→TR, the pivot output is much shorter than direct in 29 items, and the opposite happens in only 5. In 25 of the 29 the English intermediate is at least 70% of the source length in characters. This is a length proxy, not a proof that the intermediate is complete, but it points to the content being lost in the EN→TR step. The selection script (`select_candidates.py`) and its full output are committed.
 - **`token_siniri.md`:** The pivot side of the two limit cases, which are both direct DE→TR. It builds on Kemal Arif's PR #11.
-  - In `flores-devtest-0469`, the pivot loops in step 2 but stops at 214 tokens. It is therefore not in `truncated`.
+  - In `flores-devtest-0469`, the pivot loops in step 2 but stops on its own before the 256-token limit (about 214 tokens when the saved text is re-tokenized). It is therefore not in `truncated`.
   - In `custom-0224`, the pivot drops content in step 2.
-- **`sunum_slaytlari.md`:** Slide text on how the pivot works and on three examples.
 
 ## Remaining limits
 
 - **No call count in the record:** The pivot run record has no field like direct's `translate_calls`. The two calls are shown by the code and the tests, not by the record. The code was not changed because the official runs are finished.
 - **`mt/diagnose.py` did not work on the official outputs:**
-  - All 21 rows it marked "no" were false alarms when read by hand.
+  - All 21 rows it marked "no" were false alarms as language guesses when read by hand. One of them, `flores-devtest-0299`, keeps an untranslated English name in the German output; it is candidate 13 in `pivot_hata_adaylari.md`.
   - It marked many rows "unclear": 572 of 1012 in FLORES DE→TR.
-  - It found no real language error.
+  - It found no output in the wrong language.
   - The step of each error was therefore found by hand from the English intermediate.
 - **No bilingual review:** None of the error candidates has been checked by a bilingual reviewer.
 - **Truncation is not a loop check:** `truncated` only catches outputs that reach the limit. Loops that stop earlier are missed, as Kemal Arif also shows in PR #11.

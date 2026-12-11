@@ -4,7 +4,7 @@
 
 ## Kaynak dosyalar
 
-- **Koşular:** `kisi1-runs` dalı, commit [`5b8eadc`](https://github.com/kaanksn1/project4_mt/commit/5b8eadc4ec304ccc868e3f5f933c5e84a0fd5d97) (Kişi 1). Bu commit `main` `c4ca248` üzerinde ve şu dosyaları içeriyor:
+- **Koşular:** `kisi1-runs` dalı, commit [`5b8eadc`](https://github.com/kaanksn1/project4_mt/commit/5b8eadc4ec304ccc868e3f5f933c5e84a0fd5d97) (Serdar Kaan, Kişi 1, `kaanksn1`). Bu commit `main` `c4ca248` üzerinde ve şu dosyaları içeriyor:
   - `runs/direct/*.jsonl`
   - `runs/pivot/*.jsonl`
   - dondurulmuş girdiler ve referanslar (`data/frozen/`)
@@ -15,15 +15,15 @@
 
 ## Seçim yöntemi
 
-1. **Otomatik işaretleme** ([`select_candidates.py`](select_candidates.py)): Betik 4 set × yön × 2 rota = 2.552 pivot satırını okur. Cümle chrF++ için sacreBLEU 2.6.0 kullanır (`word_order=2`, `scores.md` imzasındaki sürüm). Aday sayılması için şu koşullardan biri yeter:
+1. **Otomatik işaretleme** ([`select_candidates.py`](select_candidates.py)): Betik 2 set × 2 yön = 4 koşunun toplam 2.552 pivot satırını, her birini direct karşılığıyla birlikte okur. Cümle chrF++ için sacreBLEU 2.6.0 kullanır (`word_order=2`, `scores.md` imzasındaki sürüm). Aday sayılması için şu koşullardan biri yeter:
    - **chrF farkı:** Δ = pivot − direct ≤ −15.
-   - **`omission`:** Pivot son çevirisi direct'in %60'ından kısa ve iki çıktıda da tekrar döngüsü yok. Ara metin kaynağın en az %70'i uzunluktaysa adım 2, değilse adım 1 sayılır.
+   - **`omission`:** Pivot son çevirisi direct'in %60'ından kısa ve direct'te tekrar döngüsü yok. Ara metin kaynağın en az %70'i uzunluktaysa adım 2, değilse adım 1 sayılır.
    - **`negation`:** Kaynakta ve direct'te olumsuzluk var, pivot son çevirisinde yok. Ara metinde de yoksa adım 1, varsa adım 2 sayılır.
    - **`number`:** Kaynaktaki bir sayı direct'te var, pivotta yok. Ara metinde de yoksa adım 1 sayılır.
    - **`pronoun`:** TR→DE'de ara metinde cinsiyetli İngilizce zamir var, kaynakta cinsiyet belirten sözcük yok.
    - **`loop`:** 1–4 sözcüklük bir öbek arka arkaya en az 4 kez tekrarlanıyor (Kişi 3'ün PR #11'deki eşiği).
 
-   Sonuç: 249 satır, tam liste [`pivot_aday_listesi.csv`](pivot_aday_listesi.csv). Bayrak sayıları:
+   Sonuç: 249 satır, tam liste [`pivot_aday_listesi.csv`](pivot_aday_listesi.csv). Bayrak sayıları (bir satır birden çok bayrak taşıyabildiği için toplam 249'dan büyüktür):
 
    | Bayrak | Satır |
    |---|---:|
@@ -47,7 +47,7 @@
 
 - **`pronoun` bayrağı (okunan 7 satır):** Hepsinde referans da `er` / `sie` kullanıyor ya da direct aynı zamiri seçiyor. Bunlar pivota özgü bir hata değil.
   - Örnek: `flores-devtest-0144` (Winfrey). İngilizce adımda *his / he* oluyor ve Almancada *er* olarak taşınıyor; referansta *sie*. Ancak direct de *er* diyor, bu yüzden iki rotanın **ortak** hatası sayıldı ve listeye alınmadı.
-- **Yalnızca chrF farkı (okunan 10 satırın 9'u):** Kısa cümlelerde farklı ama doğru ifadeler, örneğin `custom-0238` *Keep out of the reach of children* → *außer Reichweite von Kindern*. Cümle chrF++ kısa cümlelerde bu tür ifade farklarını hata gibi gösteriyor.
+- **Yalnızca chrF farkı (okunan 10 satırın 9'u):** Kısa cümlelerde farklı ama doğru ifadeler, örneğin `custom-0238` *Keep medicines out of the reach of children.* → *Halten Sie Medikamente außer Reichweite von Kindern.*. Cümle chrF++ kısa cümlelerde bu tür ifade farklarını hata gibi gösteriyor.
 - **`flores-devtest-0135`:** Pivotun *22:00–23:00* çevirisi kaynaktaki *11:00* yerine referansla uyuşuyor; kaynak cümlenin kendisi tutarsız. Hata adayı sayılmadı.
 - **`flores-devtest-0469` (döngü):** İki rota da tekrar döngüsünde, aralarında anlam farkı yok. [`token_siniri.md`](token_siniri.md) içinde ele alınıyor.
 
@@ -55,7 +55,7 @@
 
 `select_candidates.py` aynı eşikle simetrik bir sayım da yapıyor. İki çıktıda da tekrar döngüsü olmayan satırlarda, bir rotanın çıktısı ötekinin %60'ından kısa mı diye bakılıyor:
 
-| Set | Yön | n | Pivot < 0.6 × direct | Bunlardan ara metni tam olanlar | Direct < 0.6 × pivot |
+| Set | Yön | n | Pivot < 0.6 × direct | Bunlardan ara metni ≥ 0.7 × kaynak olanlar | Direct < 0.6 × pivot |
 |---|---|---:|---:|---:|---:|
 | FLORES | DE→TR | 1012 | **29** | **25** | 5 |
 | FLORES | TR→DE | 1012 | 4 | 3 | 8 |
@@ -63,7 +63,7 @@
 | custom | TR→DE | 264 | 1 | 0 | 1 |
 
 - **DE→TR'de belirgin asimetri:** FLORES DE→TR'de pivot 29 satırda direct'e göre çok kısa; ters durum yalnızca 5 satırda.
-- **Düşme 2. adımda:** Bu 29 satırın 25'inde İngilizce ara metin kaynağın en az %70'i uzunlukta. İçerik İngilizcede duruyor ve **EN→TR adımında düşüyor**. Liste bu tür örneklerden 8 tanesini içeriyor.
+- **Düşme büyük olasılıkla 2. adımda:** Bu 29 satırın 25'inde İngilizce ara metin karakter sayısıyla kaynağın en az %70'i uzunlukta. Bu bir uzunluk ölçüsüdür, ara metnin tam olduğunu tek başına göstermez; ama içeriğin İngilizcede durup **EN→TR adımında düştüğüne** işaret ediyor. Liste bu 25 satırdan 4'ünü içeriyor: `flores-devtest-0353`, `0562`, `0626`, `0782`. Listedeki öbür 2. adım örnekleri (`custom-0224`, `flores-devtest-0381`, `0817`, TR→DE `0085`) bu sayıma girmiyor.
 - **Uzunluk ölçüsü yaklaşık:** Karakter oranı yalnızca bir işaret. Her vaka aşağıda elle okundu, ama 25 satırın hepsi okunmadı.
 - **Skorla ilişki kurulmadı:** Bu örüntü toplam skorda pivotun DE→TR'de önde olmasıyla çelişmiyor (`scores.md`: chrF++ 46.3 → 47.0). Skorlar yeniden hesaplanmadı. Bu düşmelerin skora etkisi ölçülmedi.
 
@@ -86,7 +86,7 @@
 | 13 | `flores-devtest-0299` | FLORES TR→DE | kurum adı kayması | 1 |
 | 14 | `custom-0257` | custom TR→DE | sayı / aralık birleşmesi | 1 |
 
-Toplam: 8 örnekte hata 2. adımda (EN → hedef), 6 örnekte 1. adımda (kaynak → EN) başlıyor.
+Toplam: 8 örnekte hata 2. adımda (EN → hedef), 6 örnekte 1. adımda (kaynak → EN) başlıyor. Bu sayım elle yapıldı; betiğin `steps` sütunu bir yerde ayrılıyor: `flores-devtest-0706` betikte yalnızca 2. adım (`negation`) olarak işaretli, elle okumada ise 1. adımda başlayan bir sözcük kayması da bulundu. Bu örnekte ayrıca olumsuz yüklem 2. adımda düşüyor.
 
 ## Örnekler
 
@@ -319,7 +319,7 @@ Kaynak: [girdi](https://github.com/kaanksn1/project4_mt/blob/5b8eadc4ec304ccc868
 - **Doğrulama yok:** Yorumlar tek kişinin (Kişi 4) okumasına dayanıyor. Hiçbiri iki dilli bir değerlendiriciyle doğrulanmadı.
 - **Sezgisel bayraklar:** Olumsuzluk, sayı ve zamir bayrakları basit düzenli ifadelerle çalışıyor; hem kaçırabilir hem yanlış alarm verebilir. Okunan örneklerde `pronoun` bayrağının hepsi yanlış alarmdı.
 - **Adım tespiti:** Hatanın hangi adımda başladığı, yalnızca İngilizce ara metne bakılarak belirlendi. Ara metin doğruysa hata 2. adıma yazıldı.
-- **`mt/diagnose.py`:** Bu araç resmî çıktılarda işe yaramadı. 21 satırı "hayır" diye işaretledi, ama hepsi yanlış alarmdı; "belirsiz" oranı da yüksekti (ayrıntı [`token_siniri.md`](token_siniri.md) "Kısıtlar"). Bu yüzden adım tespiti için kullanılmadı.
+- **`mt/diagnose.py`:** Bu araç resmî çıktılarda işe yaramadı. 21 satırı "hayır" diye işaretledi; dil tahmini olarak hepsi yanlış alarmdı (yalnızca `flores-devtest-0299`'da son çeviride çevrilmemiş bir İngilizce ad var, bkz. örnek 13). "Belirsiz" oranı da yüksekti (ayrıntı [`token_siniri.md`](token_siniri.md) "Kısıtlar"). Bu yüzden adım tespiti için kullanılmadı.
 - **Kapsam:** Liste temsilî değil, örnek göstermek için seçildi. Örneklerden hata oranı çıkarılmamalı.
 
 ## Yeniden üretme
