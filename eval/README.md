@@ -104,7 +104,7 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 |---|---|
 | Kör karar | R1 ve R2 aynı rotayı (ya da ikisi de beraberliği) seçtiyse o; değilse `review` (konum yanlılığı) |
 | Son karar (hakem başına) | Kör karar R3 (referanslı) ile aynıysa o; değilse `review` ve iki dilli incelemeye |
-| Konsey | Varsayılan oy birliği: hakemlerin son kararları aynıysa o, biri bile farklıysa `review`. `--council majority` ile çoğunluk |
+| Konsey | Varsayılan çoğunluk: hakemlerin son kararlarının yarıdan fazlası aynıysa o, değilse `review` (`review` oy sayılmaz). İki hakemle ikisi aynı olmalı. `--council unanimous` ile oy birliği (duyarlılık için) |
 | İki dilli inceleme listesi | Konsey `review` maddeleri **ve** konsey karar verse bile herhangi bir hakemin R3'te fikir değiştirdiği maddeler (`review_queue.csv`, `why` sütunu) |
 | Aynı çıktı | İki aday birebir aynıysa `tie` (hakem kararı raporlanır ama konseyi etkilemez) |
 | Kalibrasyon | Kappa rota etiketleri (`direct`/`pivot`/`tie`) üzerinden, yön başına. `review` çekimser: insan çekimserse madde sayılmaz; hakem çekimserse kapsamayı düşürür. Rapor: kapsama, karar verilenlerde doğruluk, doğru/tümü, Cohen κ |

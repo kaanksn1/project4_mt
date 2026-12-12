@@ -61,7 +61,7 @@ The sampling plans were generated and committed before any model output existed 
   - R1: blind, random A/B order.
   - R2: blind, A/B swapped, in a separate process. If R1 ≠ R2 the item becomes `review` (position bias).
   - R3: with the reference. If it contradicts the blind verdict, the item becomes `review` and goes to the bilingual review list.
-- **Council:** unanimous. If even one judge differs, the item is `review`.
+- **Council:** majority of the judges' final decisions (more than half agree on one label). `review` does not count as a vote. With two judges both must agree; with three, two of three are enough. If no label has a majority, the item is `review`. Any item where a judge changed its verdict once the reference was shown (R3 conflict) also goes to the bilingual review list, even if the council decides.
 - Two identical translations count as `tie` automatically and are not sent to the judges.
 - Unreadable or unrun rounds are reported with their own reason, never silently dropped.
 - **How the judges were run (disclosed as-is):**
@@ -146,7 +146,7 @@ Types to look for: lost numbers and dates, forms of address (Sie/du ↔ siz/sen;
 - A single human rater, on FLORES only, 40 items per direction.
 - LLM judges can be wrong even in the reference-free rounds; κ is there to measure this.
 - The Claude judge's effective reasoning-effort level is not recorded (see §4.1); the other two judges are pinned by model name.
-- The unanimous council rule leaves many items as `review` (low coverage); the judge numbers describe the items the judges agreed on, not all items.
+- Items without a council majority are `review` (coverage below 100%); the judge numbers describe the items the council could decide, not all items.
 - The repetition loops (all in DE→TR) are included in the scores; we did not tune decoding (`no_repeat_ngram_size`, `repetition_penalty`) after seeing the test outputs.
 - Error examples were read by the authors; a bilingual reviewer has checked only the items on the review list.
 

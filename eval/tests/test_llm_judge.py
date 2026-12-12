@@ -121,8 +121,11 @@ class AggregateLogicTests(unittest.TestCase):
 
     def test_council(self):
         self.assertEqual(lj.council(["direct", "direct", "direct"]), "direct")
-        self.assertEqual(lj.council(["direct", "direct", "pivot"]), "review")
+        self.assertEqual(lj.council(["direct", "direct", "pivot"], "unanimous"), "review")
+        self.assertEqual(lj.council(["direct", "direct", "pivot"]), "direct")
         self.assertEqual(lj.council(["direct", "direct", "pivot"], "majority"), "direct")
+        self.assertEqual(lj.council(["direct", "pivot"]), "review")
+        self.assertEqual(lj.council(["direct", "direct", "review"]), "direct")
         self.assertEqual(lj.council(["review", "review", "direct"], "majority"), "review")
 
     def test_kappa_and_agreement(self):
@@ -210,7 +213,7 @@ class EndToEndTests(unittest.TestCase):
 
             out2 = t / "rep2"
             self.assertEqual(lj.main(["aggregate", "--jobs", str(t / "jobs.jsonl"), "--results", str(res),
-                                      str(t / "biased.jsonl"), "--out", str(out2)]), 0)
+                                      str(t / "biased.jsonl"), "--council", "unanimous", "--out", str(out2)]), 0)
             dec2 = hf.read_jsonl(out2 / "judge_decisions.jsonl")
             self.assertTrue(all(r["judges"]["biased"]["final"] == "review" for r in dec2))
             self.assertTrue(all(r["council"] == ("tie" if r["identical"] else "review") for r in dec2))
