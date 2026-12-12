@@ -64,6 +64,10 @@ The sampling plans were generated and committed before any model output existed 
 - **Council:** unanimous. If even one judge differs, the item is `review`.
 - Two identical translations count as `tie` automatically and are not sent to the judges.
 - Unreadable or unrun rounds are reported with their own reason, never silently dropped.
+- **How the judges were run (disclosed as-is):**
+  - Claude: model `claude-sonnet-5-5`. The reasoning-effort level was not fixed on the command line; it came from the local Claude Code settings (a model-specific value of `low`, a general value of `medium`), so we cannot state the effective level with certainty.
+  - Gemini: model `Gemini 4 Hydrogen (Medium)`, effort fixed in the model name. The run hit the account quota several times. The remaining jobs of the public-service set were finished under a second account, with the same model and the same command. The job file is identical (same SHA-256), and finished jobs were not re-run.
+  - Failed calls (quota or session limits) were stored as unreadable and re-run later. Only valid verdicts enter the aggregation.
 
 ### 4.2 Human evaluation and agreement
 
@@ -90,16 +94,17 @@ Result: ⟨PENDING: `eval/reports/runs_check.md`⟩.
 
 | Set | Direction | BLEU direct | BLEU pivot | Δ (95% CI) | chrF++ direct | chrF++ pivot | Δ (95% CI) |
 |---|---|---|---|---|---|---|---|
-| FLORES | DE→TR | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| FLORES | TR→DE | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| Public-service | DE→TR | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| Public-service | TR→DE | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
+| FLORES | DE→TR | 16.6 | 17.5 | +0.9 [0.3, 1.6] | 46.3 | 47.0 | +0.7 [0.2, 1.2] |
+| FLORES | TR→DE | 21.0 | 22.7 | +1.7 [0.9, 2.4] | 48.0 | 50.0 | +2.0 [1.4, 2.5] |
+| Public-service | DE→TR | 15.1 | 16.1 | +1.0 [−0.4, 2.6] (∋ 0) | 41.6 | 43.1 | +1.6 [0.3, 2.8] |
+| Public-service | TR→DE | 23.5 | 21.0 | −2.5 [−4.2, −0.9] | 49.5 | 48.2 | −1.3 [−2.4, −0.2] |
 
-sacreBLEU signatures: ⟨PENDING⟩. Source: `runs/eval/all/scores.md` (Person 1) and an independent recomputation (`eval/score.py`).
+Δ = pivot − direct, paired bootstrap (1,000 resamples, seed 20261212). sacreBLEU 2.6.0 signatures: BLEU `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp`, chrF++ `nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no`. Source: `runs/eval/all/scores.md` (Person 1). Our independent recomputation (`eval/score.py`) gives identical numbers.
 
 Notes for interpretation:
-- If the confidence interval of the BLEU difference for the public-service set, DE→TR, contains zero (Person 1's report says so; to be verified), the difference is not statistically significant.
-- Outputs that hit the generation limit: `flores-devtest-0469` and `custom-0224` in direct DE→TR (Person 1), ⟨PENDING: verification⟩.
+- **Public-service DE→TR, BLEU:** the 95% CI of the difference (+1.0) is [−0.4, +2.6] and contains zero, so this BLEU difference is not statistically significant (confirmed; p = 0.077). The chrF++ difference for the same set is significant ([0.3, 2.8]).
+- **Public-service TR→DE** is the only case where direct is ahead on both metrics (−2.5 BLEU, −1.3 chrF++, both CIs exclude zero). In the other three cases pivot is ahead.
+- **Outputs that hit the generation limit** (`max_new_tokens` = 256): `flores-devtest-0469` and `custom-0224`, both direct DE→TR (verified in the run records). Neither is a long translation cut short. In both, the model fell into a repetition loop (*yukarı* ×74, *İSAK* ×74). The limit list does not catch every loop: a third direct loop (`custom-0227`, *eçim kartı* ×27) and one pivot loop (`flores-devtest-0469`, step 2) ended before the limit. All four loops are in DE→TR. Removing them changes each route by at most 0.5 points and leaves the direct–pivot difference unchanged or almost unchanged (analysis by Person 3, `analysis/kisi3/README.md`; Person 4, `reports/kisi4/token_siniri.md`). The official scores include these items; nothing was re-run.
 
 ### 5.2 LLM judge preferences
 
@@ -140,6 +145,10 @@ Types to look for: lost numbers and dates, forms of address (Sie/du ↔ siz/sen;
 - The public-service set is small (264) and comes from three documents; the domain is narrow and confidence intervals are wide.
 - A single human rater, on FLORES only, 40 items per direction.
 - LLM judges can be wrong even in the reference-free rounds; κ is there to measure this.
+- The Claude judge's effective reasoning-effort level is not recorded (see §4.1); the other two judges are pinned by model name.
+- The unanimous council rule leaves many items as `review` (low coverage); the judge numbers describe the items the judges agreed on, not all items.
+- The repetition loops (all in DE→TR) are included in the scores; we did not tune decoding (`no_repeat_ngram_size`, `repetition_penalty`) after seeing the test outputs.
+- Error examples were read by the authors; a bilingual reviewer has checked only the items on the review list.
 
 ## 8. Deliverables
 
