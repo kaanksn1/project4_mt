@@ -1,0 +1,13 @@
+{
+  "examples": [
+    {"set": "flores", "direction": "deu_Latn-tur_Latn", "example_id": "flores-devtest-0083",
+     "where": "meaning changed at step 1 (DE→EN)",
+     "explanation": "German 'Dämme' (dams) became 'damages' in the English intermediate, so the Turkish pivot output talks about 'hasar gören hasarlar'. Step 2 also turned 'six inches' into 'santimetre'. Direct kept 'barajları' (the dams)."},
+    {"set": "custom", "direction": "deu_Latn-tur_Latn", "example_id": "custom-0137",
+     "where": "meaning changed at step 1 (DE→EN)",
+     "explanation": "'Für wen gilt der Mindestlohn nicht?' (who is excluded from the minimum wage) became 'Who doesn't get the minimum wage?' in English, so the Turkish pivot asks who is not paid it. Direct kept the legal meaning ('geçerli değil')."},
+    {"set": "flores", "direction": "tur_Latn-deu_Latn", "example_id": "flores-devtest-0611",
+     "where": "meaning lost at step 1 (TR→EN)",
+     "explanation": "The English intermediate dropped the second sentence ('almost everybody complains about transport'), and the German pivot output never recovers it. Direct translated both sentences."}
+  ]
+}
