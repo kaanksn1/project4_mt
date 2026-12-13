@@ -1,6 +1,6 @@
 # Project 4 — German ↔ Turkish: direct translation vs. English pivot
 
-> Draft (Person 5, 13 Dec). Every number comes from a file in the repository; the source file is named under each table.
+> Every number comes from a file in the repository; the source file is named under each table.
 
 ## 1. Question
 
