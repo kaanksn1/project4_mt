@@ -194,5 +194,6 @@
     "Judges prefer pivot, but agreement with the human is moderate for DE→TR (κ 0.57) and low for TR→DE (κ 0.19).",
     "Pivot can lose content: in FLORES DE→TR, 29 outputs are far shorter than direct; the reverse happens 5 times."
   ],
+  "judge_footnote": "Judges: Claude Sonnet 5.5 · Gemini 4 Hydrogen (Medium) · Codex gpt-6.3-astra.  Bilingual review of 40 council 'review' items: 14 direct, 13 pivot, 13 tie.",
   "codex_model": "gpt-6.3-astra (reasoning effort low)"
 }

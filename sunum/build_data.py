@@ -168,7 +168,7 @@ def main(argv=None) -> int:
     ex = examples(sel, R / "error_candidates.csv")
     for key, val in (("scores", sc), ("judge", jd), ("kappa", kp), ("examples", ex),
                      ("alignment", json.loads(al_path.read_text(encoding="utf-8"))["counts"] if al_path.exists() else None),
-                     ("conclusions", sel.get("conclusions")), ("codex_model", sel.get("codex_model"))):
+                     ("conclusions", sel.get("conclusions")), ("judge_footnote", sel.get("judge_footnote")), ("codex_model", sel.get("codex_model"))):
         if val:
             data[key] = val
     Path(args.out).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

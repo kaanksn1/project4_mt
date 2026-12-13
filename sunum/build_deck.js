@@ -241,6 +241,9 @@ pres.addSection({ title: "Results" });
     txt(s, r.kappa === undefined ? "when the human form is back" : `${r.n} items · coverage ${fmt(100 * r.coverage, 0)}%`,
       { x: x + 0.3, y: y + 1.55, w: w - 0.6, h: 0.45, fontSize: 13, color: C.accent4 });
   });
+  if (jd && DATA.judge_footnote) {
+    txt(s, DATA.judge_footnote, { x: M, y: 6.45, w: W - 2 * M, h: 0.45, fontSize: 12, color: C.accent4 });
+  }
   s.addNotes("(~25 s) The judge council preferred the pivot in all four cases, and left 16 to 22 percent of items for review. Compared with our bilingual rater, kappa is 0.57 for German to Turkish, which is moderate, and only 0.19 for Turkish to German. So we do not treat the judges' preference there as confirmed.");
 }
 

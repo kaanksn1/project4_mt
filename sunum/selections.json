@@ -1,5 +1,6 @@
 {
  "codex_model": "gpt-6.3-astra (reasoning effort low)",
+ "judge_footnote": "Judges: Claude Sonnet 5.5 · Gemini 4 Hydrogen (Medium) · Codex gpt-6.3-astra.  Bilingual review of 40 council 'review' items: 14 direct, 13 pivot, 13 tie.",
  "examples": [
   {
    "set": "flores",
