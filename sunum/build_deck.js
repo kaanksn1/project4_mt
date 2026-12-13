@@ -169,18 +169,18 @@ pres.addSection({ title: "Method" });
     txt(s, body, { x: x + 0.3, y: 2.5, w: cw - 0.6, h: 1.45, fontSize: 18 });
   });
   card(s, { x: M, y: 4.45, w: W - 2 * M, h: 1.2, fill: C.accent5 });
-  txt(s, "The sampling plan, A/B mapping and decision rules were committed before we saw any model output. Raters and judges never saw route names.",
+  txt(s, "The sampling plan was committed before any model output existed, and the A/B mapping before the rater saw the form. Raters and judges never saw route names.",
     { x: M + 0.3, y: 4.45, w: W - 2 * M - 0.6, h: 1.2, fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
   s.addNotes("(~25 s) We evaluated on three layers. Automatic scores on the full sets, with confidence intervals. LLM judges see each item three times: " +
-    "blind, with the A/B order swapped, and with the reference; if the three judges do not agree, the item goes to review. " +
+    "blind, with the A/B order swapped, and with the reference; the council takes the majority of the three judges, and without a majority the item goes to review. " +
     "A bilingual rater filled in a blind A/B form on FLORES, and we measured agreement with the judges using Cohen's kappa. " +
-    "Everything was pre-registered, so we could not pick results after seeing them.");
+    "The sample was fixed in advance, so we could not choose items after seeing the outputs.");
 }
 
 // ================================================================ 3. automatic scores
 pres.addSection({ title: "Results" });
 {
-  const s = content(DATA.scores_title || "Automatic scores", "Results");
+  const s = content(DATA.scores_title || (DATA.scores ? "Pivot leads in three of four cases, by small margins" : "Automatic scores"), "Results");
   const sc = DATA.scores;
   if (sc) {
     const labels = DIRS.map(([ds, d]) => label(ds, d));
@@ -207,14 +207,12 @@ pres.addSection({ title: "Results" });
     txt(s, "Differences whose confidence interval contains zero will be marked \"not significant\".",
       { x: M, y: 6.25, w: W - 2 * M, h: 0.4, fontSize: 13, color: C.accent4 });
   }
-  s.addNotes("(~25 s) [Fill in when data arrives] Which route leads on which set and direction, and whether the gap is significant. " +
-    "If the confidence interval for the public-service set, German to Turkish, contains zero, say the difference is not significant. " +
-    "If needed, mention the two outputs that hit the generation limit (flores-devtest-0469, custom-0224).");
+  s.addNotes("(~25 s) On BLEU and chrF++ the pivot is ahead in three of four cases, but only by about one to two points. The exception is the public-service set from Turkish to German, where direct is better. For public-service German to Turkish the BLEU difference is not significant, although chrF++ is.");
 }
 
 // ================================================================ 4. judges and human
 {
-  const s = content(DATA.judge_title || "What do the judges and the human say?", "Results");
+  const s = content(DATA.judge_title || (DATA.kappa ? "Judges favor pivot; the human confirms it only partly" : "What do the judges and the human say?"), "Results");
   const jd = DATA.judge;
   if (jd) {
     const labels = DIRS.map(([ds, d]) => label(ds, d));
@@ -223,7 +221,7 @@ pres.addSection({ title: "Results" });
       { name: "Direct", labels, values: ser("direct") }, { name: "Pivot", labels, values: ser("pivot") },
       { name: "Tie", labels, values: ser("tie") }, { name: "Review", labels, values: ser("review") },
     ], { x: M, y: 1.45, w: 7.6, h: 4.9, barDir: "bar", barGrouping: "percentStacked", valAxisLabelFormatCode: "0%",
-      chartColors: [HEX.accent1, HEX.accent2, "9AA5B4", "D5DAE1"], showValue: true, dataLabelPosition: "ctr",
+      chartColors: [HEX.accent1, HEX.accent2, "6E7A8C", "98A2B1"], showValue: true, dataLabelPosition: "ctr",
       dataLabelFontSize: 10, dataLabelColor: "FFFFFF", dataLabelFontFace: "+mn-lt",
       showTitle: true, title: "LLM council (200 items per set × direction)", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt",
       showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt",
@@ -243,9 +241,7 @@ pres.addSection({ title: "Results" });
     txt(s, r.kappa === undefined ? "when the human form is back" : `${r.n} items · coverage ${fmt(100 * r.coverage, 0)}%`,
       { x: x + 0.3, y: y + 1.55, w: w - 0.6, h: 0.45, fontSize: 13, color: C.accent4 });
   });
-  s.addNotes("(~25 s) [Fill in when data arrives] Which route the council preferred and how many items went to review. " +
-    "Agreement between the human rater and the judges is kappa = … (0.41–0.60 moderate, 0.61–0.80 substantial). " +
-    "With one rater and 40 items per direction, the uncertainty is wide.");
+  s.addNotes("(~25 s) The judge council preferred the pivot in all four cases, and left 16 to 22 percent of items for review. Compared with our bilingual rater, kappa is 0.57 for German to Turkish, which is moderate, and only 0.19 for Turkish to German. So we do not treat the judges' preference there as confirmed.");
 }
 
 // ================================================================ 5. error example and conclusion
@@ -275,8 +271,7 @@ pres.addSection({ title: "Conclusion" });
   }
   txt(s, "Because we keep the English intermediate, we can see at which step a pivot error happens. Code, data and run records are in the team repository.",
     { x: M, y: 6.45, w: W - 2 * M, h: 0.4, fontSize: 12, color: C.accent4 });
-  s.addNotes("(~25 s) [Fill in when data arrives] Show at which step the meaning changes in the example (German to English, or English to Turkish). Then a 2–3 sentence conclusion. " +
-    "If asked about limitations: FLORES is English-original (may favour the pivot), one model only, a small public-service set, a single human rater. Details are in the report.");
+  s.addNotes("(~25 s) Here the error happens in the first step: German Dämme, meaning dams, became damages in English, and the Turkish output inherits it. Overall the pivot is slightly stronger on average, but it can distort or drop content, so the choice depends on the text and the direction.");
 }
 
 // ---------------------------------------------------------------- yaz

@@ -1,6 +1,6 @@
 # Project 4 — German ↔ Turkish: direct translation vs. English pivot
 
-> Draft (Person 5, 11 Dec). Places marked `⟨PENDING: …⟩` are filled in once the official run files, judge decisions and the completed human form arrive. Every number comes from a file in the repository; the source file is named under each table.
+> Draft (Person 5, 13 Dec). Every number comes from a file in the repository; the source file is named under each table. Open: personal contribution report.
 
 ## 1. Question
 
@@ -23,7 +23,7 @@ Both routes use the same shared call (`mt/nllb.py`) and the same config file (`c
 | `max_new_tokens` | 256 | The instructor's example uses 96. The longest frozen sources are 103–111 tokens (measured on the source side only), so 256 was chosen. Outputs that hit the limit are listed under `truncated` in the run record. |
 | `batch_size`, `seed` | 8, 42 | |
 | Result type | `pretrained_inference` | no fine-tuning |
-| Hardware | ⟨PENDING: `hardware` in the run records (GPU name, ROCm version)⟩ | Person 1, WSL2 / ROCm |
+| Hardware | AMD Radeon RX 7800 XT (WSL2), torch 2.9.1 + ROCm 7.2.1, transformers 5.27.0 | Person 1, WSL2 / ROCm |
 
 ## 3. Data
 
@@ -42,9 +42,9 @@ Steps for the public-service set (Person 2; final cleaning by Person 5):
 
 | Yes | Partly | No |
 |---|---|---|
-| ⟨PENDING⟩ | ⟨PENDING⟩ | ⟨PENDING⟩ |
+| 15 | 5 | 0 |
 
-## 4. Evaluation design (registered before any output)
+## 4. Evaluation design
 
 The sampling plans were generated and committed before any model output existed (`eval/plan/*.json`, seed `20261211`). The plan commit precedes the output commit, which can be checked in the git history.
 
@@ -56,7 +56,7 @@ The sampling plans were generated and committed before any model output existed 
 
 ### 4.1 LLM judges
 
-- **Judges:** Claude Sonnet 5.5 (`claude -p`), Gemini 4 Hydrogen (Medium) (`agy`), Codex ⟨PENDING: model name⟩.
+- **Judges:** Claude Sonnet 5.5 (`claude -p`), Gemini 4 Hydrogen (Medium) (`agy`), Codex CLI with `gpt-6.3-astra` (reasoning effort `low`).
 - **Rounds:**
   - R1: blind, random A/B order.
   - R2: blind, A/B swapped, in a separate process. If R1 ≠ R2 the item becomes `review` (position bias).
@@ -67,6 +67,7 @@ The sampling plans were generated and committed before any model output existed 
 - **How the judges were run (disclosed as-is):**
   - Claude: model `claude-sonnet-5-5`. The reasoning-effort level was not fixed on the command line; it came from the local Claude Code settings (a model-specific value of `low`, a general value of `medium`), so we cannot state the effective level with certainty.
   - Gemini: model `Gemini 4 Hydrogen (Medium)`, effort fixed in the model name. The run hit the account quota several times. The remaining jobs of the public-service set were finished under a second account, with the same model and the same command. The job file is identical (same SHA-256), and finished jobs were not re-run.
+  - Codex: run by a helper on a separate Windows machine with the same job files (same SHA-256). Model and effort are pinned on the command line and recorded in the run records. The run stopped several times on usage limits and was resumed.
   - Failed calls (quota or session limits) were stored as unreadable and re-run later. Only valid verdicts enter the aggregation.
 
 ### 4.2 Human evaluation and agreement
@@ -86,7 +87,7 @@ Before evaluation, `eval/verify_runs.py` checks each of the eight runs for:
 - `git_dirty`
 - the same model, revision and commit across all eight runs
 
-Result: ⟨PENDING: `eval/reports/runs_check.md`⟩.
+Result: all eight runs pass (record counts 1012 / 264, same model revision and git commit `c4ca248`). The only outputs cut at the generation limit are `flores-devtest-0469` and `custom-0224`, both direct DE→TR (`eval/reports/runs_check.md`).
 
 ## 5. Results
 
@@ -108,23 +109,67 @@ Notes for interpretation:
 
 ### 5.2 LLM judge preferences
 
-| Set | Direction | direct | pivot | tie | review | Coverage | R1–R2 consistency |
+| Set | Direction | direct | pivot | tie | review | Coverage | R1–R2 consistency (Claude / Gemini / Codex) |
 |---|---|---|---|---|---|---|---|
-| FLORES | DE→TR | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| FLORES | TR→DE | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| Public-service | DE→TR | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| Public-service | TR→DE | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
+| FLORES | DE→TR | 71 | 83 | 9 | 37 | 81.5% | 0.86 / 0.88 / 0.92 |
+| FLORES | TR→DE | 52 | 94 | 11 | 43 | 78.5% | 0.79 / 0.85 / 0.92 |
+| Public-service | DE→TR | 62 | 82 | 25 | 31 | 84.5% | 0.91 / 0.86 / 0.94 |
+| Public-service | TR→DE | 53 | 62 | 41 | 44 | 78.0% | 0.87 / 0.86 / 0.92 |
 
-Per-judge details, valid verdict counts and commands: ⟨PENDING: `eval/reports/judge/agg_*/report.md`⟩. Bilingual review list: `review_queue.csv`.
+Council decisions on 200 items per row. In all four rows pivot is preferred more often than direct. For public-service TR→DE this differs from BLEU and chrF++ (§5.1), where direct is ahead; the gap there is also the smallest (62 vs 53).
+
+All 2,400 judge calls of each judge returned a valid verdict. Per-judge details and commands: `eval/reports/judge/agg_flores/report.md`, `eval/reports/judge/agg_custom/report.md`, and the `*.runs.jsonl` files. Bilingual review list: `agg_*/review_queue.csv` (FLORES 102, public-service 101 items; of these 80 and 75 have no council majority, the other 22 and 26 were decided but at least one judge changed its verdict once it saw the reference).
+
+**Agreement between the judges.** Pairwise Cohen's κ on each judge's final label (raw agreement and number of items in brackets), over items where both judges gave a label; identical translation pairs, which are not sent to judges, are left out.
+
+| Set | Direction | Claude – Gemini | Claude – Codex | Gemini – Codex |
+|---|---|---|---|---|
+| FLORES | DE→TR | 0.89 (94%, n=136) | 0.96 (98%, n=149) | 0.93 (96%, n=142) |
+| FLORES | TR→DE | 0.93 (97%, n=117) | 0.97 (98%, n=126) | 0.87 (93%, n=136) |
+| Public-service | DE→TR | 0.86 (92%, n=127) | 0.93 (96%, n=145) | 0.93 (96%, n=136) |
+| Public-service | TR→DE | 0.85 (91%, n=114) | 0.89 (93%, n=120) | 0.86 (91%, n=128) |
+
+The judges agree closely with each other (κ 0.85–0.97), much more than with the human rater (§5.3). High agreement between judges therefore does not show that they are right: they may share the same preference, especially in TR→DE.
 
 ### 5.3 Human evaluation and κ
 
-| Direction | Compared | κ (human–council) | Coverage | Accuracy |
-|---|---|---|---|---|
-| DE→TR | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| TR→DE | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
+FLORES only. 40 items per direction were rated; "Not sure" (1 item DE→TR, 3 items TR→DE) is left out. κ and raw agreement are computed on the items where both the human and the judge gave a label (a judge `review` is an abstention).
 
-If the human form has not come back: **κ pending**.
+| Direction | Judge | Human decided | Judge also decided | Raw agreement | Cohen's κ |
+|---|---|---|---|---|---|
+| DE→TR | **council** | 39 | 32 | **75.0%** | **0.57** |
+| DE→TR | Claude | 39 | 30 | 80.0% | 0.65 |
+| DE→TR | Gemini | 39 | 32 | 71.9% | 0.52 |
+| DE→TR | Codex | 39 | 34 | 70.6% | 0.49 |
+| TR→DE | **council** | 37 | 26 | **50.0%** | **0.19** |
+| TR→DE | Claude | 37 | 24 | 50.0% | 0.22 |
+| TR→DE | Gemini | 37 | 28 | 50.0% | 0.21 |
+| TR→DE | Codex | 37 | 25 | 52.0% | 0.24 |
+
+Agreement is moderate for DE→TR and low for TR→DE. In TR→DE the main disagreement is one-sided: of the items the human rated `direct`, the council rated 5 `direct` and 9 `pivot`, while no item the human rated `pivot` was rated `direct` by the council. The TR→DE judge preference for pivot (§5.2) should therefore not be read as confirmed by the human evaluation.
+
+### 5.4 Bilingual review of items the council could not decide
+
+The council left 155 items as `review`. 21 of them had already been rated in the first human form. From the other 134, 10 items per set × direction were drawn with a fixed seed (20261213) and given to the same rater in a second blind form (no reference, no route names, A/B balanced; mapping committed before sending, `eval/review_form.py`, `eval/reports/human/review/`). The remaining **94 items were not adjudicated**; neither were the items where the council decided but one judge changed its verdict with the reference.
+
+| Set | Direction | direct | pivot | tie |
+|---|---|---|---|---|
+| FLORES | DE→TR | 4 | 2 | 4 |
+| FLORES | TR→DE | 3 | 5 | 2 |
+| Public-service | DE→TR | 3 | 4 | 3 |
+| Public-service | TR→DE | 4 | 2 | 4 |
+| **Total** | | **14** | **13** | **13** |
+
+The rater decided all 40 items (no "Not sure"): 14 direct, 13 pivot, 13 tie, so on this sample neither route is preferred. These decisions are reported separately; they are not merged into the council counts in §5.2 or into κ in §5.3.
+
+Examples (per form section, the first item on which all three judges abstained):
+
+| Item | Source | Direct | Pivot | Rater |
+|---|---|---|---|---|
+| `flores-devtest-0435` (DE→TR) | Viele übliche Formate (die APS-Formatfamilie, zum Beispiel) haben genau dasselbe oder ein sehr ähnliches Seitenverhältnis. | Birçok yaygın biçim (örneğin APS biçim ailesi) tam olarak aynı veya çok benzer bir sayfa oranına sahiptir. | Birçok yaygın format (örneğin APS biçim ailesi) tam olarak aynı veya çok benzer yan oranlara sahiptir. | tie |
+| `flores-devtest-0880` (TR→DE) | İnternette yapılan 'Düşman çevre rotası' araması muhtemelen yerel bir şirketin adresini sağlayacaktır. | Eine Online-Suche nach "Feinds Umlaufbahn" wird wahrscheinlich die Adresse eines lokalen Unternehmens liefern. | Eine Online-Suche nach den "Feindstrecken" wird wahrscheinlich die Adresse eines lokalen Unternehmens geben. | pivot |
+| `custom-0161` (DE→TR) | Das kann mit einer Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft werden. | Bu, beş yıl kadar hapis cezasına veya para cezasına çarptırılabilir. | Bu, beş yıla kadar hapis cezası veya para cezası ile cezalandırılır. | pivot |
+| `custom-0010` (TR→DE) | Almanya vatandaşı değilsem çocuk parası için başvurabilir miyim? | Wenn ich kein deutscher Staatsbürger bin, kann ich mich für Kindergeld bewerben? | Wenn ich kein deutscher Staatsbürger bin, kann ich mich um Kindergeld bewerben? | tie |
 
 ## 6. Error analysis
 
@@ -132,32 +177,46 @@ Candidates are ranked with `eval/examples.py`; the examples in the presentation 
 
 | # | ID | Set / direction | Type | Step where meaning changed |
 |---|---|---|---|---|
-| 1 | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| 2 | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
-| 3 | ⟨⟩ | ⟨⟩ | ⟨⟩ | ⟨⟩ |
+| 1 | `flores-devtest-0083` | FLORES DE→TR | wrong word sense: German *Dämme* (dams) becomes "damages" | step 1 (DE→EN) |
+| 2 | `custom-0137` | public-service DE→TR | legal meaning shifts: *Für wen gilt der Mindestlohn nicht?* becomes "Who doesn't get the minimum wage?" | step 1 (DE→EN) |
+| 3 | `flores-devtest-0611` | FLORES TR→DE | second sentence dropped | step 1 (TR→EN) |
 
-Types to look for: lost numbers and dates, forms of address (Sie/du ↔ siz/sen; English "you" makes no distinction), grammatical gender (Ärztin/Arzt; absent in Turkish and English), institution names (Wohngeldbehörde, Familienkasse), compounds, generation limit.
+Explanations are in `sunum/selections.json`; full texts in `eval/reports/error_candidates.csv`.
 
-## 7. Limitations
+### 6.1 Content dropped in the second pivot step (FLORES DE→TR)
+
+Among outputs without a repetition loop, the pivot translation is shorter than 60% of the direct translation in **29** of 1,012 FLORES DE→TR items; the reverse happens in **5**. In **25** of the 29 the English intermediate is at least 70% as long as the German source, which points to the EN→TR step. Measured against the reference instead, 49 pivot and 28 direct outputs are shorter than 60% of it. The pattern does not appear in the other three set × direction combinations (4, 1 and 1 items). Length is only a proxy: we have not read all 25 items. The observation was first made by Person 4 (`reports/kisi4/pivot_hata_adaylari.md`) and recounted independently.
+
+Other error types to look for: lost numbers and dates, forms of address (Sie/du ↔ siz/sen), grammatical gender, institution names, compounds.
+
+## 7. Conclusions
+
+1. **Automatic scores:** pivot is ahead in three of the four set × direction cases, by 0.9–1.7 BLEU (the public-service DE→TR difference is not significant on BLEU). Direct is ahead on public-service TR→DE by 2.5 BLEU.
+2. **Judged quality:** the LLM council prefers pivot in all four cases. Agreement with the human rater is moderate for DE→TR (κ = 0.57) and low for TR→DE (κ = 0.19), and on the 40 reviewed items the rater preferred neither route (14 direct, 13 pivot, 13 tie). We do not treat the judges' preference as confirmed.
+3. **Failure mode:** the pivot can distort meaning at the first step and drop content at the second. In FLORES DE→TR, 29 pivot outputs are far shorter than the direct ones; the reverse happens 5 times.
+4. **In short:** neither route is better in every setting. The choice depends on the direction and the text, and the pivot's small average gain comes with these risks.
+
+## 8. Limitations
 
 - FLORES sentences are English originals; the German and Turkish versions were translated from English. This may favour the English pivot on FLORES, which is why the German-original public-service set is reported separately.
 - One model only (600M, distilled); a larger NLLB or another model may behave differently.
 - The public-service set is small (264) and comes from three documents; the domain is narrow and confidence intervals are wide.
-- A single human rater, on FLORES only, 40 items per direction.
-- LLM judges can be wrong even in the reference-free rounds; κ is there to measure this.
-- The Claude judge's effective reasoning-effort level is not recorded (see §4.1); the other two judges are pinned by model name.
+- A single human rater. Calibration covers FLORES only, 40 items per direction.
+- Only a sample of the council `review` items was adjudicated by the rater (§5.4).
+- LLM judges can be wrong even in the reference-free rounds. Human calibration is low for TR→DE (κ = 0.19), and it covers FLORES only, so it says nothing directly about the public-service judgments.
+- The Claude judge's effective reasoning-effort level is not recorded (see §4.1); for the other two judges model and effort are recorded.
 - Items without a council majority are `review` (coverage below 100%); the judge numbers describe the items the council could decide, not all items.
 - The repetition loops (all in DE→TR) are included in the scores; we did not tune decoding (`no_repeat_ngram_size`, `repetition_penalty`) after seeing the test outputs.
-- Error examples were read by the authors; a bilingual reviewer has checked only the items on the review list.
+- Error examples were selected and interpreted by the authors.
 
-## 8. Deliverables
+## 9. Deliverables
 
 | File | Contents |
 |---|---|
 | `eval/reports/runs_check.md` | Run verification |
 | `runs/eval/all/scores.md`, `eval/reports/scores/` | Automatic scores, signatures, confidence intervals |
 | `eval/reports/judge/` | Judge verdicts, reports, bilingual review list |
-| `eval/reports/human/` | Completed human form summary, alignment check, κ |
+| `eval/reports/human/` | Human form decisions, alignment check, κ, bilingual review |
 | `eval/reports/error_candidates.md` | Error examples |
 | `sunum/proje4_sunum.pptx` | Presentation (5 slides) |
 | ⟨personal contribution report⟩ | Last |

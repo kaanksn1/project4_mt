@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "summary": {
+        "set": "flores",
+        "direction": "deu_Latn-tur_Latn",
+        "route": "direct",
+        "file": "eval/manifests/../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+        "n": 1012,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": [
+          "flores-devtest-0469"
+        ]
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "flores",
+        "direction": "deu_Latn-tur_Latn",
+        "route": "pivot",
+        "file": "eval/manifests/../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl",
+        "n": 1012,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": {
+          "step1_to_eng": [],
+          "step2_to_tgt": []
+        }
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "flores",
+        "direction": "tur_Latn-deu_Latn",
+        "route": "direct",
+        "file": "eval/manifests/../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+        "n": 1012,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": []
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "flores",
+        "direction": "tur_Latn-deu_Latn",
+        "route": "pivot",
+        "file": "eval/manifests/../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl",
+        "n": 1012,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": {
+          "step1_to_eng": [],
+          "step2_to_tgt": []
+        }
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "custom",
+        "direction": "deu_Latn-tur_Latn",
+        "route": "direct",
+        "file": "eval/manifests/../../runs/direct/custom_deu_Latn-tur_Latn.jsonl",
+        "n": 264,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": [
+          "custom-0224"
+        ]
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "custom",
+        "direction": "deu_Latn-tur_Latn",
+        "route": "pivot",
+        "file": "eval/manifests/../../runs/pivot/custom_deu_Latn-tur_Latn.jsonl",
+        "n": 264,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": {
+          "step1_to_eng": [],
+          "step2_to_tgt": []
+        }
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "custom",
+        "direction": "tur_Latn-deu_Latn",
+        "route": "direct",
+        "file": "eval/manifests/../../runs/direct/custom_tur_Latn-deu_Latn.jsonl",
+        "n": 264,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": []
+      },
+      "stop": [],
+      "warn": []
+    },
+    {
+      "summary": {
+        "set": "custom",
+        "direction": "tur_Latn-deu_Latn",
+        "route": "pivot",
+        "file": "eval/manifests/../../runs/pivot/custom_tur_Latn-deu_Latn.jsonl",
+        "n": 264,
+        "record": {
+          "model": "facebook/nllb-200-distilled-600M",
+          "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+          "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+          "git_dirty": false,
+          "result_type": "pretrained_inference",
+          "device": "cuda:0"
+        },
+        "hardware": {
+          "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64",
+          "processor": "x86_64",
+          "device": "cuda:0",
+          "torch_cuda": null,
+          "torch_hip": "7.2.53211-e1a6bc5663",
+          "gpu_count": 1,
+          "gpu": "AMD Radeon RX 7800 XT"
+        },
+        "truncated": {
+          "step1_to_eng": [],
+          "step2_to_tgt": []
+        }
+      },
+      "stop": [],
+      "warn": []
+    }
+  ],
+  "cross": {
+    "model": [
+      "facebook/nllb-200-distilled-600M"
+    ],
+    "model_revision": [
+      "f8d333a098d19b4fd9a8b18f94170487ad3f821d"
+    ],
+    "git_commit": [
+      "c4ca248d54da73af73146a59f4471b724669d2b0"
+    ],
+    "result_type": [
+      "pretrained_inference"
+    ]
+  },
+  "command": "python eval/verify_runs.py --manifest eval/manifests/score.json --out eval/reports/runs_check.md",
+  "versions": {
+    "python": "3.14.7"
+  },
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "git_commit": "a5d204cf14c981f2c6bec3b7de0fad8a0b3bc734",
+  "git_dirty": false
+}

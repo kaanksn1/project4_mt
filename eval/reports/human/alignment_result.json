@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "Evet": 15,
+    "Kısmen": 5,
+    "Hayır": 0
+  },
+  "items": {
+    "custom-0006": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0023": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0041": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0050": {
+      "label": "Kısmen",
+      "note": ""
+    },
+    "custom-0091": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0103": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0104": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0109": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0121": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0126": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0150": {
+      "label": "Kısmen",
+      "note": ""
+    },
+    "custom-0177": {
+      "label": "Kısmen",
+      "note": ""
+    },
+    "custom-0181": {
+      "label": "Kısmen",
+      "note": ""
+    },
+    "custom-0190": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0204": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0211": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0220": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0222": {
+      "label": "Evet",
+      "note": ""
+    },
+    "custom-0227": {
+      "label": "Kısmen",
+      "note": ""
+    },
+    "custom-0238": {
+      "label": "Evet",
+      "note": ""
+    }
+  }
+}

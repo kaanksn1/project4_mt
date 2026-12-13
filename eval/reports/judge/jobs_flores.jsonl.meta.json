@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-11T11:26:36+00:00",
+  "prompt_version": "v1",
+  "plan": "eval/plan/flores_plan.json",
+  "plan_sha256": "cded383652ac04bee8e4fbe2e44e2d82ba82e51b43c8012ed9b78baa95a5d876",
+  "files": {
+    "deu_Latn-tur_Latn": {
+      "input": {
+        "path": "eval/manifests/../../data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+        "sha256": "7021bb1eb7aaea176c1bf40f57ec545f4b312f4d27719eef4a7af057de1b793b"
+      },
+      "direct": {
+        "path": "eval/manifests/../../runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+        "sha256": "a339d7f6fba2b49aedf79ba6714f91eccac27bc5da188438db28d19e44a73aa0"
+      },
+      "pivot": {
+        "path": "eval/manifests/../../runs/pivot/flores_deu_Latn-tur_Latn.jsonl",
+        "sha256": "e38501441ed8204c1ddd3520d3c83d1e9986ade4826cbff6282d097adb54d0e5"
+      },
+      "reference": {
+        "path": "eval/manifests/../../data/frozen/flores/deu_Latn-tur_Latn.ref.jsonl",
+        "sha256": "f6f74175c05ca55b505bc2a9d621ca009a7f9b32a0723f9d23ce3eed1b1c455c"
+      }
+    },
+    "tur_Latn-deu_Latn": {
+      "input": {
+        "path": "eval/manifests/../../data/frozen/flores/tur_Latn-deu_Latn.input.jsonl",
+        "sha256": "362c14c5232325313c09254dc20cc5d85e73e24617c7c1f8f6ee5b803f3b6204"
+      },
+      "direct": {
+        "path": "eval/manifests/../../runs/direct/flores_tur_Latn-deu_Latn.jsonl",
+        "sha256": "19f0b3995d400643caad73fc9ae28ea23c78d3c1fb3012f92888950b9840fb2e"
+      },
+      "pivot": {
+        "path": "eval/manifests/../../runs/pivot/flores_tur_Latn-deu_Latn.jsonl",
+        "sha256": "62df9f8e9524123d4d6da5f2f42fb6f73f734331e10c9e01102ace8afdff1df6"
+      },
+      "reference": {
+        "path": "eval/manifests/../../data/frozen/flores/tur_Latn-deu_Latn.ref.jsonl",
+        "sha256": "254b95857783e9eeff5d8922736fdee0c41dcf9efea7b59c78603dcf8f69f9cd"
+      }
+    }
+  },
+  "n_jobs": 1200,
+  "jobs_sha256": "33cc035175efbd15009fd3aa716c189bf0fcd27439fda83ed9f537d873796714",
+  "command": "python eval/llm_judge.py prepare --plan eval/plan/flores_plan.json --manifest eval/manifests/flores.json --out eval/reports/judge/jobs_flores.jsonl",
+  "versions": {
+    "python": "3.14.7"
+  },
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "git_commit": "a5d204cf14c981f2c6bec3b7de0fad8a0b3bc734",
+  "git_dirty": false
+}
