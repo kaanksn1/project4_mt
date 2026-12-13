@@ -46,6 +46,8 @@ Steps for the public-service set (Person 2; final cleaning by Person 5):
 |---|---|---|
 | 15 | 5 | 0 |
 
+The rater checked this one sample only; no second alignment form was sent. Person 2 separately noted one mismatch outside the sample: `custom-0033` pairs a German statement (*Ich bekomme Kindergeld für mein Kind.*) with a Turkish conditional (*… alıyorsam*). It stays in the set, which was frozen before any model output.
+
 ## 4. Evaluation design
 
 The sampling plans were generated and committed before any model output existed (`eval/plan/*.json`, seed `20261211`). The plan commit precedes the output commit, which can be checked in the git history.
@@ -69,7 +71,7 @@ The sampling plans were generated and committed before any model output existed 
 - **How the judges were run (disclosed as-is):**
   - Claude: model `claude-sonnet-5-5`. The reasoning-effort level was not fixed on the command line; it came from the local Claude Code settings (a model-specific value of `low`, a general value of `medium`), so we cannot state the effective level with certainty.
   - Gemini: model `Gemini 4 Hydrogen (Medium)`, effort fixed in the model name. The run hit the account quota several times. The remaining jobs of the public-service set were finished under a second account, with the same model and the same command. The job file is identical (same SHA-256), and finished jobs were not re-run.
-  - Codex: run by a helper on a separate Windows machine with the same job files (same SHA-256). Model and effort are pinned on the command line and recorded in the run records. The run stopped several times on usage limits and was resumed.
+  - Codex: run by Person 1 on a separate Windows machine with the same job files (same SHA-256). Model and effort are pinned on the command line and recorded in the run records. The run stopped several times on usage limits and was resumed.
   - Failed calls (quota or session limits) were stored as unreadable and re-run later. Only valid verdicts enter the aggregation.
 
 ### 4.2 Human evaluation and agreement
