@@ -38,6 +38,8 @@ Steps for the public-service set (Person 2; final cleaning by Person 5):
 3. Final cleaning before any model output was seen (`data/frozen/custom/cleaning_report.md`): 12 Turkish line-break hyphens joined, 5 URL/heading leftovers removed, 3 pairs cut mid-sentence dropped. 267 → 264 pairs.
 4. `check_data.py --final-eval`: 0 STOP, 0 WARNING in both directions.
 
+**Licences** (Person 2, `data/frozen/custom/LISANS_VE_KONTROL.md`): the two DRK Euskirchen brochures (189 pairs) are CC BY-SA 3.0 DE; the Münster health guide (75 pairs) states no open licence, and permission to redistribute it has not been confirmed.
+
 **Alignment quality check.** 20 pairs, drawn in proportion to document size (8/6/6) with a fixed seed (`eval/alignment/alignment_check_sample.csv`), were given to the independent rater with the question "same meaning?".
 
 | Yes | Partly | No |
