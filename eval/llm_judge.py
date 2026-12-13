@@ -17,7 +17,8 @@
   aggregate  Sonuçları birleştirir:
                blind  = R1 ve R2 aynı rota etiketini veriyorsa o, yoksa review
                final  = blind ile R3 aynıysa o, yoksa review (iki dilli incelemeye)
-               konsey = hakemlerin final kararları aynıysa o, yoksa review
+               konsey = hakemlerin final kararlarında çoğunluk (>½) varsa o, yoksa review
+                        (review oy sayılmaz; --council unanimous ile oy birliği)
              İnsan kararları verilirse yön başına kapsama, karar verilenlerde
              doğruluk, doğru/tümü ve Cohen kappa hesaplar (review = çekimser).
 
@@ -381,7 +382,7 @@ def per_judge_decisions(jobs, results) -> dict:
     return items
 
 
-def council(finals: list[str], mode="unanimous") -> str:
+def council(finals: list[str], mode="majority") -> str:
     if not finals:
         return "review"
     if mode == "unanimous":
@@ -532,7 +533,7 @@ def main(argv=None) -> int:
     a.add_argument("--jobs", required=True)
     a.add_argument("--results", nargs="+", required=True)
     a.add_argument("--human")
-    a.add_argument("--council", choices=("unanimous", "majority"), default="unanimous")
+    a.add_argument("--council", choices=("unanimous", "majority"), default="majority")
     a.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     try:

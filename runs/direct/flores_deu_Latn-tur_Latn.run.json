@@ -1,0 +1,68 @@
+{
+  "route": "direct",
+  "result_type": "pretrained_inference",
+  "model": "facebook/nllb-200-distilled-600M",
+  "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "use_safetensors": false,
+  "weights_loaded": {
+    "file": "pytorch_model.bin",
+    "snapshot": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "cache_path": "snapshots/f8d333a098d19b4fd9a8b18f94170487ad3f821d/pytorch_model.bin",
+    "sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42"
+  },
+  "tokenizer_files": {
+    "sentencepiece.bpe.model": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+    "tokenizer.json": "e316b82de11d0f951f370943b3c438311629547285129b0b81dadabd01bca665",
+    "tokenizer_config.json": "d1aa8c3697d3e35674f97b5b7e9c99d22b010f528e80140257d97316be90d044",
+    "special_tokens_map.json": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e"
+  },
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 8
+  },
+  "src_lang": "deu_Latn",
+  "tgt_lang": "tur_Latn",
+  "seed": 42,
+  "device": "cuda:0",
+  "hardware": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "device": "cuda:0",
+    "torch_cuda": null,
+    "torch_hip": "7.2.53211-e1a6bc5663",
+    "gpu_count": 1,
+    "gpu": "AMD Radeon RX 7800 XT"
+  },
+  "started_at": "2026-12-10T23:10:37+00:00",
+  "finished_at": "2026-12-10T23:13:57+00:00",
+  "command": "python -m mt.direct --config configs/nllb.yaml --input data/frozen/flores/deu_Latn-tur_Latn.input.jsonl --output runs/direct/flores_deu_Latn-tur_Latn.jsonl --src deu_Latn --tgt tur_Latn --result-type pretrained_inference",
+  "config": "configs/nllb.yaml",
+  "input": "data/frozen/flores/deu_Latn-tur_Latn.input.jsonl",
+  "input_sha256": "7021bb1eb7aaea176c1bf40f57ec545f4b312f4d27719eef4a7af057de1b793b",
+  "output": "runs/direct/flores_deu_Latn-tur_Latn.jsonl",
+  "output_sha256": "a339d7f6fba2b49aedf79ba6714f91eccac27bc5da188438db28d19e44a73aa0",
+  "n_records": 1012,
+  "translate_calls": 1,
+  "empty_outputs": [],
+  "truncated": [
+    "flores-devtest-0469"
+  ],
+  "git_commit": "c4ca248d54da73af73146a59f4471b724669d2b0",
+  "git_dirty": false,
+  "code_blobs": {
+    "mt/nllb.py": "4fd12c51510447d547fead385abdf0fb146a55d5",
+    "mt/direct.py": "f0c51bd9d518626ef5cdcc6e26d3fb00c55443ad",
+    "mt/records.py": "a984bb05c6009a9bfaf120c2febc9a11bd1d2820",
+    "configs/nllb.yaml": "9707f0ae9d3d5e36583bc71f13aab6fb838223e2"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.9.1+rocm7.2.1.gitff65f5bc",
+    "transformers": "5.27.0",
+    "huggingface_hub": "2.7.0",
+    "sentencepiece": "0.2.3"
+  }
+}

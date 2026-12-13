@@ -1,0 +1,199 @@
+{
+  "scores": [
+    {
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 1012,
+      "bleu_direct": 16.631526792156155,
+      "bleu_pivot": 17.544003050460148,
+      "bleu_delta": 0.9124762583039931,
+      "bleu_ci": [
+        0.25979499218969,
+        1.5800234513159568
+      ],
+      "bleu_p": 0.002,
+      "chrf_direct": 46.27722237173163,
+      "chrf_pivot": 46.98472576664647,
+      "chrf_delta": 0.7075033949148377,
+      "chrf_ci": [
+        0.16124536520707053,
+        1.226315361294287
+      ],
+      "chrf_p": 0.003
+    },
+    {
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 1012,
+      "bleu_direct": 21.01646442953157,
+      "bleu_pivot": 22.71236223528747,
+      "bleu_delta": 1.695897805755898,
+      "bleu_ci": [
+        0.9363814489973619,
+        2.3935194589649496
+      ],
+      "bleu_p": 0.0,
+      "chrf_direct": 47.99729799687354,
+      "chrf_pivot": 49.974845723188224,
+      "chrf_delta": 1.9775477263146826,
+      "chrf_ci": [
+        1.4338461090751604,
+        2.4941635704238414
+      ],
+      "chrf_p": 0.0
+    },
+    {
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 264,
+      "bleu_direct": 15.06582478929821,
+      "bleu_pivot": 16.114565983301222,
+      "bleu_delta": 1.0487411940030125,
+      "bleu_ci": [
+        -0.3568191091768297,
+        2.589078589765836
+      ],
+      "bleu_p": 0.077,
+      "chrf_direct": 41.57314189462734,
+      "chrf_pivot": 43.135281292918044,
+      "chrf_delta": 1.5621393982907037,
+      "chrf_ci": [
+        0.2678698511372762,
+        2.793248837248691
+      ],
+      "chrf_p": 0.008
+    },
+    {
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 264,
+      "bleu_direct": 23.456473913286658,
+      "bleu_pivot": 20.995702627506244,
+      "bleu_delta": -2.460771285780414,
+      "bleu_ci": [
+        -4.206854363036931,
+        -0.9117138566942671
+      ],
+      "bleu_p": 0.001,
+      "chrf_direct": 49.490031552090436,
+      "chrf_pivot": 48.17082653831461,
+      "chrf_delta": -1.3192050137758287,
+      "chrf_ci": [
+        -2.449044470448765,
+        -0.15792432433565248
+      ],
+      "chrf_p": 0.013
+    }
+  ],
+  "judge": [
+    {
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 200,
+      "direct": 71,
+      "pivot": 83,
+      "tie": 9,
+      "review": 37,
+      "coverage": 0.815,
+      "bilingual_review": 42
+    },
+    {
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 200,
+      "direct": 52,
+      "pivot": 94,
+      "tie": 11,
+      "review": 43,
+      "coverage": 0.785,
+      "bilingual_review": 60
+    },
+    {
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "n": 200,
+      "direct": 62,
+      "pivot": 82,
+      "tie": 25,
+      "review": 31,
+      "coverage": 0.845,
+      "bilingual_review": 46
+    },
+    {
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "n": 200,
+      "direct": 53,
+      "pivot": 62,
+      "tie": 41,
+      "review": 44,
+      "coverage": 0.78,
+      "bilingual_review": 55
+    }
+  ],
+  "kappa": [
+    {
+      "direction": "deu_Latn-tur_Latn",
+      "kappa": 0.5661016949152542,
+      "n": 39,
+      "decided": 32,
+      "coverage": 0.8205128205128205,
+      "accuracy": 0.75
+    },
+    {
+      "direction": "tur_Latn-deu_Latn",
+      "kappa": 0.19138755980861244,
+      "n": 37,
+      "decided": 26,
+      "coverage": 0.7027027027027027,
+      "accuracy": 0.5
+    }
+  ],
+  "examples": [
+    {
+      "example_id": "flores-devtest-0083",
+      "title": "",
+      "where": "meaning changed at step 1 (DE→EN)",
+      "explanation": "German 'Dämme' (dams) became 'damages' in the English intermediate, so the Turkish pivot output talks about 'hasar gören hasarlar'. Step 2 also turned 'six inches' into 'santimetre'. Direct kept 'barajları' (the dams).",
+      "source": "Der US-amerikanische Ingenieurskorps schätzte , dass 6 Zoll Regen die schon zuvor beschädigten Dämme brechen lassen könnten.",
+      "direct": "ABD Mühendislik Kurulu, 6 inç yağmurun daha önce hasar gören barajları kırabileceğini tahmin etti.",
+      "pivot_en": "The U.S. Army Corps of Engineers estimated that six inches of rain could cause damages already damaged to break.",
+      "pivot": "ABD Ordusu Mühendisler Birliği'nin tahminlerine göre altı santimetrelik yağmur zaten hasar gören hasarlara yol açabilir.",
+      "reference": "ABD Mühendisler Birliği, 6 inçlik yağışın daha önce zarar gören setleri aşabileceğine ihtimal vermiştir."
+    },
+    {
+      "example_id": "custom-0137",
+      "title": "",
+      "where": "meaning changed at step 1 (DE→EN)",
+      "explanation": "'Für wen gilt der Mindestlohn nicht?' (who is excluded from the minimum wage) became 'Who doesn't get the minimum wage?' in English, so the Turkish pivot asks who is not paid it. Direct kept the legal meaning ('geçerli değil').",
+      "source": "Für wen gilt der Mindestlohn nicht?",
+      "direct": "Kimler için minimum maaş geçerli değil?",
+      "pivot_en": "Who doesn't get the minimum wage?",
+      "pivot": "Kim minimum maaş almıyor?",
+      "reference": "Asgari ücret kimler için geçerli değildir?"
+    },
+    {
+      "example_id": "flores-devtest-0611",
+      "title": "",
+      "where": "meaning lost at step 1 (TR→EN)",
+      "explanation": "The English intermediate dropped the second sentence ('almost everybody complains about transport'), and the German pivot output never recovers it. Direct translated both sentences.",
+      "source": "Herkes toplumun bir parçası ve ulaşım sistemlerini kullanıyor. Neredeyse herkes ulaşım sistemlerinden şikayet ediyor.",
+      "direct": "Jeder ist ein Teil der Gesellschaft und nutzt die Verkehrssysteme. Fast jeder beschwert sich über die Verkehrssysteme.",
+      "pivot_en": "Everybody's part of the community and they're using the transportation system.",
+      "pivot": "Alle sind Teil der Gemeinschaft und nutzen das Verkehrssystem.",
+      "reference": "Jeder nimmt an der Gesellschaft teil und benutzt Transportsysteme. Fast jeder beklagt sich über die Transportsysteme.x"
+    }
+  ],
+  "alignment": {
+    "Evet": 15,
+    "Kısmen": 5,
+    "Hayır": 0
+  },
+  "conclusions": [
+    "Pivot leads in 3 of 4 cases, by 0.9–1.7 BLEU; direct leads on public-service TR→DE (+2.5 BLEU).",
+    "Judges prefer pivot, but agreement with the human is moderate for DE→TR (κ 0.57) and low for TR→DE (κ 0.19).",
+    "Pivot can lose content: in FLORES DE→TR, 29 outputs are far shorter than direct; the reverse happens 5 times."
+  ],
+  "judge_footnote": "Judges: Claude Sonnet 5.5 · Gemini 4 Hydrogen (Medium) · Codex gpt-6.3-astra.  Bilingual review of 40 council 'review' items: 14 direct, 13 pivot, 13 tie.",
+  "codex_model": "gpt-6.3-astra (reasoning effort low)"
+}

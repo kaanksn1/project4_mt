@@ -7,3 +7,7 @@ __pycache__/
 /data/processed/
 /artifacts/
 /runs/
+
+# The presentation is submitted separately, not kept in the repository
+*.pptx
+.DS_Store

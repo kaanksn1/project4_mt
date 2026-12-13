@@ -1,0 +1,369 @@
+{
+  "created_at": "2026-12-13T06:32:40+00:00",
+  "seed": 20261213,
+  "per_set_direction": 10,
+  "selection": "konsey=review, ilk insan formunda oylanmamış, seed'li rastgele",
+  "apps_script_sha256": "444a34d51f09516e58a97ce2d92447b587386966b8cf7ce68d2ecfe4f718549e",
+  "items": [
+    {
+      "code": "1-01",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0576",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 29
+    },
+    {
+      "code": "1-02",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-1001",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 29
+    },
+    {
+      "code": "1-03",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0831",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 29
+    },
+    {
+      "code": "1-04",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0942",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 29
+    },
+    {
+      "code": "1-05",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0435",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 29
+    },
+    {
+      "code": "1-06",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0398",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 29
+    },
+    {
+      "code": "1-07",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0611",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 29
+    },
+    {
+      "code": "1-08",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0869",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 29
+    },
+    {
+      "code": "1-09",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0986",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 29
+    },
+    {
+      "code": "1-10",
+      "set": "flores",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "flores-devtest-0124",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 29
+    },
+    {
+      "code": "2-01",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0832",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 30
+    },
+    {
+      "code": "2-02",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0284",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 30
+    },
+    {
+      "code": "2-03",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0245",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 30
+    },
+    {
+      "code": "2-04",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0264",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 30
+    },
+    {
+      "code": "2-05",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0880",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 30
+    },
+    {
+      "code": "2-06",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0684",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 30
+    },
+    {
+      "code": "2-07",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0312",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 30
+    },
+    {
+      "code": "2-08",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0318",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 30
+    },
+    {
+      "code": "2-09",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0498",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 30
+    },
+    {
+      "code": "2-10",
+      "set": "flores",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "flores-devtest-0573",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 30
+    },
+    {
+      "code": "3-01",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0086",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 31
+    },
+    {
+      "code": "3-02",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0263",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 31
+    },
+    {
+      "code": "3-03",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0205",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 31
+    },
+    {
+      "code": "3-04",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0141",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 31
+    },
+    {
+      "code": "3-05",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0161",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 31
+    },
+    {
+      "code": "3-06",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0080",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 31
+    },
+    {
+      "code": "3-07",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0182",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 31
+    },
+    {
+      "code": "3-08",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0047",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 31
+    },
+    {
+      "code": "3-09",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0061",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 31
+    },
+    {
+      "code": "3-10",
+      "set": "custom",
+      "direction": "deu_Latn-tur_Latn",
+      "example_id": "custom-0203",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 31
+    },
+    {
+      "code": "4-01",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0207",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 44
+    },
+    {
+      "code": "4-02",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0139",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 44
+    },
+    {
+      "code": "4-03",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0150",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 44
+    },
+    {
+      "code": "4-04",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0075",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 44
+    },
+    {
+      "code": "4-05",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0010",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 44
+    },
+    {
+      "code": "4-06",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0044",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 44
+    },
+    {
+      "code": "4-07",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0071",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 44
+    },
+    {
+      "code": "4-08",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0184",
+      "A": "direct",
+      "B": "pivot",
+      "pool": 44
+    },
+    {
+      "code": "4-09",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0018",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 44
+    },
+    {
+      "code": "4-10",
+      "set": "custom",
+      "direction": "tur_Latn-deu_Latn",
+      "example_id": "custom-0176",
+      "A": "pivot",
+      "B": "direct",
+      "pool": 44
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "data": "data/frozen/custom/custom_deu_Latn-tur_Latn.jsonl",
+  "data_sha256": "8e8765a4dc9af12653df551c6152edbb500b3cfc593fed4d5be3b67d16901e0d",
+  "n_data": 264,
+  "n": 20,
+  "seed": 20261211,
+  "per_doc": {
+    "drk-fair1": 8,
+    "drk-fair2": 6,
+    "muenster-gesundheit": 6
+  },
+  "ids": [
+    "custom-0006",
+    "custom-0023",
+    "custom-0041",
+    "custom-0050",
+    "custom-0091",
+    "custom-0103",
+    "custom-0104",
+    "custom-0109",
+    "custom-0121",
+    "custom-0126",
+    "custom-0150",
+    "custom-0177",
+    "custom-0181",
+    "custom-0190",
+    "custom-0204",
+    "custom-0211",
+    "custom-0220",
+    "custom-0222",
+    "custom-0227",
+    "custom-0238"
+  ]
+}

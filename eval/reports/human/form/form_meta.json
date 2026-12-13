@@ -1,0 +1,29 @@
+{
+  "mapping_sha256": "61ce5079362d1a5d9ee22006b09b996e810c17779a387e4f16560bfc2e7bf9b8",
+  "forms": [
+    "form_1_deu_Latn-tur_Latn.csv",
+    "form_2_tur_Latn-deu_Latn.csv",
+    "form.xlsx"
+  ],
+  "rows_per_direction": {
+    "deu_Latn-tur_Latn": 40,
+    "tur_Latn-deu_Latn": 40
+  },
+  "skipped_identical": {
+    "deu_Latn-tur_Latn": 1,
+    "tur_Latn-deu_Latn": 1
+  },
+  "alignment_rows": 20,
+  "command": "python eval/human_form.py make --plan eval/plan/flores_plan.json --manifest eval/manifests/flores.json --alignment-sample eval/alignment/alignment_check_sample.csv --out eval/reports/human/form",
+  "versions": {
+    "python": "3.14.7",
+    "openpyxl": "3.1.5"
+  },
+  "hardware": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "git_commit": "a5d204cf14c981f2c6bec3b7de0fad8a0b3bc734",
+  "git_dirty": false
+}

@@ -104,7 +104,7 @@ python eval/llm_judge.py run --jobs eval/judge/flores_jobs.jsonl --judge codex \
 |---|---|
 | Kör karar | R1 ve R2 aynı rotayı (ya da ikisi de beraberliği) seçtiyse o; değilse `review` (konum yanlılığı) |
 | Son karar (hakem başına) | Kör karar R3 (referanslı) ile aynıysa o; değilse `review` ve iki dilli incelemeye |
-| Konsey | Varsayılan oy birliği: hakemlerin son kararları aynıysa o, biri bile farklıysa `review`. `--council majority` ile çoğunluk |
+| Konsey | Varsayılan çoğunluk: hakemlerin son kararlarının yarıdan fazlası aynıysa o, değilse `review` (`review` oy sayılmaz). İki hakemle ikisi aynı olmalı. `--council unanimous` ile oy birliği (duyarlılık için) |
 | İki dilli inceleme listesi | Konsey `review` maddeleri **ve** konsey karar verse bile herhangi bir hakemin R3'te fikir değiştirdiği maddeler (`review_queue.csv`, `why` sütunu) |
 | Aynı çıktı | İki aday birebir aynıysa `tie` (hakem kararı raporlanır ama konseyi etkilemez) |
 | Kalibrasyon | Kappa rota etiketleri (`direct`/`pivot`/`tie`) üzerinden, yön başına. `review` çekimser: insan çekimserse madde sayılmaz; hakem çekimserse kapsamayı düşürür. Rapor: kapsama, karar verilenlerde doğruluk, doğru/tümü, Cohen κ |
@@ -130,6 +130,39 @@ Manifest: `eval/manifests/score.json` (her set için `input`, `reference`, `dire
 - Varsayılan sacreBLEU ayarları (BLEU `tok:13a`, chrF++ `nw:2`); imza `scores.md` sonunda.
 - 1.012 cümle × 1.000 bootstrap ≈ 0,5 sn.
 - Manifestte tam iki sistem olur. Her set için isteğe bağlı `result_type` (varsayılan `pretrained_inference`; LoRA denemesi için `fine_tuned`). `scores.json` komut, paket sürümleri, donanım ve git commit içerir.
+
+## Tek komutla (`run_all.sh`)
+
+```bash
+bash eval/run_all.sh hazirla                     # doğrula → skor → hata adayları → form → hakem işleri → Codex paketi
+bash eval/run_all.sh hakemler                    # Claude 12 işçi + Gemini 30 işçi, arka planda (≈ 30 / 65 dk)
+bash eval/run_all.sh gform                       # formun Google Forms sürümü (Apps Script: google_form.gs)
+bash eval/run_all.sh form-topla yanitlar.csv     # Google Forms yanıt CSV'si (ya da doldurulmuş form.xlsx)
+bash eval/run_all.sh birlestir                   # claude/gemini/codex sonuçları + insan → κ, inceleme listesi
+bash eval/run_all.sh sunum                       # sunum/data.json, eval/reports/results_tables.md, sunum yeniden
+```
+
+Google Forms sürümü (`eval/gform.py`) form.xlsx'ten üretilir; kodlar, A/B metinleri ve zorunluluk mapping.json ile karşılaştırılır. Sıra: zorunlu bölümler, hizalama, sonra isteğe bağlı bölümler. Yanıt CSV'si form.xlsx'in bir kopyasına yazılır ve aynı toplama adımına girer.
+
+Var olan form ve hakem iş dosyaları yeniden üretilmez (sonuçlar onlara bağlı). Deneme: `LIMIT=1 bash eval/run_all.sh hakemler`.
+
+## Koşu doğrulaması (`verify_runs.py`)
+
+Resmî sekiz koşu `runs/{direct,pivot}/{flores,custom}_{yön}.jsonl` yollarına konduktan sonra, değerlendirmeden önce:
+
+```bash
+python eval/verify_runs.py --manifest eval/manifests/score.json --out eval/reports/runs_check.md
+```
+
+Kimlikler referansla birebir mi, kayıt sayısı, yinelenen/boş tahmin, pivotta `pivot_en_text`, koşu kaydındaki `input_sha256`/`output_sha256`, rota/diller, ortak decoding (`num_beams=4`, `do_sample=false`, `max_new_tokens=256`), `git_dirty`, sekiz koşuda aynı model/revision/commit ve üretim sınırına takılan kimlikler. Bir DURDUR varsa çıkış 1.
+
+## Hata analizi adayları (`examples.py`)
+
+```bash
+python eval/examples.py --manifest eval/manifests/score.json --out eval/reports/error_candidates
+```
+
+Her set × yön için kaynak, direct, İngilizce ara çeviri, pivot ve referansı yan yana koyar; cümle chrF++ farkı, sayı kaybı (pivotta hangi adımda kaybolduğu) ve üretim sınırı bayraklarıyla aday sıralar. Sunumdaki örnekler bunların içinden elle seçilip yorumlanır.
 
 ## Testler
 
