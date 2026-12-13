@@ -36,3 +36,7 @@ Dondurma zamanı (yerel): 2026-12-10 21:34. Bu dosyalar model çıktısı görü
 ## Son temizlik (10 Aralık, model çıktısından önce)
 
 PDF satır sonu tireleri Türkçe metinden kaldırıldı, başa yapışmış URL/başlık artıkları silindi (5 çift), baş kısmı kopuk 3 çift çıkarıldı; ayrıntı `cleaning_report.md`, kural `data_prep/custom/clean_frozen.py`.
+
+## Lisans ve iki dilli kontrol
+
+Kaynakların lisans ve kullanım notu ile iki dilli hizalama kontrolü: LISANS_VE_KONTROL.md.
