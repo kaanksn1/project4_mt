@@ -1,6 +1,6 @@
 # Project 4 — German ↔ Turkish: direct translation vs. English pivot
 
-> Draft (Person 5, 13 Dec). Every number comes from a file in the repository; the source file is named under each table. Open: personal contribution report.
+> Draft (Person 5, 13 Dec). Every number comes from a file in the repository; the source file is named under each table.
 
 ## 1. Question
 
@@ -223,4 +223,4 @@ Other error types to look for: lost numbers and dates, forms of address (Sie/du 
 | `eval/reports/human/` | Human form decisions, alignment check, κ, bilingual review |
 | `eval/reports/error_candidates.md` | Error examples |
 | `sunum/proje4_sunum.pptx` | Presentation (5 slides) |
-| ⟨personal contribution report⟩ | Last |
+| `contributions/` | Personal contribution reports |
