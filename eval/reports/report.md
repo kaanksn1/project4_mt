@@ -222,5 +222,4 @@ Other error types to look for: lost numbers and dates, forms of address (Sie/du 
 | `eval/reports/judge/` | Judge verdicts, reports, bilingual review list |
 | `eval/reports/human/` | Human form decisions, alignment check, κ, bilingual review |
 | `eval/reports/error_candidates.md` | Error examples |
-| `sunum/proje4_sunum.pptx` | Presentation (5 slides) |
 | `contributions/` | Personal contribution reports |

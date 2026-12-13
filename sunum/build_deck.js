@@ -57,8 +57,6 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.85, fontSize: 30, bold: true,
       color: C.text1, valign: "middle", align: "left", margin: 0 }, text: "" } },
-    { text: { text: "Project 4 · German ↔ Turkish · direct vs. English pivot", options: {
-      x: M, y: 7.0, w: 8, h: 0.3, fontSize: 10, color: C.accent4, margin: 0 } } },
   ],
   slideNumber: { x: W - M - 0.6, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
 });
@@ -100,6 +98,11 @@ function pending(slide, label, { x, y, w, h }) {
     { text: "Results pending", options: { bold: true, fontSize: 18, color: C.accent4, breakLine: true } },
     { text: label, options: { fontSize: 13, color: C.accent4 } },
   ], { x: x + 0.3, y, w: w - 0.6, h, align: "center", valign: "middle" });
+}
+
+// Slayt altındaki kısa anahtar kelime şeridi
+function keyline(slide, text) {
+  txt(slide, text, { x: M, y: 7.0, w: 11.2, h: 0.3, fontSize: 12, color: C.accent4 });
 }
 
 function content(title, section) {
@@ -147,9 +150,9 @@ pres.addSection({ title: "Question" });
   arrow(s, mx + 1.0 + bw + 0.03, 4.05, mx + 1.97, 4.05, HEX.accent2);
   txt(s, "direct", { x: mx + 2.9, y: 2.6, w: 0.8, h: bh, fontSize: 13, color: C.accent1, bold: true, valign: "middle" });
   txt(s, "pivot", { x: mx + 2.9, y: 3.75, w: 0.8, h: bh, fontSize: 13, color: C.accent2, bold: true, valign: "middle" });
-  s.addNotes("(~20 s) We translated between German and Turkish in two ways with the same model: directly, and through English as a pivot. " +
-    "The model is NLLB-200 600M, with identical settings on both routes. We used two test sets: general-domain FLORES, and a 264-sentence set we built " +
-    "from German-original public-service leaflets with their official Turkish translations. We measured both directions.");
+  txt(s, "direct or through English?  ·  one model, same settings  ·  both directions  ·  two test sets",
+    { x: M, y: 6.3, w: 11, h: 0.3, fontSize: 13, color: C.background2 });
+  s.addNotes("Hello everyone, our project asks whether German–Turkish translation works better directly or through English. We used one model, NLLB-200, with the same settings for both routes, in both directions, on two test sets: FLORES and our own public-service texts.");
 }
 
 // ================================================================ 2. how we measured
@@ -171,10 +174,8 @@ pres.addSection({ title: "Method" });
   card(s, { x: M, y: 4.45, w: W - 2 * M, h: 1.2, fill: C.accent5 });
   txt(s, "The sampling plan was committed before any model output existed, and the A/B mapping before the rater saw the form. Raters and judges never saw route names.",
     { x: M + 0.3, y: 4.45, w: W - 2 * M - 0.6, h: 1.2, fontSize: 18, bold: true, color: C.accent1, valign: "middle" });
-  s.addNotes("(~25 s) We evaluated on three layers. Automatic scores on the full sets, with confidence intervals. LLM judges see each item three times: " +
-    "blind, with the A/B order swapped, and with the reference; the council takes the majority of the three judges, and without a majority the item goes to review. " +
-    "A bilingual rater filled in a blind A/B form on FLORES, and we measured agreement with the judges using Cohen's kappa. " +
-    "The sample was fixed in advance, so we could not choose items after seeing the outputs.");
+  keyline(s, "automatic scores  ·  three LLM judges  ·  one bilingual human  ·  blind");
+  s.addNotes("We evaluated with automatic scores, three LLM judges and one bilingual human. The judges and the human did not know which route made which translation.");
 }
 
 // ================================================================ 3. automatic scores
@@ -207,7 +208,8 @@ pres.addSection({ title: "Results" });
     txt(s, "Differences whose confidence interval contains zero will be marked \"not significant\".",
       { x: M, y: 6.25, w: W - 2 * M, h: 0.4, fontSize: 13, color: C.accent4 });
   }
-  s.addNotes("(~25 s) On BLEU and chrF++ the pivot is ahead in three of four cases, but only by about one to two points. The exception is the public-service set from Turkish to German, where direct is better. For public-service German to Turkish the BLEU difference is not significant, although chrF++ is.");
+  keyline(s, "pivot ahead in 3 of 4  ·  small margin  ·  exception: public-service TR→DE, direct better");
+  s.addNotes("The pivot is ahead in three of four cases, but only by one or two BLEU points. For public-service texts from Turkish to German, direct is better.");
 }
 
 // ================================================================ 4. judges and human
@@ -244,7 +246,8 @@ pres.addSection({ title: "Results" });
   if (jd && DATA.judge_footnote) {
     txt(s, DATA.judge_footnote, { x: M, y: 6.45, w: W - 2 * M, h: 0.45, fontSize: 12, color: C.accent4 });
   }
-  s.addNotes("(~25 s) The judge council preferred the pivot in all four cases, and left 16 to 22 percent of items for review. Compared with our bilingual rater, kappa is 0.57 for German to Turkish, which is moderate, and only 0.19 for Turkish to German. So we do not treat the judges' preference there as confirmed.");
+  keyline(s, "judges: pivot in all four  ·  human: moderate DE→TR, low TR→DE  ·  careful");
+  s.addNotes("The judges preferred the pivot in all four cases. But their agreement with the human is only moderate for German to Turkish and low for Turkish to German, so we are careful.");
 }
 
 // ================================================================ 5. error example and conclusion
@@ -274,7 +277,8 @@ pres.addSection({ title: "Conclusion" });
   }
   txt(s, "Because we keep the English intermediate, we can see at which step a pivot error happens. Code, data and run records are in the team repository.",
     { x: M, y: 6.45, w: W - 2 * M, h: 0.4, fontSize: 12, color: C.accent4 });
-  s.addNotes("(~25 s) Here the error happens in the first step: German Dämme, meaning dams, became damages in English, and the Turkish output inherits it. Overall the pivot is slightly stronger on average, but it can distort or drop content, so the choice depends on the text and the direction.");
+  keyline(s, "Dämme → dams → damages  ·  copied into Turkish  ·  no route always better  ·  direction and text");
+  s.addNotes("The pivot can also go wrong: the German word Dämme, meaning dams, became damages in English, and the Turkish copied the mistake. So no route is always better; it depends on the direction and the text. Thank you.");
 }
 
 // ---------------------------------------------------------------- yaz
