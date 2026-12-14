@@ -2,3 +2,9 @@
 # sha256 değerleri Windows checkout'unda da eşleşir.
 examples/**/*.jsonl -text
 runs/**/*.jsonl -text
+
+# Evaluation records verify these files by SHA-256, including their line endings.
+eval/plan/*_plan.json -text
+eval/reports/judge/jobs_*.jsonl -text
+eval/reports/human/*/mapping.json -text
+eval/reports/human/*/google_form.gs -text
