@@ -1,5 +1,16 @@
 # eval/ — Kişi 5: değerlendirme
 
+## Nihai hakem sonuçlarını yeniden üretme
+
+Aşağıdaki komutlar kaydedilmiş Claude, Gemini ve Codex kararlarını çoğunluk kuralıyla birleştirir. FLORES koşusu mevcut insan kararlarından Cohen’s κ değerini de hesaplar. Komutları depo kökünde çalıştır. Çıktılar `artifacts/` altında oluşturulur.
+
+```text
+python eval/llm_judge.py aggregate --council majority --jobs eval/reports/judge/jobs_flores.jsonl --results eval/reports/judge/claude_flores.jsonl eval/reports/judge/gemini_flores.jsonl eval/reports/judge/codex_flores.jsonl --human eval/reports/human/collected.jsonl --out artifacts/agg_flores
+python eval/llm_judge.py aggregate --council majority --jobs eval/reports/judge/jobs_custom.jsonl --results eval/reports/judge/claude_custom.jsonl eval/reports/judge/gemini_custom.jsonl eval/reports/judge/codex_custom.jsonl --out artifacts/agg_custom
+```
+
+Hakem kayıtları dondurulmuş iş dosyalarının SHA-256 değerine bağlıdır. Git, iş dosyalarının satır sonlarını korur. Sonuçları yeniden birleştirirken depodaki `jobs_flores.jsonl` ve `jobs_custom.jsonl` dosyalarını kullan. [Yayımlanan sonuç tabloları](reports/results_tables.md)
+
 ## İnsan değerlendirme formu (`human_form.py`)
 
 İki dilli değerlendirici için kör A/B formu. Üç adım:
